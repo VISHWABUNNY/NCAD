@@ -1,0 +1,126 @@
+#pragma once
+
+#include "core/Types.h"
+
+#include <QObject>
+#include <QString>
+#include <QStringList>
+#include <QVector>
+
+namespace ncad {
+
+class IDocumentService : public QObject {
+    Q_OBJECT
+public:
+    using QObject::QObject;
+    ~IDocumentService() override = default;
+
+    [[nodiscard]] virtual DocumentInfo activeDocument() const = 0;
+    [[nodiscard]] virtual QVector<DocumentInfo> openDocuments() const = 0;
+    [[nodiscard]] virtual bool canUndo() const = 0;
+    [[nodiscard]] virtual bool canRedo() const = 0;
+
+    virtual void switchDocument(const QString &documentIdOrName) = 0;
+    virtual void createDocument() = 0;
+    virtual void closeDocument(const QString &documentId) = 0;
+    virtual void saveDocument() = 0;
+    virtual void undo() = 0;
+    virtual void redo() = 0;
+
+signals:
+    void documentsChanged(const QVector<ncad::DocumentInfo> &docs);
+    void activeDocumentChanged(const ncad::DocumentInfo &doc);
+    void undoRedoStateChanged(bool canUndo, bool canRedo);
+    void statusMessage(const QString &message);
+};
+
+class ISceneService : public QObject {
+    Q_OBJECT
+public:
+    using QObject::QObject;
+    ~ISceneService() override = default;
+
+    [[nodiscard]] virtual QStringList bodyNames() const = 0;
+    [[nodiscard]] virtual QString selectedBodyName() const = 0;
+    [[nodiscard]] virtual BodyState bodyState(const QString &name) const = 0;
+    [[nodiscard]] virtual QStringList availableMaterials() const = 0;
+    [[nodiscard]] virtual PlaneVisibility planeVisibility() const = 0;
+
+    virtual void selectBody(const QString &name) = 0;
+    virtual void setBodyMaterial(const QString &name, const QString &material) = 0;
+    virtual void setBodyTransform(const QString &name, const Transform &transform) = 0;
+    virtual void setPlaneVisibility(const PlaneVisibility &visibility) = 0;
+    virtual void requestPlaneFromFace() = 0;
+
+signals:
+    void selectedBodyChanged(const QString &name);
+    void bodyStateChanged(const ncad::BodyState &state);
+    void planeVisibilityChanged(const ncad::PlaneVisibility &visibility);
+    void statusMessage(const QString &message);
+};
+
+class ICommandService : public QObject {
+    Q_OBJECT
+public:
+    using QObject::QObject;
+    ~ICommandService() override = default;
+
+    [[nodiscard]] virtual QVector<CommandDescriptor> availableCommands() const = 0;
+    [[nodiscard]] virtual QString activeToolId() const = 0;
+
+    virtual void executeCommand(const QString &commandIdOrLabel) = 0;
+    virtual void setActiveTool(const QString &toolId) = 0;
+    virtual void setWorkspaceContext(WorkspaceMode mode, RibbonTab tab) = 0;
+
+signals:
+    void activeToolChanged(const QString &toolId);
+    void commandExecuted(const QString &commandId, const QString &summary);
+    void statusMessage(const QString &message);
+};
+
+class IViewportService : public QObject {
+    Q_OBJECT
+public:
+    using QObject::QObject;
+    ~IViewportService() override = default;
+
+    [[nodiscard]] virtual ViewPreset viewPreset() const = 0;
+
+    virtual void setViewPreset(ViewPreset preset) = 0;
+    virtual void fitToView() = 0;
+
+signals:
+    void viewPresetChanged(ncad::ViewPreset preset);
+    void cursorCoordsChanged(const ncad::Vec3 &coords);
+    void statusMessage(const QString &message);
+};
+
+class ITimelineService : public QObject {
+    Q_OBJECT
+public:
+    using QObject::QObject;
+    ~ITimelineService() override = default;
+
+    [[nodiscard]] virtual int currentStep() const = 0;
+    [[nodiscard]] virtual int stepCount() const = 0;
+
+    virtual void setCurrentStep(int step) = 0;
+    virtual void stepFirst() = 0;
+    virtual void stepPrevious() = 0;
+    virtual void stepNext() = 0;
+    virtual void stepLast() = 0;
+
+signals:
+    void currentStepChanged(int step, int stepCount);
+    void statusMessage(const QString &message);
+};
+
+struct BackendServices {
+    IDocumentService *document = nullptr;
+    ISceneService *scene = nullptr;
+    ICommandService *commands = nullptr;
+    IViewportService *viewport = nullptr;
+    ITimelineService *timeline = nullptr;
+};
+
+} // namespace ncad

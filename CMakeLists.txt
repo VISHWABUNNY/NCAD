@@ -1,0 +1,155 @@
+cmake_minimum_required(VERSION 3.19)
+project(NCAD LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+
+qt_standard_project_setup()
+
+qt_add_executable(NCAD
+    WIN32 MACOSX_BUNDLE
+    main.cpp
+    mainwindow.cpp
+    mainwindow.h
+    mainwindow.ui
+
+    src/core/Types.h
+    src/interfaces/IBackendServices.h
+
+    src/services/StubBackendServices.h
+    src/services/StubBackendServices.cpp
+
+    src/ui/SplashScreen.h
+    src/ui/SplashScreen.cpp
+    src/ui/SplashScreen.ui
+    src/ui/ViewportCanvasWidget.h
+    src/ui/ViewportCanvasWidget.cpp
+    src/ui/viewport/ViewCubeWidget.h
+    src/ui/viewport/ViewCubeWidget.cpp
+
+    src/ui/icons/TopBarIcons.h
+    src/ui/icons/TopBarIcons.cpp
+    src/ui/icons/RibbonIcons.h
+    src/ui/icons/RibbonIcons.cpp
+    src/ui/icons/BrowserIcons.h
+    src/ui/icons/BrowserIcons.cpp
+    src/ui/icons/BottomBarIcons.h
+    src/ui/icons/BottomBarIcons.cpp
+
+    src/ui/topbar/DocumentTabBar.h
+    src/ui/topbar/DocumentTabBar.cpp
+    src/ui/topbar/DocumentTabBar.ui
+    src/ui/topbar/DocumentTabItem.ui
+    src/ui/topbar/TopBarWidget.h
+    src/ui/topbar/TopBarWidget.cpp
+    src/ui/topbar/TopBarWidget.ui
+
+    src/ui/ribbon/Section3Catalog.h
+    src/ui/ribbon/Section3Catalog.cpp
+    src/ui/ribbon/RibbonCatalog.h
+    src/ui/ribbon/RibbonCatalog.cpp
+    src/ui/ribbon/RibbonWidget.h
+    src/ui/ribbon/RibbonWidget.cpp
+    src/ui/ribbon/RibbonWidget.ui
+    src/ui/ribbon/RibbonGroupWidget.ui
+    src/ui/ribbon/RibbonToolButton.ui
+    src/ui/ribbon/RibbonSeparator.ui
+
+    src/ui/browser/BrowserWidget.h
+    src/ui/browser/BrowserWidget.cpp
+    src/ui/browser/BrowserWidget.ui
+    src/ui/browser/BrowserRowWidget.ui
+
+    src/ui/palette/FloatingPalette.h
+    src/ui/palette/FloatingPalette.cpp
+    src/ui/palette/FloatingPalette.ui
+    src/ui/palette/PaletteFooterButton.ui
+    src/ui/palette/CommandPalettePopup.h
+    src/ui/palette/CommandPalettePopup.cpp
+    src/ui/palette/SketchPaletteWidget.ui
+    src/ui/palette/CommandPopupWidget.ui
+    src/ui/palette/CommandFieldChoiceRow.ui
+    src/ui/palette/CommandFieldCheckRow.ui
+    src/ui/palette/CommandFieldTextRow.ui
+    src/ui/palette/PreferencesPopupWidget.ui
+    src/ui/palette/CommandSearchPopupWidget.ui
+
+    src/ui/dialogs/AboutDialog.ui
+
+    src/ui/properties/PropertiesWidget.h
+    src/ui/properties/PropertiesWidget.cpp
+    src/ui/properties/PropertiesWidget.ui
+
+    src/ui/bottombar/TimelineTrackWidget.h
+    src/ui/bottombar/TimelineTrackWidget.cpp
+    src/ui/bottombar/TimelineWidget.h
+    src/ui/bottombar/TimelineWidget.cpp
+    src/ui/bottombar/TimelineWidget.ui
+    src/ui/bottombar/ViewportNavBar.h
+    src/ui/bottombar/ViewportNavBar.cpp
+    src/ui/bottombar/ViewportNavBar.ui
+    src/ui/bottombar/CommentsBarWidget.h
+    src/ui/bottombar/CommentsBarWidget.cpp
+    src/ui/bottombar/CommentsBarWidget.ui
+
+    src/ui/contextmenu/ContextMenuCatalog.h
+    src/ui/contextmenu/ContextMenuCatalog.cpp
+    src/ui/contextmenu/ContextMenuFactory.h
+    src/ui/contextmenu/ContextMenuFactory.cpp
+
+    src/controllers/HeaderController.h
+    src/controllers/HeaderController.cpp
+    src/controllers/RibbonController.h
+    src/controllers/RibbonController.cpp
+    src/controllers/BrowserController.h
+    src/controllers/BrowserController.cpp
+    src/controllers/PropertiesController.h
+    src/controllers/PropertiesController.cpp
+    src/controllers/ViewportController.h
+    src/controllers/ViewportController.cpp
+    src/controllers/TimelineController.h
+    src/controllers/TimelineController.cpp
+)
+
+qt_add_resources(NCAD "brand_assets"
+    PREFIX "/brand"
+    BASE "${CMAKE_CURRENT_SOURCE_DIR}/resources"
+    FILES
+        resources/ncad_logo.png
+        resources/ncad_splash.jpg
+        resources/ncad_icon.png
+        resources/chevron_down.png
+        resources/chevron_up.png
+        resources/checkbox_check.png
+)
+
+set_target_properties(NCAD PROPERTIES
+    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR};${CMAKE_CURRENT_SOURCE_DIR}/src/ui;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/topbar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/ribbon;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/browser;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/palette;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/properties;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/bottombar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/dialogs"
+)
+
+target_include_directories(NCAD
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_link_libraries(NCAD
+    PRIVATE
+        Qt::Core
+        Qt::Widgets
+)
+
+install(TARGETS NCAD
+    BUNDLE DESTINATION .
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
+
+qt_generate_deploy_app_script(
+    TARGET NCAD
+    OUTPUT_SCRIPT deploy_script
+    NO_UNSUPPORTED_PLATFORM_ERROR
+)
+install(SCRIPT ${deploy_script})

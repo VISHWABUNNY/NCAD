@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>SplashScreen</class>
+  <widget class="QWidget" name="SplashScreen">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>720</width>
+        <height>432</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>720</width>
+        <height>432</height>
+      </size>
+    </property>
+    <property name="maximumSize">
+      <size>
+        <width>720</width>
+        <height>432</height>
+      </size>
+    </property>
+    <property name="styleSheet">
+      <string>
+#SplashScreen {
+    background: transparent;
+}
+#splashCard {
+    background: #0a0a0b;
+    border: 1px solid rgba(255, 255, 255, 44);
+    border-radius: 16px;
+}
+#heroLabel {
+    background: transparent;
+    border-radius: 15px;
+}
+#scrimWidget {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(0, 0, 0, 0),
+        stop:1 rgba(0, 0, 0, 195));
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+#statusLabel {
+    background: transparent;
+    color: rgba(235, 235, 240, 210);
+    font: 10pt "Segoe UI";
+    padding: 0px;
+}
+#badgeLabel {
+    background: transparent;
+    color: rgba(180, 180, 188, 175);
+    font: 10pt "Segoe UI";
+    padding: 0px;
+}
+#progressBar {
+    background: rgba(255, 255, 255, 42);
+    border: none;
+    border-radius: 1px;
+}
+#progressBar::chunk {
+    background: #e6e6eb;
+    border-radius: 1px;
+}
+</string>
+    </property>
+    <widget class="QFrame" name="splashCard">
+      <property name="geometry">
+        <rect>
+          <x>1</x>
+          <y>1</y>
+          <width>718</width>
+          <height>430</height>
+        </rect>
+      </property>
+      <property name="frameShape">
+        <enum>QFrame::NoFrame</enum>
+      </property>
+      <widget class="QLabel" name="heroLabel">
+        <property name="geometry">
+          <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>718</width>
+            <height>430</height>
+          </rect>
+        </property>
+        <property name="alignment">
+          <set>Qt::AlignCenter</set>
+        </property>
+      </widget>
+      <widget class="QWidget" name="scrimWidget" native="true">
+        <property name="geometry">
+          <rect>
+            <x>0</x>
+            <y>334</y>
+            <width>718</width>
+            <height>96</height>
+          </rect>
+        </property>
+        <layout class="QVBoxLayout" name="scrimLayout">
+          <property name="leftMargin">
+            <number>27</number>
+          </property>
+          <property name="topMargin">
+            <number>48</number>
+          </property>
+          <property name="rightMargin">
+            <number>27</number>
+          </property>
+          <property name="bottomMargin">
+            <number>19</number>
+          </property>
+          <property name="spacing">
+            <number>4</number>
+          </property>
+          <item>
+            <layout class="QHBoxLayout" name="statusRow">
+              <property name="spacing">
+                <number>8</number>
+              </property>
+              <item>
+                <widget class="QLabel" name="statusLabel">
+                  <property name="text">
+                    <string>Initializing frontend workspace…</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="badgeLabel">
+                  <property name="alignment">
+                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                  </property>
+                  <property name="text">
+                    <string>Frontend Shell</string>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </item>
+          <item>
+            <widget class="QProgressBar" name="progressBar">
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>3</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>16777215</width>
+                  <height>3</height>
+                </size>
+              </property>
+              <property name="maximum">
+                <number>1000</number>
+              </property>
+              <property name="value">
+                <number>0</number>
+              </property>
+              <property name="textVisible">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </widget>
+    </widget>
+  </widget>
+  <resources/>
+  <connections/>
+</ui>

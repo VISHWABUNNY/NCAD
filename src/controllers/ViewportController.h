@@ -1,0 +1,77 @@
+#pragma once
+
+#include "core/Types.h"
+#include "ui/contextmenu/ContextMenuCatalog.h"
+
+#include <QObject>
+
+class QLabel;
+class QPushButton;
+class QTimer;
+
+namespace Ui {
+class NCAD;
+}
+
+namespace ncad {
+
+class CommandPalettePopup;
+class CommentsBarWidget;
+class ICommandService;
+class ISceneService;
+class IViewportService;
+class PropertiesWidget;
+class ViewCubeWidget;
+class ViewportCanvasWidget;
+class ViewportNavBar;
+
+class ViewportController final : public QObject {
+    Q_OBJECT
+public:
+    ViewportController(Ui::NCAD *ui,
+                       IViewportService *viewport,
+                       ISceneService *scene,
+                       ICommandService *commands,
+                       PropertiesWidget *properties,
+                       QObject *parent = nullptr);
+
+    void showStatusHint(const QString &message);
+    void showCommandPopup(const QString &commandIdOrLabel);
+    void showCommandSearchPopup();
+    void showPreferencesPopup();
+    void showContextMenu(const ContextMenuRequest &request);
+
+signals:
+    void rollTimelineRequested(int step);
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
+private:
+    void setupCanvasAndStatusRow();
+    void setupViewCube();
+    void setupPropertiesOverlay();
+    void setupBottomOverlays();
+    void layoutRightOverlays();
+    void layoutBottomOverlays();
+    void mountActivePopup(CommandPalettePopup *popup);
+    void syncViewPreset(ViewPreset preset);
+    void updateCoordsReadout(const Vec3 &coords);
+
+    Ui::NCAD *m_ui = nullptr;
+    IViewportService *m_viewport = nullptr;
+    ISceneService *m_scene = nullptr;
+    ICommandService *m_commands = nullptr;
+    ViewCubeWidget *m_viewCube = nullptr;
+    PropertiesWidget *m_properties = nullptr;
+    QPushButton *m_propertiesRestoreBtn = nullptr;
+    CommandPalettePopup *m_activePopup = nullptr;
+    CommentsBarWidget *m_commentsBar = nullptr;
+    ViewportNavBar *m_navBar = nullptr;
+    ViewportCanvasWidget *m_canvas = nullptr;
+    QLabel *m_statusHint = nullptr;
+    QTimer *m_statusTimer = nullptr;
+    QString m_lastCommandLabel;
+};
+
+} // namespace ncad

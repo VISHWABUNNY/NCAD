@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>PropertiesBody</class>
+  <widget class="QWidget" name="PropertiesBody">
+    <property name="geometry">
+      <rect><x>0</x><y>0</y><width>226</width><height>340</height></rect>
+    </property>
+    <layout class="QVBoxLayout" name="rootLayout">
+      <property name="leftMargin"><number>0</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="topMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <property name="spacing"><number>0</number></property>
+      <item>
+        <widget class="QPushButton" name="selHeader">
+          <property name="text"><string>Selection</string></property>
+          <property name="paletteSectionHeader" stdset="0"><bool>true</bool></property>
+          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="selContent" native="true">
+          <layout class="QFormLayout" name="selForm">
+            <property name="leftMargin"><number>10</number></property>
+            <property name="rightMargin"><number>10</number></property>
+            <property name="topMargin"><number>2</number></property>
+            <property name="bottomMargin"><number>6</number></property>
+            <property name="horizontalSpacing"><number>8</number></property>
+            <property name="verticalSpacing"><number>4</number></property>
+            <item row="0" column="0"><widget class="QLabel" name="bodyLbl"><property name="text"><string>Body</string></property></widget></item>
+            <item row="0" column="1"><widget class="QComboBox" name="selectionCombo"><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+            <item row="1" column="0"><widget class="QLabel" name="matLbl"><property name="text"><string>Material</string></property></widget></item>
+            <item row="1" column="1"><widget class="QComboBox" name="materialCombo"><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+          </layout>
+        </widget>
+      </item>
+      <item><widget class="QFrame" name="div1"><property name="paletteDivider" stdset="0"><bool>true</bool></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property></widget></item>
+      <item>
+        <widget class="QPushButton" name="posHeader">
+          <property name="text"><string>Position (mm)</string></property>
+          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="posContent" native="true">
+          <layout class="QFormLayout" name="posForm">
+            <property name="leftMargin"><number>10</number></property>
+            <property name="rightMargin"><number>10</number></property>
+            <property name="topMargin"><number>2</number></property>
+            <property name="bottomMargin"><number>6</number></property>
+            <property name="horizontalSpacing"><number>8</number></property>
+            <property name="verticalSpacing"><number>4</number></property>
+            <item row="0" column="0"><widget class="QLabel" name="pxLbl"><property name="text"><string>X</string></property></widget></item>
+            <item row="0" column="1"><widget class="QDoubleSpinBox" name="posX"><property name="decimals"><number>3</number></property><property name="minimum"><double>-999999</double></property><property name="maximum"><double>999999</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+            <item row="1" column="0"><widget class="QLabel" name="pyLbl"><property name="text"><string>Y</string></property></widget></item>
+            <item row="1" column="1"><widget class="QDoubleSpinBox" name="posY"><property name="decimals"><number>3</number></property><property name="minimum"><double>-999999</double></property><property name="maximum"><double>999999</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+            <item row="2" column="0"><widget class="QLabel" name="pzLbl"><property name="text"><string>Z</string></property></widget></item>
+            <item row="2" column="1"><widget class="QDoubleSpinBox" name="posZ"><property name="decimals"><number>3</number></property><property name="minimum"><double>-999999</double></property><property name="maximum"><double>999999</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+          </layout>
+        </widget>
+      </item>
+      <item><widget class="QFrame" name="div2"><property name="paletteDivider" stdset="0"><bool>true</bool></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property></widget></item>
+      <item>
+        <widget class="QPushButton" name="rotHeader">
+          <property name="text"><string>Rotation (°)</string></property>
+          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="rotContent" native="true">
+          <layout class="QFormLayout" name="rotForm">
+            <property name="leftMargin"><number>10</number></property>
+            <property name="rightMargin"><number>10</number></property>
+            <property name="topMargin"><number>2</number></property>
+            <property name="bottomMargin"><number>6</number></property>
+            <property name="horizontalSpacing"><number>8</number></property>
+            <property name="verticalSpacing"><number>4</number></property>
+            <item row="0" column="0"><widget class="QLabel" name="rxLbl"><property name="text"><string>X</string></property></widget></item>
+            <item row="0" column="1"><widget class="QDoubleSpinBox" name="rotX"><property name="decimals"><number>3</number></property><property name="minimum"><double>-999999</double></property><property name="maximum"><double>999999</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+            <item row="1" column="0"><widget class="QLabel" name="ryLbl"><property name="text"><string>Y</string></property></widget></item>
+            <item row="1" column="1"><widget class="QDoubleSpinBox" name="rotY"><property name="decimals"><number>3</number></property><property name="minimum"><double>-999999</double></property><property name="maximum"><double>999999</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+            <item row="2" column="0"><widget class="QLabel" name="rzLbl"><property name="text"><string>Z</string></property></widget></item>
+            <item row="2" column="1"><widget class="QDoubleSpinBox" name="rotZ"><property name="decimals"><number>3</number></property><property name="minimum"><double>-999999</double></property><property name="maximum"><double>999999</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+          </layout>
+        </widget>
+      </item>
+      <item><widget class="QFrame" name="div3"><property name="paletteDivider" stdset="0"><bool>true</bool></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property></widget></item>
+      <item>
+        <widget class="QPushButton" name="scaleHeader">
+          <property name="text"><string>Scale</string></property>
+          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="scaleContent" native="true">
+          <layout class="QFormLayout" name="scaleForm">
+            <property name="leftMargin"><number>10</number></property>
+            <property name="rightMargin"><number>10</number></property>
+            <property name="topMargin"><number>2</number></property>
+            <property name="bottomMargin"><number>6</number></property>
+            <property name="horizontalSpacing"><number>8</number></property>
+            <property name="verticalSpacing"><number>4</number></property>
+            <item row="0" column="0"><widget class="QLabel" name="sxLbl"><property name="text"><string>X</string></property></widget></item>
+            <item row="0" column="1"><widget class="QDoubleSpinBox" name="scaleX"><property name="decimals"><number>3</number></property><property name="minimum"><double>0.001</double></property><property name="maximum"><double>999999</double></property><property name="value"><double>1</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+            <item row="1" column="0"><widget class="QLabel" name="syLbl"><property name="text"><string>Y</string></property></widget></item>
+            <item row="1" column="1"><widget class="QDoubleSpinBox" name="scaleY"><property name="decimals"><number>3</number></property><property name="minimum"><double>0.001</double></property><property name="maximum"><double>999999</double></property><property name="value"><double>1</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+            <item row="2" column="0"><widget class="QLabel" name="szLbl"><property name="text"><string>Z</string></property></widget></item>
+            <item row="2" column="1"><widget class="QDoubleSpinBox" name="scaleZ"><property name="decimals"><number>3</number></property><property name="minimum"><double>0.001</double></property><property name="maximum"><double>999999</double></property><property name="value"><double>1</double></property><property name="minimumSize"><size><width>122</width><height>0</height></size></property><property name="maximumSize"><size><width>122</width><height>16777215</height></size></property></widget></item>
+          </layout>
+        </widget>
+      </item>
+      <item><widget class="QFrame" name="div4"><property name="paletteDivider" stdset="0"><bool>true</bool></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property></widget></item>
+      <item>
+        <widget class="QPushButton" name="planesHeader">
+          <property name="text"><string>Construction Planes</string></property>
+          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="planesContent" native="true">
+          <layout class="QVBoxLayout" name="planesLayout">
+            <property name="leftMargin"><number>10</number></property>
+            <property name="rightMargin"><number>10</number></property>
+            <property name="topMargin"><number>2</number></property>
+            <property name="bottomMargin"><number>6</number></property>
+            <property name="spacing"><number>4</number></property>
+            <item>
+              <layout class="QHBoxLayout" name="xyRow">
+                <item><widget class="QLabel" name="xyLbl"><property name="text"><string>XY Plane</string></property></widget></item>
+                <item><spacer name="xySp"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item>
+                <item><widget class="QCheckBox" name="planeXY"><property name="text"><string/></property></widget></item>
+              </layout>
+            </item>
+            <item>
+              <layout class="QHBoxLayout" name="yzRow">
+                <item><widget class="QLabel" name="yzLbl"><property name="text"><string>YZ Plane</string></property></widget></item>
+                <item><spacer name="yzSp"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item>
+                <item><widget class="QCheckBox" name="planeYZ"><property name="text"><string/></property></widget></item>
+              </layout>
+            </item>
+            <item>
+              <layout class="QHBoxLayout" name="xzRow">
+                <item><widget class="QLabel" name="xzLbl"><property name="text"><string>XZ Plane</string></property></widget></item>
+                <item><spacer name="xzSp"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item>
+                <item><widget class="QCheckBox" name="planeXZ"><property name="text"><string/></property></widget></item>
+              </layout>
+            </item>
+          </layout>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources/>
+  <connections/>
+</ui>

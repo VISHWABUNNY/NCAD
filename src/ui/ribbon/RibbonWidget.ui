@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>RibbonWidget</class>
+  <widget class="QWidget" name="RibbonWidget">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1476</width>
+        <height>82</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>0</width>
+        <height>82</height>
+      </size>
+    </property>
+    <property name="maximumSize">
+      <size>
+        <width>16777215</width>
+        <height>82</height>
+      </size>
+    </property>
+    <property name="styleSheet">
+      <string>
+#RibbonWidget {
+    background: #272b33;
+    border: 1px solid #353a44;
+    border-radius: 9px;
+}
+#workspaceButton {
+    background: #2f343e;
+    border: 1px solid #454b57;
+    border-radius: 6px;
+    color: #eef0f4;
+    font: 600 11px "Segoe UI";
+    padding: 0px 18px 0px 8px;
+}
+#workspaceButton:hover {
+    background: #373d48;
+    border-color: #565d6b;
+}
+#workspaceButton:pressed {
+    background: #2c3038;
+}
+#workspaceButton::menu-indicator {
+    image: url(:/brand/chevron_down.png);
+    width: 9px;
+    height: 9px;
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    right: 9px;
+}
+#tabsContainer QPushButton {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0px;
+    color: #b4b9c4;
+    font: 600 10px "Segoe UI";
+    padding: 4px 10px 3px 10px;
+    min-height: 16px;
+}
+#tabsContainer QPushButton:hover {
+    color: #f0f2f6;
+    background: #30353f;
+}
+#tabsContainer QPushButton:checked {
+    color: #ffffff;
+    border-bottom: 2px solid #f4f5f7;
+    background: transparent;
+}
+#tabsContainer QPushButton[contextual="true"] {
+    color: #7db4e0;
+}
+#tabsContainer QPushButton[contextual="true"]:checked {
+    color: #b4dcff;
+    border-bottom: 2px solid #6ea8d8;
+}
+#toolbarCustomizeButton {
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    color: #9da4b2;
+    font: 600 11px "Segoe UI";
+    padding: 0px 6px;
+}
+#toolbarCustomizeButton:hover {
+    background: #353a45;
+    color: #f2f3f6;
+}
+#toolbarCustomizeButton::menu-indicator {
+    image: none;
+    width: 0px;
+}
+#tabsDivider {
+    background: #383e49;
+    min-height: 1px;
+    max-height: 1px;
+}
+QToolButton[class="ribbonTool"] {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 2px;
+}
+QToolButton[class="ribbonTool"]:hover {
+    background: #353a45;
+    border-color: #464d5b;
+}
+QToolButton[class="ribbonTool"]:pressed {
+    background: #2f343e;
+}
+QToolButton[class="ribbonTool"]:checked,
+QToolButton[class="ribbonTool"][highlighted="true"] {
+    background: #2f4556;
+    border: 1px solid #4e738c;
+}
+QToolButton[class="ribbonGroupLabel"] {
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    color: #b5bac6;
+    font: 600 9px "Segoe UI";
+    padding: 1px 10px 1px 4px;
+}
+QToolButton[class="ribbonGroupLabel"]:hover {
+    background: #353a45;
+    color: #f2f3f6;
+}
+QToolButton[class="ribbonGroupLabel"]::menu-indicator {
+    image: url(:/brand/chevron_down.png);
+    width: 7px;
+    height: 7px;
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    right: 2px;
+}
+QFrame[class="ribbonSep"] {
+    background: #3a404c;
+    min-width: 1px;
+    max-width: 1px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+</string>
+    </property>
+    <layout class="QHBoxLayout" name="ribbonRootLayout">
+      <property name="leftMargin">
+        <number>10</number>
+      </property>
+      <property name="rightMargin">
+        <number>10</number>
+      </property>
+      <property name="topMargin">
+        <number>6</number>
+      </property>
+      <property name="bottomMargin">
+        <number>6</number>
+      </property>
+      <property name="spacing">
+        <number>12</number>
+      </property>
+      <item>
+        <widget class="QToolButton" name="workspaceButton">
+          <property name="minimumSize">
+            <size>
+              <width>96</width>
+              <height>68</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>112</width>
+              <height>68</height>
+            </size>
+          </property>
+          <property name="text">
+            <string>DESIGN</string>
+          </property>
+          <property name="popupMode">
+            <enum>QToolButton::InstantPopup</enum>
+          </property>
+          <property name="toolTip">
+            <string>Switch Workspace</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <layout class="QVBoxLayout" name="ribbonRightLayout">
+          <property name="leftMargin">
+            <number>0</number>
+          </property>
+          <property name="rightMargin">
+            <number>0</number>
+          </property>
+          <property name="topMargin">
+            <number>0</number>
+          </property>
+          <property name="bottomMargin">
+            <number>0</number>
+          </property>
+          <property name="spacing">
+            <number>0</number>
+          </property>
+          <item>
+            <widget class="QWidget" name="tabsContainer" native="true">
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>22</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>16777215</width>
+                  <height>22</height>
+                </size>
+              </property>
+              <layout class="QHBoxLayout" name="tabsLayout">
+                <property name="leftMargin">
+                  <number>0</number>
+                </property>
+                <property name="topMargin">
+                  <number>0</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+                <property name="spacing">
+                  <number>6</number>
+                </property>
+                <item>
+                  <widget class="QPushButton" name="tabSolid">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>SOLID</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="checked">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabSketch">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>SKETCH</string>
+                    </property>
+                    <property name="toolTip">
+                      <string>Contextual Sketch Editing Tab (§3.3)</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                    <property name="contextual" stdset="0">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabSurface">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>SURFACE</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabMesh">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>MESH</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabForm">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>FORM</string>
+                    </property>
+                    <property name="toolTip">
+                      <string>Contextual Freeform / Subdivision Tab (§3.6)</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                    <property name="contextual" stdset="0">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabSheetMetal">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>SHEET METAL</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabPlastic">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>PLASTIC</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabAssembly">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>ASSEMBLY</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabManage">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>MANAGE</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabUtilities">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>UTILITIES</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabAutomation">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>AUTOMATION</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="tabSpectrum">
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>SPECTRUM</string>
+                    </property>
+                    <property name="toolTip">
+                      <string>NEE Spectrum Integration (§3.14)</string>
+                    </property>
+                    <property name="checkable">
+                      <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                      <bool>true</bool>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <spacer name="tabsStretch">
+                    <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                      <size>
+                        <width>1</width>
+                        <height>1</height>
+                      </size>
+                    </property>
+                  </spacer>
+                </item>
+                <item>
+                  <widget class="QToolButton" name="toolbarCustomizeButton">
+                    <property name="minimumSize">
+                      <size>
+                        <width>24</width>
+                        <height>20</height>
+                      </size>
+                    </property>
+                    <property name="maximumSize">
+                      <size>
+                        <width>24</width>
+                        <height>20</height>
+                      </size>
+                    </property>
+                    <property name="cursor">
+                      <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="text">
+                      <string>⋯</string>
+                    </property>
+                    <property name="popupMode">
+                      <enum>QToolButton::InstantPopup</enum>
+                    </property>
+                    <property name="toolTip">
+                      <string>Toolbar Customization &amp; Contextual Mode (§3.1)</string>
+                    </property>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+          </item>
+          <item>
+            <widget class="QFrame" name="tabsDivider">
+              <property name="frameShape">
+                <enum>QFrame::NoFrame</enum>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QWidget" name="groupsContainer" native="true">
+              <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                  <horstretch>1</horstretch>
+                  <verstretch>1</verstretch>
+                </sizepolicy>
+              </property>
+              <layout class="QHBoxLayout" name="groupsLayout">
+                <property name="leftMargin">
+                  <number>0</number>
+                </property>
+                <property name="topMargin">
+                  <number>4</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+                <property name="spacing">
+                  <number>6</number>
+                </property>
+              </layout>
+            </widget>
+          </item>
+        </layout>
+      </item>
+    </layout>
+  </widget>
+  <resources/>
+  <connections/>
+</ui>

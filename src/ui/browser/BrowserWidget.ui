@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>BrowserWidget</class>
+  <widget class="QWidget" name="BrowserWidget">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>256</width>
+        <height>320</height>
+      </rect>
+    </property>
+    <property name="styleSheet">
+      <string>
+#BrowserWidget {
+    background: transparent;
+}
+#browserHeader {
+    background: rgba(45, 50, 60, 232);
+    border: 1px solid rgba(74, 82, 98, 220);
+    border-radius: 3px;
+}
+#browserHeaderTitle {
+    color: #dfe3eb;
+    font: 600 10px "Segoe UI";
+    letter-spacing: 0.6px;
+    padding: 0px;
+}
+#browserHeader QToolButton {
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    padding: 2px;
+}
+#browserHeader QToolButton:hover {
+    background: rgba(255, 255, 255, 24);
+}
+#rowsHost {
+    background: transparent;
+}
+QWidget[class="browserRow"] {
+    background: rgba(54, 60, 72, 218);
+    border: 1px solid rgba(68, 76, 92, 165);
+    border-radius: 2px;
+}
+QWidget[class="browserRow"]:hover {
+    background: rgba(68, 76, 92, 238);
+    border-color: rgba(94, 106, 126, 200);
+}
+QWidget[class="browserRow"][rootRow="true"] {
+    background: rgba(34, 38, 46, 238);
+    border: 1px solid rgba(62, 69, 82, 180);
+}
+QWidget[class="browserRow"][selected="true"] {
+    background: rgba(54, 78, 102, 238);
+    border: 1px solid rgba(92, 142, 186, 220);
+}
+QLabel[class="browserRowLabel"] {
+    color: #d6dbe5;
+    font: 11px "Segoe UI";
+    background: transparent;
+    padding: 0px 4px 0px 2px;
+}
+QLabel[class="browserRowLabel"][rootRow="true"] {
+    color: #f3f5f8;
+    font: 700 11px "Segoe UI";
+}
+QToolButton[class="browserRowBtn"] {
+    background: transparent;
+    border: none;
+    border-radius: 2px;
+    padding: 0px;
+}
+QToolButton[class="browserRowBtn"]:hover {
+    background: rgba(255, 255, 255, 24);
+}
+#radioPill {
+    background: rgba(54, 60, 72, 228);
+    border: 1px solid rgba(72, 80, 96, 180);
+    border-radius: 2px;
+    padding: 2px;
+}
+#radioPill:hover {
+    background: rgba(70, 78, 94, 240);
+}
+</string>
+    </property>
+    <layout class="QVBoxLayout" name="browserRootLayout">
+      <property name="leftMargin">
+        <number>0</number>
+      </property>
+      <property name="rightMargin">
+        <number>0</number>
+      </property>
+      <property name="topMargin">
+        <number>0</number>
+      </property>
+      <property name="bottomMargin">
+        <number>0</number>
+      </property>
+      <property name="spacing">
+        <number>4</number>
+      </property>
+      <item>
+        <widget class="QFrame" name="browserHeader">
+          <property name="minimumSize">
+            <size>
+              <width>246</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>246</width>
+              <height>24</height>
+            </size>
+          </property>
+          <layout class="QHBoxLayout" name="browserHeaderLayout">
+            <property name="leftMargin">
+              <number>5</number>
+            </property>
+            <property name="rightMargin">
+              <number>5</number>
+            </property>
+            <property name="topMargin">
+              <number>0</number>
+            </property>
+            <property name="bottomMargin">
+              <number>0</number>
+            </property>
+            <property name="spacing">
+              <number>4</number>
+            </property>
+            <item>
+              <widget class="QToolButton" name="collapseSideButton">
+                <property name="minimumSize">
+                  <size>
+                    <width>18</width>
+                    <height>18</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>18</width>
+                    <height>18</height>
+                  </size>
+                </property>
+                <property name="toolTip">
+                  <string>Hide Browser</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="browserHeaderTitle">
+                <property name="text">
+                  <string>BROWSER</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <spacer name="headerSpacer">
+                <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                  <size>
+                    <width>1</width>
+                    <height>1</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QToolButton" name="minimizeButton">
+                <property name="minimumSize">
+                  <size>
+                    <width>18</width>
+                    <height>18</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>18</width>
+                    <height>18</height>
+                  </size>
+                </property>
+                <property name="toolTip">
+                  <string>Collapse / Expand Browser Tree</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="rowsHost" native="true">
+          <layout class="QVBoxLayout" name="rowsLayout">
+            <property name="leftMargin">
+              <number>0</number>
+            </property>
+            <property name="rightMargin">
+              <number>0</number>
+            </property>
+            <property name="topMargin">
+              <number>0</number>
+            </property>
+            <property name="bottomMargin">
+              <number>0</number>
+            </property>
+            <property name="spacing">
+              <number>3</number>
+            </property>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <spacer name="browserBottomSpacer">
+          <property name="orientation">
+            <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+            <size>
+              <width>1</width>
+              <height>1</height>
+            </size>
+          </property>
+        </spacer>
+      </item>
+    </layout>
+  </widget>
+</ui>

@@ -1,0 +1,363 @@
+#include "controllers/ViewportController.h"
+
+#include "interfaces/IBackendServices.h"
+#include "ui/ViewportCanvasWidget.h"
+#include "ui/bottombar/CommentsBarWidget.h"
+#include "ui/bottombar/ViewportNavBar.h"
+#include "ui/contextmenu/ContextMenuFactory.h"
+#include "ui/palette/CommandPalettePopup.h"
+#include "ui/properties/PropertiesWidget.h"
+#include "ui/ribbon/Section3Catalog.h"
+#include "ui/viewport/ViewCubeWidget.h"
+#include "ui_mainwindow.h"
+
+#include <QEvent>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QPushButton>
+#include <QTimer>
+#include <QVBoxLayout>
+
+namespace ncad {
+
+namespace {
+
+QString formatCoord(double v)
+{
+    return QString::number(v, 'f', 2);
+}
+
+QString toolDisplayName(const QString &toolId)
+{
+    if (toolId.isEmpty()) {
+        return QStringLiteral("Select");
+    }
+    QString label = toolId;
+    label[0] = label[0].toUpper();
+    return label;
+}
+
+} // namespace
+
+ViewportController::ViewportController(Ui::NCAD *ui,
+                                       IViewportService *viewport,
+                                       ISceneService *scene,
+                                       ICommandService *commands,
+                                       PropertiesWidget *properties,
+                                       QObject *parent)
+    : QObject(parent)
+    , m_ui(ui)
+    , m_viewport(viewport)
+    , m_scene(scene)
+    , m_commands(commands)
+    , m_properties(properties)
+    , m_statusTimer(new QTimer(this))
+{
+    m_statusTimer->setSingleShot(true);
+    m_statusTimer->setInterval(3200);
+    connect(m_statusTimer, &QTimer::timeout, this, [this]() {
+        if (m_statusHint) {
+            m_statusHint->clear();
+        }
+    });
+
+    setupCanvasAndStatusRow();
+    setupViewCube();
+    setupPropertiesOverlay();
+    setupBottomOverlays();
+
+    connect(m_viewport, &IViewportService::viewPresetChanged, this, &ViewportController::syncViewPreset);
+    connect(m_viewport, &IViewportService::cursorCoordsChanged, this, &ViewportController::updateCoordsReadout);
+
+    connect(m_scene, &ISceneService::planeVisibilityChanged, this, [this](const PlaneVisibility &planes) {
+        m_canvas->setPlaneVisibility(planes);
+    });
+    connect(m_commands, &ICommandService::activeToolChanged, this, [this](const QString &toolId) {
+        m_canvas->setActiveToolLabel(toolDisplayName(toolId));
+        if (m_navBar) {
+            m_navBar->setActiveToolId(toolId);
+        }
+    });
+    connect(m_commands, &ICommandService::commandExecuted, this, [this](const QString &cmdId, const QString &) {
+        const QString display = toolDisplayName(cmdId);
+        if (!cmdId.isEmpty() && cmdId != QStringLiteral("repeat last command")) {
+            m_lastCommandLabel = display;
+        }
+        const QString low = cmdId.toLower();
+        if (low == QStringLiteral("command search")) {
+            showCommandSearchPopup();
+            return;
+        }
+        if (low == QStringLiteral("sketch") || low == QStringLiteral("create sketch") ||
+            low == QStringLiteral("edit sketch")) {
+            showCommandPopup(QStringLiteral("Sketch"));
+            return;
+        }
+        if (low == QStringLiteral("orbit") || low == QStringLiteral("pan") ||
+            low == QStringLiteral("zoom") || low == QStringLiteral("window selection") ||
+            low == QStringLiteral("select")) {
+            return;
+        }
+        showCommandPopup(cmdId);
+    });
+
+    syncViewPreset(m_viewport->viewPreset());
+    m_canvas->setPlaneVisibility(m_scene->planeVisibility());
+    m_canvas->setActiveToolLabel(toolDisplayName(m_commands->activeToolId()));
+    updateCoordsReadout({});
+}
+
+void ViewportController::showStatusHint(const QString &message)
+{
+    if (!m_statusHint) {
+        return;
+    }
+    m_statusHint->setText(message);
+    m_statusTimer->start();
+}
+
+void ViewportController::showCommandPopup(const QString &commandIdOrLabel)
+{
+    const bool isSketch = commandIdOrLabel.compare(QStringLiteral("Sketch"), Qt::CaseInsensitive) == 0;
+    CommandPalettePopup *popup = isSketch
+        ? CommandPalettePopup::createSketchPalette(m_ui->viewportHost)
+        : CommandPalettePopup::createCommandPopup(commandIdOrLabel, m_ui->viewportHost);
+    mountActivePopup(popup);
+}
+
+void ViewportController::showPreferencesPopup()
+{
+    mountActivePopup(CommandPalettePopup::createPreferencesPalette(m_ui->viewportHost));
+}
+
+void ViewportController::showCommandSearchPopup()
+{
+    QStringList names;
+    const auto allDescriptors = section3::allCommandDescriptors();
+    names.reserve(allDescriptors.size());
+    for (const auto &desc : allDescriptors) {
+        names.append(desc.label);
+    }
+    const auto svcDescriptors = m_commands->availableCommands();
+    for (const auto &desc : svcDescriptors) {
+        names.append(desc.label);
+    }
+    names.removeDuplicates();
+    CommandPalettePopup *popup = CommandPalettePopup::createCommandSearchPalette(names, m_ui->viewportHost);
+    connect(popup, &CommandPalettePopup::commandSelected, m_commands, &ICommandService::executeCommand);
+    mountActivePopup(popup);
+}
+
+void ViewportController::showContextMenu(const ContextMenuRequest &request)
+{
+    ContextMenuFactory::show(request, m_lastCommandLabel, m_ui->viewportHost,
+                             [this](const QString &cmdId, const QString &label, const ContextMenuRequest &req) {
+        if (cmdId == QStringLiteral("repeat_last")) {
+            if (!m_lastCommandLabel.isEmpty()) {
+                m_commands->executeCommand(m_lastCommandLabel);
+            }
+            return;
+        }
+        if (cmdId == QStringLiteral("command_search")) {
+            showCommandSearchPopup();
+            return;
+        }
+        if (cmdId == QStringLiteral("fit_all")) {
+            m_viewport->fitToView();
+            return;
+        }
+        if (cmdId == QStringLiteral("home_view")) {
+            m_viewport->setViewPreset(ViewPreset::Iso);
+            showStatusHint(QStringLiteral("Home View (Iso)"));
+            return;
+        }
+        if (cmdId == QStringLiteral("properties")) {
+            if (m_properties) {
+                m_properties->setVisible(true);
+            }
+            if (m_propertiesRestoreBtn) {
+                m_propertiesRestoreBtn->setVisible(false);
+            }
+            layoutRightOverlays();
+            return;
+        }
+        if (cmdId == QStringLiteral("roll_marker_here") && req.timelineStep >= 0) {
+            emit rollTimelineRequested(req.timelineStep);
+            showStatusHint(QStringLiteral("Rolled history marker to step %1").arg(req.timelineStep));
+            return;
+        }
+        if (cmdId == QStringLiteral("display_settings")) {
+            showStatusHint(QStringLiteral("Display Settings (use bottom nav bar)"));
+            return;
+        }
+        m_commands->executeCommand(label);
+    });
+}
+
+bool ViewportController::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == m_ui->viewportHost &&
+        (event->type() == QEvent::Resize || event->type() == QEvent::Show)) {
+        if (m_canvas) {
+            m_canvas->setGeometry(m_ui->viewportHost->rect());
+            m_canvas->lower();
+        }
+        layoutRightOverlays();
+        layoutBottomOverlays();
+    }
+    return QObject::eventFilter(watched, event);
+}
+
+void ViewportController::setupCanvasAndStatusRow()
+{
+    m_canvas = m_ui->canvas;
+    m_canvas->setGeometry(m_ui->viewportHost->rect());
+    m_canvas->lower();
+    m_ui->viewportHost->installEventFilter(this);
+
+    connect(m_canvas, &ViewportCanvasWidget::cursorPositionChanged, this, &ViewportController::updateCoordsReadout);
+    connect(m_canvas, &ViewportCanvasWidget::contextMenuRequested, this, [this](const QPoint &globalPos) {
+        showContextMenu({ContextTarget::EmptyViewport, QString(), -1, globalPos});
+    });
+
+    m_statusHint = m_ui->statusHint;
+}
+
+void ViewportController::setupViewCube()
+{
+    m_viewCube = m_ui->viewCube;
+    m_viewCube->setViewPreset(m_viewport->viewPreset(), false);
+    connect(m_viewCube, &ViewCubeWidget::viewPresetSelected,
+            m_viewport, &IViewportService::setViewPreset);
+}
+
+void ViewportController::setupPropertiesOverlay()
+{
+    if (!m_properties) {
+        return;
+    }
+
+    m_propertiesRestoreBtn = m_ui->propertiesRestoreBtn;
+    m_propertiesRestoreBtn->setVisible(false);
+
+    connect(m_properties, &FloatingPalette::closeOrDockRequested, this, [this]() {
+        m_properties->setVisible(false);
+        m_propertiesRestoreBtn->setVisible(true);
+        layoutRightOverlays();
+    });
+    connect(m_propertiesRestoreBtn, &QPushButton::clicked, this, [this]() {
+        m_propertiesRestoreBtn->setVisible(false);
+        m_properties->setVisible(true);
+        layoutRightOverlays();
+    });
+
+    layoutRightOverlays();
+}
+
+void ViewportController::setupBottomOverlays()
+{
+    m_commentsBar = m_ui->commentsBar;
+    connect(m_commentsBar, &CommentsBarWidget::addCommentRequested, this, [this]() {
+        showStatusHint(QStringLiteral("Comments drawer placeholder (backend not connected)"));
+    });
+
+    m_navBar = m_ui->navBar;
+    m_navBar->setActiveToolId(m_commands->activeToolId());
+    connect(m_navBar, &ViewportNavBar::toolSelected, m_commands, &ICommandService::setActiveTool);
+    connect(m_navBar, &ViewportNavBar::fitRequested, m_viewport, &IViewportService::fitToView);
+    connect(m_navBar, &ViewportNavBar::lookAtRequested, this, [this]() {
+        showStatusHint(QStringLiteral("Look At requested (frontend preview)"));
+    });
+    connect(m_navBar, &ViewportNavBar::commandTriggered, m_commands, &ICommandService::executeCommand);
+
+    layoutBottomOverlays();
+}
+
+void ViewportController::layoutBottomOverlays()
+{
+    const int w = m_ui->viewportHost->width();
+    const int h = m_ui->viewportHost->height();
+
+    if (m_commentsBar) {
+        m_commentsBar->move(8, qMax(8, h - m_commentsBar->height() - 8));
+        m_commentsBar->raise();
+    }
+    if (m_navBar) {
+        m_navBar->move(qMax(8, (w - m_navBar->width()) / 2), qMax(8, h - m_navBar->height() - 6));
+        m_navBar->raise();
+    }
+}
+
+void ViewportController::layoutRightOverlays()
+{
+    const int w = m_ui->viewportHost->width();
+    const int cubeTopY = 6;
+    int propsTopY = 12;
+
+    if (m_viewCube) {
+        m_viewCube->move(qMax(10, w - m_viewCube->width() - 8), cubeTopY);
+        m_viewCube->raise();
+        propsTopY = cubeTopY + m_viewCube->height() + 8;
+    }
+
+    const bool propsShown = m_properties && !m_properties->isHidden();
+    if (propsShown) {
+        m_properties->layout()->activate();
+        m_properties->adjustSize();
+        m_properties->move(qMax(10, w - m_properties->width() - 10), propsTopY);
+        m_properties->raise();
+    }
+    if (m_propertiesRestoreBtn && !m_propertiesRestoreBtn->isHidden()) {
+        m_propertiesRestoreBtn->adjustSize();
+        m_propertiesRestoreBtn->move(qMax(10, w - m_propertiesRestoreBtn->width() - 10), propsTopY);
+        m_propertiesRestoreBtn->raise();
+    }
+    if (m_activePopup && !m_activePopup->isHidden()) {
+        const int offsetX = propsShown ? (m_properties->width() + 20) : 10;
+        m_activePopup->move(qMax(10, w - m_activePopup->width() - offsetX), propsTopY);
+        m_activePopup->raise();
+    }
+}
+
+void ViewportController::mountActivePopup(CommandPalettePopup *popup)
+{
+    if (m_activePopup) {
+        m_activePopup->close();
+        m_activePopup->deleteLater();
+        m_activePopup = nullptr;
+    }
+
+    m_activePopup = popup;
+    popup->setAttribute(Qt::WA_DeleteOnClose, true);
+    connect(popup, &QObject::destroyed, this, [this, popup]() {
+        if (m_activePopup == popup) {
+            m_activePopup = nullptr;
+        }
+    });
+    connect(popup, &CommandPalettePopup::actionAccepted, this, [this](const QString &summary) {
+        showStatusHint(summary);
+    });
+
+    popup->show();
+    layoutRightOverlays();
+}
+
+void ViewportController::syncViewPreset(ViewPreset preset)
+{
+    if (m_viewCube) {
+        m_viewCube->setViewPreset(preset, true);
+    }
+    if (m_canvas) {
+        m_canvas->setViewPreset(preset);
+    }
+}
+
+void ViewportController::updateCoordsReadout(const Vec3 &coords)
+{
+    m_ui->coords->setText(QStringLiteral("X  %1     Y  %2     Z  %3    mm")
+                              .arg(formatCoord(coords.x), 7)
+                              .arg(formatCoord(coords.y), 7)
+                              .arg(formatCoord(coords.z), 7));
+}
+
+} // namespace ncad

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>TimelineWidget</class>
+  <widget class="QFrame" name="TimelineWidget">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1200</width>
+        <height>32</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>0</width>
+        <height>32</height>
+      </size>
+    </property>
+    <property name="maximumSize">
+      <size>
+        <width>16777215</width>
+        <height>32</height>
+      </size>
+    </property>
+    <property name="styleSheet">
+      <string>
+#TimelineWidget {
+    background: #2f343e;
+    border-top: 1px solid #434a58;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0px;
+}
+#TimelineWidget QToolButton {
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    padding: 3px;
+}
+#TimelineWidget QToolButton:hover {
+    background: rgba(255, 255, 255, 20);
+}
+#TimelineWidget QToolButton:pressed {
+    background: rgba(255, 255, 255, 32);
+}
+</string>
+    </property>
+    <layout class="QHBoxLayout" name="timelineRootLayout">
+      <property name="leftMargin">
+        <number>6</number>
+      </property>
+      <property name="rightMargin">
+        <number>8</number>
+      </property>
+      <property name="topMargin">
+        <number>0</number>
+      </property>
+      <property name="bottomMargin">
+        <number>0</number>
+      </property>
+      <property name="spacing">
+        <number>2</number>
+      </property>
+      <item>
+        <widget class="QToolButton" name="firstButton">
+          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="toolTip"><string>Move to Beginning</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="previousButton">
+          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="toolTip"><string>Step Backward</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="playButton">
+          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="toolTip"><string>Play</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="nextButton">
+          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="toolTip"><string>Step Forward</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="lastButton">
+          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
+          <property name="toolTip"><string>Move to End</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="ncad::TimelineTrackWidget" name="trackContainer" native="true">
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="settingsButton">
+          <property name="minimumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="toolTip"><string>Timeline Settings</string></property>
+          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <customwidgets>
+    <customwidget>
+      <class>ncad::TimelineTrackWidget</class>
+      <extends>QWidget</extends>
+      <header>ui/bottombar/TimelineTrackWidget.h</header>
+    </customwidget>
+  </customwidgets>
+  <resources/>
+  <connections/>
+</ui>

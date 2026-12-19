@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>SketchPaletteBody</class>
+  <widget class="QWidget" name="SketchPaletteBody">
+    <layout class="QVBoxLayout" name="rootLayout">
+      <property name="leftMargin"><number>0</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="topMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <property name="spacing"><number>0</number></property>
+      <item>
+        <widget class="QPushButton" name="statusHeader">
+          <property name="text"><string>Status: Constrained (DOF: 0)</string></property>
+          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="statusContent" native="true">
+          <layout class="QHBoxLayout" name="statusRow">
+            <property name="leftMargin"><number>10</number></property>
+            <property name="rightMargin"><number>10</number></property>
+            <property name="topMargin"><number>2</number></property>
+            <property name="bottomMargin"><number>6</number></property>
+            <item><widget class="QPushButton" name="lookAtBtn"><property name="text"><string>Look At</string></property><property name="minimumSize"><size><width>0</width><height>20</height></size></property><property name="styleSheet"><string>QPushButton { background: rgba(58,65,78,220); border: 1px solid rgba(92,102,120,210); border-radius: 2px; color: #e4e7ee; font: 10px "Segoe UI"; padding: 1px 8px; } QPushButton:hover { background: rgba(74,82,98,240); }</string></property></widget></item>
+            <item><spacer name="stSp"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item>
+            <item><widget class="QPushButton" name="computeBtn"><property name="text"><string>Compute</string></property><property name="minimumSize"><size><width>0</width><height>20</height></size></property><property name="styleSheet"><string>QPushButton { background: rgba(58,65,78,220); border: 1px solid rgba(92,102,120,210); border-radius: 2px; color: #e4e7ee; font: 10px "Segoe UI"; padding: 1px 8px; } QPushButton:hover { background: rgba(74,82,98,240); }</string></property></widget></item>
+          </layout>
+        </widget>
+      </item>
+      <item><widget class="QFrame" name="div1"><property name="paletteDivider" stdset="0"><bool>true</bool></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property></widget></item>
+      <item>
+        <widget class="QPushButton" name="optionsHeader">
+          <property name="text"><string>Sketch Options (§3.3)</string></property>
+          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="optionsContent" native="true">
+          <layout class="QVBoxLayout" name="optionsLayout">
+            <property name="leftMargin"><number>10</number></property>
+            <property name="rightMargin"><number>10</number></property>
+            <property name="topMargin"><number>2</number></property>
+            <property name="bottomMargin"><number>6</number></property>
+            <property name="spacing"><number>4</number></property>
+            <item><layout class="QHBoxLayout" name="rConst"><item><widget class="QLabel" name="lConst"><property name="text"><string>Construction mode</string></property></widget></item><item><spacer name="sConst"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkConstructionMode"/></item></layout></item>
+            <item><layout class="QHBoxLayout" name="rCenter"><item><widget class="QLabel" name="lCenter"><property name="text"><string>Centreline mode</string></property></widget></item><item><spacer name="sCenter"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkCentrelineMode"/></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r1"><item><widget class="QLabel" name="l1"><property name="text"><string>Show profile regions</string></property></widget></item><item><spacer name="s1"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkProfile"><property name="checked"><bool>true</bool></property></widget></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r2"><item><widget class="QLabel" name="l2"><property name="text"><string>Show points</string></property></widget></item><item><spacer name="s2"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkPoints"><property name="checked"><bool>true</bool></property></widget></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r3"><item><widget class="QLabel" name="l3"><property name="text"><string>Show constraints</string></property></widget></item><item><spacer name="s3"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkConstraints"><property name="checked"><bool>true</bool></property></widget></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r4"><item><widget class="QLabel" name="l4"><property name="text"><string>Show dimensions</string></property></widget></item><item><spacer name="s4"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkDimensions"><property name="checked"><bool>true</bool></property></widget></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r5"><item><widget class="QLabel" name="l5"><property name="text"><string>Show projected geometry</string></property></widget></item><item><spacer name="s5"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkProjected"><property name="checked"><bool>true</bool></property></widget></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r6"><item><widget class="QLabel" name="l6"><property name="text"><string>Show grid</string></property></widget></item><item><spacer name="s6"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkGrid"><property name="checked"><bool>true</bool></property></widget></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r7"><item><widget class="QLabel" name="l7"><property name="text"><string>Snap to grid</string></property></widget></item><item><spacer name="s7"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkSnap"><property name="checked"><bool>true</bool></property></widget></item></layout></item>
+            <item><layout class="QHBoxLayout" name="rInfer"><item><widget class="QLabel" name="lInfer"><property name="text"><string>Inference / auto constraints</string></property></widget></item><item><spacer name="sInfer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkInference"><property name="checked"><bool>true</bool></property></widget></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r8"><item><widget class="QLabel" name="l8"><property name="text"><string>3D sketch mode</string></property></widget></item><item><spacer name="s8"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chk3D"/></item></layout></item>
+            <item><layout class="QHBoxLayout" name="r9"><item><widget class="QLabel" name="l9"><property name="text"><string>Slice / section view</string></property></widget></item><item><spacer name="s9"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkSlice"/></item></layout></item>
+            <item><layout class="QHBoxLayout" name="rDof"><item><widget class="QLabel" name="lDof"><property name="text"><string>Show degrees of freedom</string></property></widget></item><item><spacer name="sDof"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkDof"/></item></layout></item>
+            <item><layout class="QHBoxLayout" name="rHide"><item><widget class="QLabel" name="lHide"><property name="text"><string>Hide external bodies</string></property></widget></item><item><spacer name="sHide"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item><item><widget class="QCheckBox" name="chkHideExternal"/></item></layout></item>
+          </layout>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources/>
+  <connections/>
+</ui>

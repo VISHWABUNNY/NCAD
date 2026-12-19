@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>FloatingPalette</class>
+  <widget class="QFrame" name="FloatingPalette">
+    <property name="geometry">
+      <rect><x>0</x><y>0</y><width>236</width><height>200</height></rect>
+    </property>
+    <property name="styleSheet">
+      <string>
+#FloatingPalette, QFrame[paletteFrame="true"] {
+    background: rgba(50, 56, 67, 236);
+    border: 1px solid rgba(78, 86, 102, 225);
+    border-radius: 3px;
+}
+#paletteHeader {
+    background: rgba(44, 49, 58, 244);
+    border-bottom: 1px solid rgba(70, 78, 92, 210);
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+}
+#paletteTitle {
+    color: #dfe3eb;
+    font: 600 10px "Segoe UI";
+    letter-spacing: 0.5px;
+    background: transparent;
+    padding: 0px;
+}
+#paletteMinBtn, #paletteDockBtn {
+    background: transparent;
+    border: none;
+    border-radius: 2px;
+    padding: 2px;
+}
+#paletteMinBtn:hover, #paletteDockBtn:hover {
+    background: rgba(255, 255, 255, 24);
+}
+#paletteDivider, QFrame[paletteDivider="true"] {
+    background: rgba(74, 82, 98, 200);
+    min-height: 1px;
+    max-height: 1px;
+    margin: 2px 6px;
+}
+QPushButton[paletteSectionHeader="true"] {
+    background: transparent;
+    border: none;
+    color: #d6dbe5;
+    font: 600 11px "Segoe UI";
+    text-align: left;
+    padding: 1px 8px;
+    min-height: 20px;
+    max-height: 20px;
+}
+QPushButton[paletteSectionHeader="true"]:hover {
+    color: #ffffff;
+}
+#paletteBody QLabel {
+    color: #cfd4de;
+    font: 11px "Segoe UI";
+    background: transparent;
+    padding: 1px 0px;
+}
+#paletteBody QComboBox,
+#paletteBody QDoubleSpinBox,
+#paletteBody QLineEdit {
+    background: rgba(31, 35, 42, 235);
+    border: 1px solid rgba(78, 86, 102, 210);
+    border-radius: 2px;
+    color: #eef1f6;
+    font: 11px "Segoe UI";
+    padding: 2px 5px;
+    min-height: 18px;
+}
+#paletteBody QComboBox:focus,
+#paletteBody QDoubleSpinBox:focus,
+#paletteBody QLineEdit:focus {
+    border-color: #6ea8d8;
+}
+#paletteBody QComboBox {
+    padding-right: 18px;
+}
+#paletteBody QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 16px;
+    border-left: 1px solid rgba(74, 82, 98, 160);
+    background: rgba(44, 50, 60, 210);
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+#paletteBody QComboBox::down-arrow {
+    image: url(:/brand/chevron_down.png);
+    width: 9px;
+    height: 9px;
+    border: none;
+}
+#paletteBody QDoubleSpinBox {
+    padding-right: 18px;
+}
+#paletteBody QDoubleSpinBox::up-button,
+#paletteBody QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    width: 16px;
+    background: rgba(44, 50, 60, 235);
+    border-left: 1px solid rgba(74, 82, 98, 180);
+}
+#paletteBody QDoubleSpinBox::up-button {
+    subcontrol-position: top right;
+    border-top-right-radius: 2px;
+    border-bottom: 1px solid rgba(74, 82, 98, 120);
+}
+#paletteBody QDoubleSpinBox::down-button {
+    subcontrol-position: bottom right;
+    border-bottom-right-radius: 2px;
+}
+#paletteBody QDoubleSpinBox::up-button:hover,
+#paletteBody QDoubleSpinBox::down-button:hover {
+    background: rgba(68, 76, 92, 245);
+}
+#paletteBody QDoubleSpinBox::up-arrow {
+    image: url(:/brand/chevron_up.png);
+    width: 8px;
+    height: 8px;
+    border: none;
+}
+#paletteBody QDoubleSpinBox::down-arrow {
+    image: url(:/brand/chevron_down.png);
+    width: 8px;
+    height: 8px;
+    border: none;
+}
+#paletteBody QCheckBox {
+    spacing: 0px;
+    background: transparent;
+}
+#paletteBody QCheckBox::indicator {
+    width: 13px;
+    height: 13px;
+    border-radius: 2px;
+    border: 1px solid rgba(112, 120, 136, 220);
+    background: rgba(38, 43, 52, 220);
+}
+#paletteBody QCheckBox::indicator:hover {
+    border-color: #dce0e8;
+}
+#paletteBody QCheckBox::indicator:checked {
+    image: url(:/brand/checkbox_check.png);
+    border: none;
+    background: transparent;
+}
+#paletteFooter {
+    background: rgba(46, 51, 61, 240);
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+#paletteFooter QPushButton {
+    background: rgba(58, 65, 78, 240);
+    border: 1px solid rgba(98, 108, 126, 220);
+    border-radius: 2px;
+    color: #e4e7ee;
+    font: 11px "Segoe UI";
+    padding: 3px 10px;
+    min-height: 18px;
+}
+#paletteFooter QPushButton:hover {
+    background: rgba(72, 80, 96, 245);
+    border-color: rgba(124, 136, 158, 235);
+}
+</string>
+    </property>
+    <layout class="QVBoxLayout" name="paletteRootLayout">
+      <property name="leftMargin"><number>0</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="topMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <property name="spacing"><number>0</number></property>
+      <item>
+        <widget class="QFrame" name="paletteHeader">
+          <property name="minimumSize"><size><width>0</width><height>24</height></size></property>
+          <property name="maximumSize"><size><width>16777215</width><height>24</height></size></property>
+          <layout class="QHBoxLayout" name="paletteHeaderLayout">
+            <property name="leftMargin"><number>5</number></property>
+            <property name="rightMargin"><number>5</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="bottomMargin"><number>0</number></property>
+            <property name="spacing"><number>4</number></property>
+            <item>
+              <widget class="QToolButton" name="paletteMinBtn">
+                <property name="minimumSize"><size><width>18</width><height>18</height></size></property>
+                <property name="maximumSize"><size><width>18</width><height>18</height></size></property>
+                <property name="toolTip"><string>Collapse / Expand</string></property>
+                <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="paletteTitle">
+                <property name="text"><string>PALETTE</string></property>
+              </widget>
+            </item>
+            <item>
+              <spacer name="paletteHeaderSpacer">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QToolButton" name="paletteDockBtn">
+                <property name="minimumSize"><size><width>18</width><height>18</height></size></property>
+                <property name="maximumSize"><size><width>18</width><height>18</height></size></property>
+                <property name="toolTip"><string>Hide / Close</string></property>
+                <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="paletteBody" native="true">
+          <layout class="QVBoxLayout" name="paletteBodyLayout">
+            <property name="leftMargin"><number>0</number></property>
+            <property name="rightMargin"><number>0</number></property>
+            <property name="topMargin"><number>2</number></property>
+            <property name="bottomMargin"><number>4</number></property>
+            <property name="spacing"><number>0</number></property>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QFrame" name="paletteDivider">
+          <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="paletteFooter" native="true">
+          <layout class="QHBoxLayout" name="paletteFooterLayout">
+            <property name="leftMargin"><number>8</number></property>
+            <property name="rightMargin"><number>8</number></property>
+            <property name="topMargin"><number>6</number></property>
+            <property name="bottomMargin"><number>6</number></property>
+            <property name="spacing"><number>6</number></property>
+            <item>
+              <spacer name="paletteFooterSpacer">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property>
+              </spacer>
+            </item>
+          </layout>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources/>
+  <connections/>
+</ui>

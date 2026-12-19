@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>AboutDialog</class>
+  <widget class="QDialog" name="AboutDialog">
+    <property name="geometry">
+      <rect><x>0</x><y>0</y><width>520</width><height>410</height></rect>
+    </property>
+    <property name="minimumSize"><size><width>520</width><height>0</height></size></property>
+    <property name="maximumSize"><size><width>520</width><height>16777215</height></size></property>
+    <property name="windowTitle"><string>About NCAD</string></property>
+    <property name="styleSheet">
+      <string>
+QDialog { background: #141416; color: #eeeeef; }
+QLabel { background: transparent; color: #c8c8ce; font: 13px "Segoe UI"; }
+#aboutTitle { color: #ffffff; font: bold 15px "Segoe UI"; }
+QPushButton { background: #26262a; color: #eeeeef; border: 1px solid #44444a; border-radius: 6px; padding: 6px 18px; }
+QPushButton:hover { background: #34343a; }
+</string>
+    </property>
+    <layout class="QVBoxLayout" name="aboutRootLayout">
+      <property name="leftMargin"><number>0</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="topMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>16</number></property>
+      <property name="spacing"><number>12</number></property>
+      <item>
+        <widget class="QLabel" name="bannerLabel">
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+        </widget>
+      </item>
+      <item>
+        <layout class="QVBoxLayout" name="aboutTextLayout">
+          <property name="leftMargin"><number>20</number></property>
+          <property name="rightMargin"><number>20</number></property>
+          <property name="topMargin"><number>4</number></property>
+          <property name="bottomMargin"><number>0</number></property>
+          <property name="spacing"><number>6</number></property>
+          <item>
+            <widget class="QLabel" name="aboutTitle">
+              <property name="text"><string>NCAD  —  Frontend Shell</string></property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QLabel" name="aboutDescription">
+              <property name="text"><string>Modular Qt 6 Widgets interface built with .ui files and clean service contracts, ready for CAD kernel and backend integration.</string></property>
+              <property name="wordWrap"><bool>true</bool></property>
+            </widget>
+          </item>
+          <item>
+            <layout class="QHBoxLayout" name="aboutButtonsLayout">
+              <item><spacer name="btnSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property></spacer></item>
+              <item><widget class="QPushButton" name="closeButton"><property name="text"><string>Close</string></property></widget></item>
+            </layout>
+          </item>
+        </layout>
+      </item>
+    </layout>
+  </widget>
+  <resources/>
+  <connections/>
+</ui>

@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>TopBarWidget</class>
+  <widget class="QWidget" name="TopBarWidget">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1476</width>
+        <height>30</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>0</width>
+        <height>30</height>
+      </size>
+    </property>
+    <property name="maximumSize">
+      <size>
+        <width>16777215</width>
+        <height>30</height>
+      </size>
+    </property>
+    <property name="styleSheet">
+      <string>
+#TopBarWidget {
+    background: #1b1d21;
+    border: 1px solid #2e3138;
+    border-radius: 7px;
+}
+#TopBarWidget QToolButton {
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 2px;
+    color: #c8c8d0;
+    font: 11px "Segoe UI";
+}
+#TopBarWidget QToolButton:hover {
+    background: #2c2f36;
+    color: #ffffff;
+}
+#TopBarWidget QToolButton:pressed {
+    background: #363a43;
+}
+#TopBarWidget QToolButton:checked {
+    background: #2f333c;
+    color: #ffffff;
+}
+#TopBarWidget QToolButton:disabled {
+    color: #565860;
+}
+#TopBarWidget QToolButton::menu-indicator {
+    image: url(:/brand/chevron_down.png);
+    width: 8px;
+    height: 8px;
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    right: 3px;
+}
+#TopBarWidget QToolButton::menu-button {
+    width: 10px;
+    border: none;
+    background: transparent;
+}
+#TopBarWidget QToolButton::menu-arrow {
+    image: url(:/brand/chevron_down.png);
+    width: 8px;
+    height: 8px;
+}
+#topBarDividerLeft, #topBarDividerRight {
+    background: #32353d;
+    max-width: 1px;
+    min-width: 1px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+QWidget[class="docTab"] {
+    background: #15171a;
+    border: 1px solid #292c33;
+    border-radius: 5px;
+}
+QWidget[class="docTab"]:hover {
+    background: #22252c;
+}
+QWidget[class="docTab"][active="true"] {
+    background: #2b2f38;
+    border: 1px solid #3c414d;
+}
+#docTabTitle {
+    color: #9da1ad;
+    font: 11px "Segoe UI";
+    padding: 0px 2px;
+}
+#docTabTitle[active="true"] {
+    color: #f0f1f4;
+    font: 600 11px "Segoe UI";
+}
+#docTabClose {
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    padding: 1px;
+}
+#docTabClose:hover {
+    background: #3d424e;
+}
+#jobsButton {
+    padding: 1px 5px;
+    font: 600 11px "Segoe UI";
+    color: #d4d6de;
+}
+#TopBarWidget #jobsButton::menu-indicator,
+#TopBarWidget #notificationsButton::menu-indicator,
+#TopBarWidget #avatarButton::menu-indicator {
+    image: none;
+    width: 0px;
+    height: 0px;
+    border: none;
+}
+#TopBarWidget #avatarButton {
+    background-color: #6b2fb3;
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    font: 700 9px "Segoe UI";
+    padding: 0px;
+    margin: 0px;
+}
+#TopBarWidget #avatarButton:hover {
+    background-color: #7c3ec6;
+}
+#TopBarWidget #avatarButton:pressed {
+    background-color: #5b2699;
+}
+#logoMark {
+    background: transparent;
+    padding: 0px 6px 0px 2px;
+}
+</string>
+    </property>
+    <layout class="QHBoxLayout" name="topBarLayout">
+      <property name="leftMargin">
+        <number>6</number>
+      </property>
+      <property name="rightMargin">
+        <number>6</number>
+      </property>
+      <property name="topMargin">
+        <number>2</number>
+      </property>
+      <property name="bottomMargin">
+        <number>2</number>
+      </property>
+      <property name="spacing">
+        <number>2</number>
+      </property>
+      <item>
+        <widget class="QLabel" name="logoMark">
+          <property name="text">
+            <string/>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="homeButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Home</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="dataPanelButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="checkable">
+            <bool>true</bool>
+          </property>
+          <property name="checked">
+            <bool>true</bool>
+          </property>
+          <property name="toolTip">
+            <string>Toggle Data Panel / Browser</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="fileMenuButton">
+          <property name="minimumSize">
+            <size>
+              <width>34</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>34</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="popupMode">
+            <enum>QToolButton::InstantPopup</enum>
+          </property>
+          <property name="toolTip">
+            <string>File</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="saveButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Save (Ctrl+S)</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="undoButton">
+          <property name="minimumSize">
+            <size>
+              <width>34</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>34</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="popupMode">
+            <enum>QToolButton::MenuButtonPopup</enum>
+          </property>
+          <property name="toolTip">
+            <string>Undo (Ctrl+Z)</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="redoButton">
+          <property name="minimumSize">
+            <size>
+              <width>34</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>34</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="popupMode">
+            <enum>QToolButton::MenuButtonPopup</enum>
+          </property>
+          <property name="toolTip">
+            <string>Redo (Ctrl+Y)</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QFrame" name="topBarDividerLeft">
+          <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="ncad::DocumentTabBar" name="tabsContainer" native="true">
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>16777215</width>
+              <height>22</height>
+            </size>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="newTabButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>New Design</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QFrame" name="topBarDividerRight">
+          <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="syncButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Updates / Sync Status</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="extensionsButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Extensions</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="pluginsButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Add-Ins &amp; Integrations</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="jobsButton">
+          <property name="minimumSize">
+            <size>
+              <width>36</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>44</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="text">
+            <string>1</string>
+          </property>
+          <property name="toolButtonStyle">
+            <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+          <property name="popupMode">
+            <enum>QToolButton::InstantPopup</enum>
+          </property>
+          <property name="toolTip">
+            <string>Job Status</string>
+          </property>
+          <property name="styleSheet">
+            <string>QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="notificationsButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="popupMode">
+            <enum>QToolButton::InstantPopup</enum>
+          </property>
+          <property name="toolTip">
+            <string>Notifications</string>
+          </property>
+          <property name="styleSheet">
+            <string>QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="helpButton">
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Help &amp; About NCAD</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="avatarButton">
+          <property name="minimumSize">
+            <size>
+              <width>22</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>22</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="text">
+            <string>VT</string>
+          </property>
+          <property name="popupMode">
+            <enum>QToolButton::InstantPopup</enum>
+          </property>
+          <property name="toolTip">
+            <string>Account</string>
+          </property>
+          <property name="styleSheet">
+            <string>QToolButton { background: #6b2fb3; color: #ffffff; border: none; border-radius: 11px; font: 700 9px "Segoe UI"; padding: 0px; } QToolButton:hover { background: #7c3ec6; } QToolButton:pressed { background: #5b2699; } QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
+          </property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <customwidgets>
+    <customwidget>
+      <class>ncad::DocumentTabBar</class>
+      <extends>QWidget</extends>
+      <header>ui/topbar/DocumentTabBar.h</header>
+      <container>1</container>
+    </customwidget>
+  </customwidgets>
+  <resources/>
+  <connections/>
+</ui>
