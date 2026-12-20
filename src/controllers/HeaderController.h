@@ -20,9 +20,13 @@ public:
                      IDocumentService *documents,
                      QObject *parent = nullptr);
 
+    void setHomeActive(bool active);
+
 signals:
     void statusMessage(const QString &message);
     void homeRequested();
+    void newDesignRequested();
+    void documentRequested(const QString &documentId);
     void dataPanelVisibilityChanged(bool visible);
     void preferencesRequested();
 
@@ -34,6 +38,7 @@ private:
     QMainWindow *m_window = nullptr;
     TopBarWidget *m_topBar = nullptr;
     IDocumentService *m_documents = nullptr;
+    bool m_homeActive = true;
 };
 
 } // namespace ncad

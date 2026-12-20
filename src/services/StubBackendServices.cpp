@@ -80,27 +80,24 @@ void StubDocumentService::closeDocument(const QString &documentId)
     m_documents.removeAt(idx);
 
     if (m_documents.isEmpty()) {
-        const QString id = QStringLiteral("doc-untitled-%1").arg(m_untitledCounter);
-        const QString name = QStringLiteral("Untitled %1").arg(m_untitledCounter);
-        ++m_untitledCounter;
-        m_documents.append({id, name, QStringLiteral("mm"), false, QStringLiteral("Part Design")});
-        m_activeIndex = 0;
-    } else if (m_activeIndex >= m_documents.size()) {
-        m_activeIndex = m_documents.size() - 1;
+        m_activeIndex = -1;
     } else if (idx < m_activeIndex) {
         --m_activeIndex;
+    } else if (m_activeIndex >= m_documents.size()) {
+        m_activeIndex = m_documents.size() - 1;
     }
 
     emit documentsChanged(m_documents);
-    emit activeDocumentChanged(m_documents[m_activeIndex]);
+    emit activeDocumentChanged(activeDocument());
     emit statusMessage(QStringLiteral("Closed %1").arg(closedName));
 }
 
 void StubDocumentService::saveDocument()
 {
-    m_documents[m_activeIndex].dirty = false;
-    emit activeDocumentChanged(m_documents[m_activeIndex]);
-    emit statusMessage(QStringLiteral("Save requested for %1 (backend not connected)").arg(m_documents[m_activeIndex].name));
+    if (m_activeIndex < 0 || m_activeIndex >= m_documents.size()) {
+        return;
+    }
+    emit statusMessage(QStringLiteral("Save unavailable for %1 (backend not connected)").arg(m_documents[m_activeIndex].name));
 }
 
 void StubDocumentService::undo()

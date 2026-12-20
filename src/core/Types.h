@@ -130,6 +130,8 @@ struct DocumentInfo {
     QString units = QStringLiteral("mm");
     bool dirty = false;
     QString designType = QStringLiteral("Part Design");
+
+    bool operator==(const DocumentInfo &other) const = default;
 };
 
 struct DocumentCreationOptions {

@@ -7,6 +7,7 @@
 #include <memory>
 
 QT_BEGIN_NAMESPACE
+class QAction;
 namespace Ui {
 class TopBarWidget;
 }
@@ -27,6 +28,7 @@ public:
     ~TopBarWidget() override;
 
     void setDocuments(const QVector<DocumentInfo> &docs, const QString &activeId);
+    void setHomeActive(bool active);
     void setUndoRedoEnabled(bool canUndo, bool canRedo);
     void setDataPanelChecked(bool visible);
     void setJobCount(int count);
@@ -56,7 +58,13 @@ private:
 
     std::unique_ptr<Ui::TopBarWidget> ui;
     DocumentTabBar *m_tabBar = nullptr;
+    QAction *m_saveAction = nullptr;
+    QAction *m_saveAsAction = nullptr;
+    QAction *m_exportAction = nullptr;
+    QAction *m_closeActiveAction = nullptr;
+    QVector<DocumentInfo> m_documents;
     QString m_activeDocId;
+    bool m_homeActive = false;
 };
 
 } // namespace ncad

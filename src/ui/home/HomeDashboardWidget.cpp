@@ -1,8 +1,5 @@
 #include "ui/home/HomeDashboardWidget.h"
 
-#include "ui/icons/TopBarIcons.h"
-
-#include <QAction>
 #include <QButtonGroup>
 #include <QComboBox>
 #include <QFrame>
@@ -14,7 +11,6 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QListView>
-#include <QMenu>
 #include <QPainter>
 #include <QPaintEvent>
 #include <QPixmap>
@@ -118,10 +114,6 @@ QWidget#homeDashboard {
     color: #e8edf5;
     font: 12px "Segoe UI";
 }
-QWidget#appToolbar {
-    background: #202630;
-    border-bottom: 1px solid #171c24;
-}
 QFrame#homeSidebar {
     background: #2e3541;
     border-right: 1px solid #29313c;
@@ -148,43 +140,6 @@ QLabel#sectionTitle {
 }
 QLabel#secondaryText {
     color: #c1cad8;
-}
-QToolButton#chromeIconButton {
-    background: transparent;
-    border: none;
-    border-radius: 2px;
-    color: #c7cfdb;
-    min-width: 22px;
-    min-height: 20px;
-    padding: 1px 3px;
-}
-QToolButton#chromeIconButton:hover {
-    background: #3b4554;
-    color: #ffffff;
-}
-QToolButton#chromeHomeButton {
-    background: #354e6d;
-    border: 1px solid #486381;
-    border-radius: 2px;
-    min-width: 22px;
-    min-height: 20px;
-    padding: 1px 3px;
-}
-QToolButton#accountButton {
-    background: #694db0;
-    border: none;
-    border-radius: 10px;
-    color: #ffffff;
-    font: 600 9px "Segoe UI";
-    min-width: 20px;
-    max-width: 20px;
-    min-height: 20px;
-    max-height: 20px;
-}
-QFrame#toolbarSeparator {
-    background: #46505e;
-    border: none;
-    max-width: 1px;
 }
 QPushButton#sidebarAction {
     background: transparent;
@@ -381,68 +336,6 @@ QLabel#exploreDescription {
     auto *rootLayout = new QVBoxLayout(this);
     rootLayout->setContentsMargins(0, 0, 0, 0);
     rootLayout->setSpacing(0);
-
-    auto *appToolbar = new QWidget(this);
-    appToolbar->setObjectName(QStringLiteral("appToolbar"));
-    appToolbar->setFixedHeight(26);
-    auto *appToolbarLayout = new QHBoxLayout(appToolbar);
-    appToolbarLayout->setContentsMargins(8, 2, 8, 2);
-    appToolbarLayout->setSpacing(3);
-
-    const auto addIconButton = [appToolbar, appToolbarLayout](const QString &tooltip, const QIcon &icon) {
-        auto *button = new QToolButton(appToolbar);
-        button->setObjectName(QStringLiteral("chromeIconButton"));
-        button->setToolTip(tooltip);
-        button->setIcon(icon);
-        button->setIconSize(QSize(16, 16));
-        button->setAutoRaise(true);
-        appToolbarLayout->addWidget(button);
-        return button;
-    };
-
-    auto *homeTool = new QToolButton(appToolbar);
-    homeTool->setObjectName(QStringLiteral("chromeHomeButton"));
-    homeTool->setToolTip(QStringLiteral("Home"));
-    homeTool->setIcon(icons::home(QColor(QStringLiteral("#e4f2ff"))));
-    homeTool->setIconSize(QSize(16, 16));
-    homeTool->setAutoRaise(true);
-    appToolbarLayout->addWidget(homeTool);
-
-    auto *dataPanelButton = addIconButton(QStringLiteral("Projects"), icons::dataPanel());
-    auto *fileMenuButton = addIconButton(QStringLiteral("File menu"), icons::fileMenu());
-    auto *fileMenu = new QMenu(fileMenuButton);
-    QAction *newDesignAction = fileMenu->addAction(QStringLiteral("New Design"));
-    QAction *openDesignAction = fileMenu->addAction(QStringLiteral("Open..."));
-    fileMenu->addSeparator();
-    QAction *saveAction = fileMenu->addAction(QStringLiteral("Save"));
-    fileMenuButton->setMenu(fileMenu);
-    fileMenuButton->setPopupMode(QToolButton::InstantPopup);
-
-    auto *saveButton = addIconButton(QStringLiteral("Save"), icons::save());
-    m_undoButton = addIconButton(QStringLiteral("Undo"), icons::undo());
-    m_redoButton = addIconButton(QStringLiteral("Redo"), icons::redo());
-    m_undoButton->setEnabled(false);
-    m_redoButton->setEnabled(false);
-
-    auto *separator = new QFrame(appToolbar);
-    separator->setObjectName(QStringLiteral("toolbarSeparator"));
-    separator->setFrameShape(QFrame::VLine);
-    appToolbarLayout->addWidget(separator);
-    appToolbarLayout->addStretch(1);
-
-    auto *plusButton = addIconButton(QStringLiteral("New Design"), icons::plus());
-    auto *syncButton = addIconButton(QStringLiteral("Refresh"), icons::syncStatus());
-    auto *extensionsButton = addIconButton(QStringLiteral("Extensions"), icons::extensions());
-    auto *pluginsButton = addIconButton(QStringLiteral("Plugins"), icons::plugins());
-    auto *jobsButton = addIconButton(QStringLiteral("Background jobs"), icons::jobClock());
-    auto *notificationsButton = addIconButton(QStringLiteral("Notifications"), icons::bell());
-    auto *helpButton = addIconButton(QStringLiteral("Help"), icons::helpCircle());
-    auto *accountButton = new QToolButton(appToolbar);
-    accountButton->setObjectName(QStringLiteral("accountButton"));
-    accountButton->setText(QStringLiteral("NC"));
-    accountButton->setToolTip(QStringLiteral("Account"));
-    appToolbarLayout->addWidget(accountButton);
-    rootLayout->addWidget(appToolbar);
 
     auto *body = new QWidget(this);
     auto *bodyLayout = new QHBoxLayout(body);
@@ -742,43 +635,11 @@ QLabel#exploreDescription {
     rootLayout->addWidget(body, 1);
 
     connect(openButton, &QPushButton::clicked, this, &HomeDashboardWidget::openDesignRequested);
-    connect(homeTool, &QToolButton::clicked, this, [this]() {
-        setStatusMessage(QString());
-    });
     connect(newButton, &QPushButton::clicked, this, &HomeDashboardWidget::newDesignRequested);
     connect(newAction, &QPushButton::clicked, this, &HomeDashboardWidget::newDesignRequested);
     connect(workspaceAction, &QPushButton::clicked, this, &HomeDashboardWidget::newDesignRequested);
     connect(assemblyAction, &QPushButton::clicked, this, &HomeDashboardWidget::newAssemblyRequested);
     connect(openAction, &QPushButton::clicked, this, &HomeDashboardWidget::openDesignRequested);
-    connect(dataPanelButton, &QToolButton::clicked, this, [this]() {
-        setStatusMessage(QStringLiteral("Project storage is not connected in this preview."));
-    });
-    connect(newDesignAction, &QAction::triggered, this, &HomeDashboardWidget::newDesignRequested);
-    connect(openDesignAction, &QAction::triggered, this, &HomeDashboardWidget::openDesignRequested);
-    connect(saveAction, &QAction::triggered, this, &HomeDashboardWidget::saveRequested);
-    connect(saveButton, &QToolButton::clicked, this, &HomeDashboardWidget::saveRequested);
-    connect(m_undoButton, &QToolButton::clicked, this, &HomeDashboardWidget::undoRequested);
-    connect(m_redoButton, &QToolButton::clicked, this, &HomeDashboardWidget::redoRequested);
-    connect(plusButton, &QToolButton::clicked, this, &HomeDashboardWidget::newDesignRequested);
-    connect(syncButton, &QToolButton::clicked, this, &HomeDashboardWidget::refreshRequested);
-    connect(extensionsButton, &QToolButton::clicked, this, [this]() {
-        setStatusMessage(QStringLiteral("Extensions are not connected in this preview."));
-    });
-    connect(pluginsButton, &QToolButton::clicked, this, [this]() {
-        setStatusMessage(QStringLiteral("Plugins are not connected in this preview."));
-    });
-    connect(jobsButton, &QToolButton::clicked, this, [this]() {
-        setStatusMessage(QStringLiteral("There are no background jobs."));
-    });
-    connect(notificationsButton, &QToolButton::clicked, this, [this]() {
-        setStatusMessage(QStringLiteral("There are no new notifications."));
-    });
-    connect(helpButton, &QToolButton::clicked, this, [this]() {
-        setStatusMessage(QStringLiteral("Help is not connected in this preview."));
-    });
-    connect(accountButton, &QToolButton::clicked, this, [this]() {
-        setStatusMessage(QStringLiteral("Account services are not connected in this preview."));
-    });
     connect(projectsButton, &QPushButton::clicked, this, [this]() {
         setStatusMessage(QStringLiteral("Project storage is not connected in this preview."));
     });
@@ -871,12 +732,6 @@ void HomeDashboardWidget::setStatusMessage(const QString &message)
     m_statusMessage->setVisible(!message.isEmpty());
 }
 
-void HomeDashboardWidget::setUndoRedoEnabled(bool canUndo, bool canRedo)
-{
-    m_undoButton->setEnabled(canUndo);
-    m_redoButton->setEnabled(canRedo);
-}
-
 void HomeDashboardWidget::filterRecentDocuments(const QString &query)
 {
     const QString filter = m_filterCombo->currentData().toString();
@@ -903,7 +758,9 @@ void HomeDashboardWidget::filterRecentDocuments(const QString &query)
         }
     }
 
-    m_recentCount->setText(QStringLiteral("%1 designs in this session").arg(m_documents.size()));
+    m_recentCount->setText(m_documents.size() == 1
+        ? QStringLiteral("1 design in this session")
+        : QStringLiteral("%1 designs in this session").arg(m_documents.size()));
     if (visibleRows == 0) {
         m_emptyState->setText(m_documents.isEmpty()
             ? QStringLiteral("No recent designs yet. Create a new design to get started.")

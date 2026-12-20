@@ -19,19 +19,16 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
 {
     ui->setupUi(this);
 
-    QWidget *workspacePage = takeCentralWidget();
-    auto *pages = new QStackedWidget(this);
-    pages->addWidget(workspacePage);
-    auto *homePage = new ncad::HomeDashboardWidget(pages);
-    pages->addWidget(homePage);
-    setCentralWidget(pages);
+    // The global navbar lives outside the content stack in mainwindow.ui.
+    auto *pages = ui->contentPages;
+    auto *workspacePage = ui->workspacePage;
+    auto *homePage = ui->homeDashboard;
     pages->setCurrentWidget(homePage);
 
     auto updateHomeDocuments = [homePage, documents = services.document]() {
         homePage->setRecentDocuments(documents->openDocuments(), documents->activeDocument().id);
     };
     updateHomeDocuments();
-    homePage->setUndoRedoEnabled(services.document->canUndo(), services.document->canRedo());
     connect(services.document, &ncad::IDocumentService::documentsChanged, this,
             [updateHomeDocuments](const QVector<ncad::DocumentInfo> &) {
                 updateHomeDocuments();
@@ -40,9 +37,6 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
             [updateHomeDocuments](const ncad::DocumentInfo &) {
                 updateHomeDocuments();
             });
-    connect(services.document, &ncad::IDocumentService::undoRedoStateChanged,
-            homePage, &ncad::HomeDashboardWidget::setUndoRedoEnabled);
-
     m_headerController = new ncad::HeaderController(this, ui->topBar, services.document, this);
     connect(m_headerController, &ncad::HeaderController::dataPanelVisibilityChanged,
             ui->browser, &QWidget::setVisible);
@@ -57,51 +51,73 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
     m_timelineController = new ncad::TimelineController(ui->timeline, services.timeline, this);
     ui->browser->raise();
     ui->properties->raise();
-    setWindowTitle(QStringLiteral("Home - NCAD"));
-
-    connect(m_headerController, &ncad::HeaderController::homeRequested, this, [this, pages, homePage]() {
-        pages->setCurrentWidget(homePage);
-        setWindowTitle(QStringLiteral("Home - NCAD"));
+    // Page state is independent of document state: saving or closing a tab
+    // while on Home must not unexpectedly change the visible page or title.
+    connect(pages, &QStackedWidget::currentChanged, this, [this, pages, homePage](int) {
+        m_headerController->setHomeActive(pages->currentWidget() == homePage);
     });
-    const auto launchNewDesign = [this, pages, workspacePage, homePage, documents = services.document](
-                                     const QString &initialDesignType) {
-        ncad::NewDesignDialog dialog(this, initialDesignType);
-        if (dialog.exec() != QDialog::Accepted) {
-            return;
+    m_headerController->setHomeActive(true);
+    connect(m_headerController, &ncad::HeaderController::homeRequested, this, [pages, homePage]() {
+        pages->setCurrentWidget(homePage);
+    });
+
+    const auto showWorkspace = [pages, workspacePage, homePage, documents = services.document]() {
+        if (documents->activeDocument().id.isEmpty()) {
+            homePage->setStatusMessage(QStringLiteral("Create or open a design first."));
+            pages->setCurrentWidget(homePage);
+            return false;
         }
-        documents->createDocument(dialog.documentOptions());
         homePage->setStatusMessage(QString());
         pages->setCurrentWidget(workspacePage);
+        return true;
     };
-    connect(homePage, &ncad::HomeDashboardWidget::newDesignRequested, this,
-            [launchNewDesign]() { launchNewDesign(QStringLiteral("Part Design")); });
+    const auto activateDocument = [showWorkspace, homePage, documents = services.document](const QString &documentId) {
+        documents->switchDocument(documentId);
+        // The service may emit nothing when selecting the already-active tab.
+        // Navigation still has to happen, notably when returning from Home.
+        if (!documentId.isEmpty() && documents->activeDocument().id == documentId) {
+            showWorkspace();
+        } else {
+            homePage->setStatusMessage(QStringLiteral("This design is no longer available."));
+        }
+    };
+    connect(m_headerController, &ncad::HeaderController::documentRequested, this, activateDocument);
+    connect(homePage, &ncad::HomeDashboardWidget::documentRequested, this, activateDocument);
+
+    const auto launchNewDesign = [this, showWorkspace, documents = services.document](const QString &initialDesignType) {
+        ncad::NewDesignDialog dialog(this, initialDesignType);
+        if (dialog.exec() == QDialog::Accepted) {
+            documents->createDocument(dialog.documentOptions());
+            showWorkspace();
+        }
+    };
+    const auto newPartDesign = [launchNewDesign]() { launchNewDesign(QStringLiteral("Part Design")); };
+    connect(m_headerController, &ncad::HeaderController::newDesignRequested, this, newPartDesign);
+    connect(homePage, &ncad::HomeDashboardWidget::newDesignRequested, this, newPartDesign);
     connect(homePage, &ncad::HomeDashboardWidget::newAssemblyRequested, this,
             [launchNewDesign]() { launchNewDesign(QStringLiteral("Assembly Design")); });
-    connect(homePage, &ncad::HomeDashboardWidget::documentRequested, this,
-            [this, pages, workspacePage, homePage, documents = services.document](const QString &documentId) {
-                documents->switchDocument(documentId);
-                homePage->setStatusMessage(QString());
-                const ncad::DocumentInfo activeDocument = documents->activeDocument();
-                const QString marker = activeDocument.dirty ? QStringLiteral(" *") : QString();
-                setWindowTitle(QStringLiteral("%1%2  —  NCAD").arg(activeDocument.name, marker));
-                pages->setCurrentWidget(workspacePage);
+
+    connect(services.document, &ncad::IDocumentService::documentsChanged, this,
+            [pages, homePage](const QVector<ncad::DocumentInfo> &documents) {
+                if (documents.isEmpty()) {
+                    pages->setCurrentWidget(homePage);
+                }
             });
-    connect(homePage, &ncad::HomeDashboardWidget::refreshRequested, this,
-            [updateHomeDocuments]() { updateHomeDocuments(); });
-    connect(homePage, &ncad::HomeDashboardWidget::saveRequested,
-            services.document, &ncad::IDocumentService::saveDocument);
-    connect(homePage, &ncad::HomeDashboardWidget::undoRequested,
-            services.document, &ncad::IDocumentService::undo);
-    connect(homePage, &ncad::HomeDashboardWidget::redoRequested,
-            services.document, &ncad::IDocumentService::redo);
+    connect(homePage, &ncad::HomeDashboardWidget::refreshRequested, this, updateHomeDocuments);
     connect(homePage, &ncad::HomeDashboardWidget::openDesignRequested, this, [homePage]() {
         homePage->setStatusMessage(QStringLiteral("Open Design will be available when the CAD file backend is connected."));
     });
 
-    connect(m_headerController, &ncad::HeaderController::preferencesRequested,
-            m_viewportController, &ncad::ViewportController::showPreferencesPopup);
-    connect(ui->topBar, &ncad::TopBarWidget::accountActionTriggered, this, [this](const QString &label) {
-        if (label == QStringLiteral("Command Search")) {
+    // Preferences and command search are currently viewport overlays.
+    // Make the workspace visible before opening them instead of mounting
+    // invisible popups behind the Home dashboard.
+    connect(m_headerController, &ncad::HeaderController::preferencesRequested, this, [this, showWorkspace]() {
+        if (showWorkspace()) {
+            m_viewportController->showPreferencesPopup();
+        }
+    });
+    connect(ui->topBar, &ncad::TopBarWidget::accountActionTriggered, this, [this, showWorkspace](const QString &label) {
+        if (label == QStringLiteral("Command Search") && showWorkspace()) {
             m_viewportController->showCommandSearchPopup();
         }
     });
@@ -121,10 +137,16 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
     connect(m_viewportController, &ncad::ViewportController::rollTimelineRequested,
             services.timeline, &ncad::ITimelineService::setCurrentStep);
 
-    // Route service status feedback to the subtle viewport status hint.
-    auto bindStatus = [this](auto *service) {
-        connect(service, &std::remove_pointer_t<decltype(service)>::statusMessage,
-                m_viewportController, &ncad::ViewportController::showStatusHint);
+    // Route shared action feedback to whichever page the user is viewing.
+    auto bindStatus = [this, pages, homePage](auto *service) {
+        connect(service, &std::remove_pointer_t<decltype(service)>::statusMessage, this,
+                [this, pages, homePage](const QString &message) {
+                    if (pages->currentWidget() == homePage) {
+                        homePage->setStatusMessage(message);
+                    } else {
+                        m_viewportController->showStatusHint(message);
+                    }
+                });
     };
     bindStatus(services.document);
     bindStatus(services.scene);

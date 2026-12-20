@@ -24,7 +24,11 @@ TopBarWidget::TopBarWidget(QWidget *parent)
     applyIconsAndLogo();
     buildMenus();
 
-    connect(ui->homeButton, &QToolButton::clicked, this, &TopBarWidget::homeClicked);
+    connect(ui->homeButton, &QToolButton::clicked, this, [this]() {
+        // A repeated Home click must not toggle the active indicator off.
+        ui->homeButton->setChecked(true);
+        emit homeClicked();
+    });
     connect(ui->dataPanelButton, &QToolButton::toggled, this, &TopBarWidget::dataPanelToggled);
     connect(ui->saveButton, &QToolButton::clicked, this, &TopBarWidget::saveRequested);
     connect(ui->undoButton, &QToolButton::clicked, this, &TopBarWidget::undoRequested);
@@ -43,8 +47,26 @@ TopBarWidget::~TopBarWidget() = default;
 
 void TopBarWidget::setDocuments(const QVector<DocumentInfo> &docs, const QString &activeId)
 {
+    m_documents = docs;
     m_activeDocId = activeId;
-    m_tabBar->setDocuments(docs, activeId);
+    m_tabBar->setDocuments(m_documents, m_homeActive ? QString() : m_activeDocId);
+    const bool hasDocument = !m_activeDocId.isEmpty();
+    ui->saveButton->setEnabled(hasDocument);
+    for (QAction *action : {m_saveAction, m_saveAsAction, m_exportAction, m_closeActiveAction}) {
+        if (action) {
+            action->setEnabled(hasDocument);
+        }
+    }
+}
+
+void TopBarWidget::setHomeActive(bool active)
+{
+    m_homeActive = active;
+    const QSignalBlocker blocker(ui->homeButton);
+    ui->homeButton->setChecked(active);
+    // Browser is a workspace-only panel; preserve its checked state on Home.
+    ui->dataPanelButton->setEnabled(!active);
+    m_tabBar->setDocuments(m_documents, active ? QString() : m_activeDocId);
 }
 
 void TopBarWidget::setUndoRedoEnabled(bool canUndo, bool canRedo)
@@ -110,9 +132,12 @@ void TopBarWidget::buildMenus()
     connect(fileMenu->addAction(QStringLiteral("New Design")), &QAction::triggered, this, &TopBarWidget::newDocumentRequested);
     connect(fileMenu->addAction(QStringLiteral("Open…")), &QAction::triggered, this, &TopBarWidget::openDocumentRequested);
     fileMenu->addSeparator();
-    connect(fileMenu->addAction(QStringLiteral("Save")), &QAction::triggered, this, &TopBarWidget::saveRequested);
-    connect(fileMenu->addAction(QStringLiteral("Save As…")), &QAction::triggered, this, &TopBarWidget::saveAsRequested);
-    connect(fileMenu->addAction(QStringLiteral("Export…")), &QAction::triggered, this, &TopBarWidget::exportRequested);
+    m_saveAction = fileMenu->addAction(QStringLiteral("Save"));
+    m_saveAsAction = fileMenu->addAction(QStringLiteral("Save As…"));
+    m_exportAction = fileMenu->addAction(QStringLiteral("Export…"));
+    connect(m_saveAction, &QAction::triggered, this, &TopBarWidget::saveRequested);
+    connect(m_saveAsAction, &QAction::triggered, this, &TopBarWidget::saveAsRequested);
+    connect(m_exportAction, &QAction::triggered, this, &TopBarWidget::exportRequested);
     fileMenu->addSeparator();
     connect(fileMenu->addAction(QStringLiteral("Repeat Last Command")), &QAction::triggered, this, [this]() {
         emit accountActionTriggered(QStringLiteral("Repeat Last Command"));
@@ -133,7 +158,8 @@ void TopBarWidget::buildMenus()
         emit accountActionTriggered(QStringLiteral("Switch Active Component"));
     });
     fileMenu->addSeparator();
-    connect(fileMenu->addAction(QStringLiteral("Close Active Tab")), &QAction::triggered, this, [this]() {
+    m_closeActiveAction = fileMenu->addAction(QStringLiteral("Close Active Tab"));
+    connect(m_closeActiveAction, &QAction::triggered, this, [this]() {
         if (!m_activeDocId.isEmpty()) {
             emit closeDocumentRequested(m_activeDocId);
         }
@@ -151,7 +177,7 @@ void TopBarWidget::buildMenus()
     ui->redoButton->setMenu(redoMenu);
 
     auto *jobsMenu = new QMenu(ui->jobsButton);
-    QAction *jobItem = jobsMenu->addAction(QStringLiteral("Frontend shell ready (1 task)"));
+    QAction *jobItem = jobsMenu->addAction(QStringLiteral("No background jobs (backend not connected)"));
     jobItem->setEnabled(false);
     ui->jobsButton->setMenu(jobsMenu);
 

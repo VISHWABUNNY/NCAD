@@ -78,6 +78,9 @@ DocumentTabBar::~DocumentTabBar() = default;
 
 void DocumentTabBar::setDocuments(const QVector<DocumentInfo> &docs, const QString &activeId)
 {
+    if (m_documents == docs && m_activeId == activeId) {
+        return;
+    }
     m_documents = docs;
     m_activeId = activeId;
     rebuildTabs();
@@ -87,6 +90,7 @@ void DocumentTabBar::rebuildTabs()
 {
     while (QLayoutItem *item = ui->tabsLayout->takeAt(0)) {
         if (QWidget *w = item->widget()) {
+            w->hide();
             w->deleteLater();
         }
         delete item;

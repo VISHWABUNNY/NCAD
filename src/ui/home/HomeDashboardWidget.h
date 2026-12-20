@@ -23,15 +23,11 @@ public:
 
     void setRecentDocuments(const QVector<DocumentInfo> &documents, const QString &activeDocumentId);
     void setStatusMessage(const QString &message);
-    void setUndoRedoEnabled(bool canUndo, bool canRedo);
 
 signals:
     void newDesignRequested();
     void newAssemblyRequested();
     void openDesignRequested();
-    void saveRequested();
-    void undoRequested();
-    void redoRequested();
     void refreshRequested();
     void documentRequested(const QString &documentId);
 
@@ -49,8 +45,6 @@ private:
     QLabel *m_recentCount = nullptr;
     QToolButton *m_listViewButton = nullptr;
     QToolButton *m_gridViewButton = nullptr;
-    QToolButton *m_undoButton = nullptr;
-    QToolButton *m_redoButton = nullptr;
     QPushButton *m_continueCardButton = nullptr;
     QVector<DocumentInfo> m_documents;
     QString m_activeDocumentId;

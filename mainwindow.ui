@@ -84,219 +84,251 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
           </widget>
         </item>
         <item>
-          <widget class="ncad::RibbonWidget" name="ribbon" native="true">
-            <property name="minimumSize">
-              <size>
-                <width>0</width>
-                <height>82</height>
-              </size>
-            </property>
-            <property name="maximumSize">
-              <size>
-                <width>16777215</width>
-                <height>82</height>
-              </size>
-            </property>
-          </widget>
-        </item>
-        <item>
-          <layout class="QHBoxLayout" name="workspaceRowLayout" stretch="1">
-            <property name="leftMargin">
+          <widget class="QStackedWidget" name="contentPages">
+            <property name="currentIndex">
               <number>0</number>
             </property>
-            <property name="rightMargin">
-              <number>0</number>
-            </property>
-            <property name="topMargin">
-              <number>0</number>
-            </property>
-            <property name="bottomMargin">
-              <number>0</number>
-            </property>
-            <property name="spacing">
-              <number>0</number>
-            </property>
-            <item>
-              <widget class="QWidget" name="viewportHost" native="true">
-                <property name="minimumSize">
-                  <size>
-                    <width>420</width>
-                    <height>200</height>
-                  </size>
+            <widget class="ncad::HomeDashboardWidget" name="homeDashboard"/>
+            <widget class="QWidget" name="workspacePage">
+              <layout class="QVBoxLayout" name="designPageLayout">
+                <property name="leftMargin">
+                  <number>0</number>
                 </property>
-                <widget class="ncad::ViewportCanvasWidget" name="canvas" native="true">
-                  <property name="geometry">
-                    <rect>
-                      <x>0</x>
-                      <y>0</y>
-                      <width>1348</width>
-                      <height>620</height>
-                    </rect>
-                  </property>
-                  <widget class="ncad::TimelineWidget" name="timeline">
-                    <property name="geometry">
-                      <rect>
-                        <x>0</x>
-                        <y>592</y>
-                        <width>1348</width>
-                        <height>28</height>
-                      </rect>
+                <property name="topMargin">
+                  <number>0</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+                <property name="spacing">
+                  <number>0</number>
+                </property>
+                <item>
+                  <widget class="ncad::RibbonWidget" name="ribbon" native="true">
+                    <property name="minimumSize">
+                      <size>
+                        <width>0</width>
+                        <height>82</height>
+                      </size>
+                    </property>
+                    <property name="maximumSize">
+                      <size>
+                        <width>16777215</width>
+                        <height>82</height>
+                      </size>
                     </property>
                   </widget>
-                </widget>
-                <widget class="ncad::BrowserWidget" name="browser" native="true">
-                  <property name="geometry">
-                    <rect>
-                      <x>10</x>
-                      <y>10</y>
-                      <width>256</width>
-                      <height>320</height>
-                    </rect>
-                  </property>
-                </widget>
-                <widget class="ncad::ViewCubeWidget" name="viewCube" native="true">
-                  <property name="geometry">
-                    <rect>
-                      <x>1212</x>
-                      <y>6</y>
-                      <width>128</width>
-                      <height>124</height>
-                    </rect>
-                  </property>
-                </widget>
-                <widget class="ncad::PropertiesWidget" name="properties">
-                  <property name="geometry">
-                    <rect>
-                      <x>1110</x>
-                      <y>138</y>
-                      <width>228</width>
-                      <height>340</height>
-                    </rect>
-                  </property>
-                </widget>
-                <widget class="QPushButton" name="propertiesRestoreBtn">
-                  <property name="geometry">
-                    <rect>
-                      <x>1218</x>
-                      <y>138</y>
-                      <width>120</width>
-                      <height>24</height>
-                    </rect>
-                  </property>
-                  <property name="cursor">
-                    <cursorShape>PointingHandCursor</cursorShape>
-                  </property>
-                  <property name="text">
-                    <string>«  PROPERTIES</string>
-                  </property>
-                </widget>
-                <widget class="ncad::CommentsBarWidget" name="commentsBar">
-                  <property name="geometry">
-                    <rect>
-                      <x>8</x>
-                      <y>590</y>
-                      <width>208</width>
-                      <height>22</height>
-                    </rect>
-                  </property>
-                </widget>
-                <widget class="ncad::ViewportNavBar" name="navBar">
-                  <property name="geometry">
-                    <rect>
-                      <x>542</x>
-                      <y>586</y>
-                      <width>264</width>
-                      <height>28</height>
-                    </rect>
-                  </property>
-                </widget>
-                <layout class="QVBoxLayout" name="viewportOverlayLayout">
-                  <property name="leftMargin">
-                    <number>8</number>
-                  </property>
-                  <property name="rightMargin">
-                    <number>10</number>
-                  </property>
-                  <property name="topMargin">
-                    <number>8</number>
-                  </property>
-                  <property name="bottomMargin">
-                    <number>20</number>
-                  </property>
-                  <property name="spacing">
-                    <number>5</number>
-                  </property>
-                  <item>
-                    <spacer name="viewportSpace">
-                      <property name="orientation">
-                        <enum>Qt::Vertical</enum>
-                      </property>
-                      <property name="sizeHint" stdset="0">
-                        <size>
-                          <width>1</width>
-                          <height>1</height>
-                        </size>
-                      </property>
-                    </spacer>
-                  </item>
-                  <item>
-                    <layout class="QHBoxLayout" name="bottomStatusRow">
-                      <property name="leftMargin">
-                        <number>0</number>
-                      </property>
-                      <property name="topMargin">
-                        <number>0</number>
-                      </property>
-                      <property name="rightMargin">
-                        <number>0</number>
-                      </property>
-                      <property name="bottomMargin">
-                        <number>0</number>
-                      </property>
-                      <property name="spacing">
-                        <number>10</number>
-                      </property>
-                      <item>
-                        <spacer name="statusRowSpacer">
-                          <property name="orientation">
-                            <enum>Qt::Horizontal</enum>
+                </item>
+                <item>
+                  <layout class="QHBoxLayout" name="workspaceRowLayout" stretch="1">
+                    <property name="leftMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="spacing">
+                      <number>0</number>
+                    </property>
+                    <item>
+                      <widget class="QWidget" name="viewportHost" native="true">
+                        <property name="minimumSize">
+                          <size>
+                            <width>420</width>
+                            <height>200</height>
+                          </size>
+                        </property>
+                        <widget class="ncad::ViewportCanvasWidget" name="canvas" native="true">
+                          <property name="geometry">
+                            <rect>
+                              <x>0</x>
+                              <y>0</y>
+                              <width>1348</width>
+                              <height>620</height>
+                            </rect>
                           </property>
-                          <property name="sizeHint" stdset="0">
-                            <size>
-                              <width>1</width>
-                              <height>1</height>
-                            </size>
-                          </property>
-                        </spacer>
-                      </item>
-                      <item>
-                        <widget class="QLabel" name="statusHint">
-                          <property name="alignment">
-                            <set>Qt::AlignRight|Qt::AlignVCenter</set>
-                          </property>
-                          <property name="text">
-                            <string/>
+                          <widget class="ncad::TimelineWidget" name="timeline">
+                            <property name="geometry">
+                              <rect>
+                                <x>0</x>
+                                <y>592</y>
+                                <width>1348</width>
+                                <height>28</height>
+                              </rect>
+                            </property>
+                          </widget>
+                        </widget>
+                        <widget class="ncad::BrowserWidget" name="browser" native="true">
+                          <property name="geometry">
+                            <rect>
+                              <x>10</x>
+                              <y>10</y>
+                              <width>256</width>
+                              <height>320</height>
+                            </rect>
                           </property>
                         </widget>
-                      </item>
-                      <item>
-                        <widget class="QLabel" name="coords">
-                          <property name="text">
-                            <string>X   0.00       Y   0.00       Z   0.00     mm</string>
+                        <widget class="ncad::ViewCubeWidget" name="viewCube" native="true">
+                          <property name="geometry">
+                            <rect>
+                              <x>1212</x>
+                              <y>6</y>
+                              <width>128</width>
+                              <height>124</height>
+                            </rect>
                           </property>
                         </widget>
-                      </item>
-                    </layout>
-                  </item>
-                </layout>
-              </widget>
-            </item>
-          </layout>
+                        <widget class="ncad::PropertiesWidget" name="properties">
+                          <property name="geometry">
+                            <rect>
+                              <x>1110</x>
+                              <y>138</y>
+                              <width>228</width>
+                              <height>340</height>
+                            </rect>
+                          </property>
+                        </widget>
+                        <widget class="QPushButton" name="propertiesRestoreBtn">
+                          <property name="geometry">
+                            <rect>
+                              <x>1218</x>
+                              <y>138</y>
+                              <width>120</width>
+                              <height>24</height>
+                            </rect>
+                          </property>
+                          <property name="cursor">
+                            <cursorShape>PointingHandCursor</cursorShape>
+                          </property>
+                          <property name="text">
+                            <string>«  PROPERTIES</string>
+                          </property>
+                        </widget>
+                        <widget class="ncad::CommentsBarWidget" name="commentsBar">
+                          <property name="geometry">
+                            <rect>
+                              <x>8</x>
+                              <y>590</y>
+                              <width>208</width>
+                              <height>22</height>
+                            </rect>
+                          </property>
+                        </widget>
+                        <widget class="ncad::ViewportNavBar" name="navBar">
+                          <property name="geometry">
+                            <rect>
+                              <x>542</x>
+                              <y>586</y>
+                              <width>264</width>
+                              <height>28</height>
+                            </rect>
+                          </property>
+                        </widget>
+                        <layout class="QVBoxLayout" name="viewportOverlayLayout">
+                          <property name="leftMargin">
+                            <number>8</number>
+                          </property>
+                          <property name="rightMargin">
+                            <number>10</number>
+                          </property>
+                          <property name="topMargin">
+                            <number>8</number>
+                          </property>
+                          <property name="bottomMargin">
+                            <number>20</number>
+                          </property>
+                          <property name="spacing">
+                            <number>5</number>
+                          </property>
+                          <item>
+                            <spacer name="viewportSpace">
+                              <property name="orientation">
+                                <enum>Qt::Vertical</enum>
+                              </property>
+                              <property name="sizeHint" stdset="0">
+                                <size>
+                                  <width>1</width>
+                                  <height>1</height>
+                                </size>
+                              </property>
+                            </spacer>
+                          </item>
+                          <item>
+                            <layout class="QHBoxLayout" name="bottomStatusRow">
+                              <property name="leftMargin">
+                                <number>0</number>
+                              </property>
+                              <property name="topMargin">
+                                <number>0</number>
+                              </property>
+                              <property name="rightMargin">
+                                <number>0</number>
+                              </property>
+                              <property name="bottomMargin">
+                                <number>0</number>
+                              </property>
+                              <property name="spacing">
+                                <number>10</number>
+                              </property>
+                              <item>
+                                <spacer name="statusRowSpacer">
+                                  <property name="orientation">
+                                    <enum>Qt::Horizontal</enum>
+                                  </property>
+                                  <property name="sizeHint" stdset="0">
+                                    <size>
+                                      <width>1</width>
+                                      <height>1</height>
+                                    </size>
+                                  </property>
+                                </spacer>
+                              </item>
+                              <item>
+                                <widget class="QLabel" name="statusHint">
+                                  <property name="alignment">
+                                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                  </property>
+                                  <property name="text">
+                                    <string/>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item>
+                                <widget class="QLabel" name="coords">
+                                  <property name="text">
+                                    <string>X   0.00       Y   0.00       Z   0.00     mm</string>
+                                  </property>
+                                </widget>
+                              </item>
+                            </layout>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                  </layout>
+                </item>
+              </layout>
+            </widget>
+          </widget>
         </item>
       </layout>
     </widget>
   </widget>
   <customwidgets>
+    <customwidget>
+      <class>ncad::HomeDashboardWidget</class>
+      <extends>QWidget</extends>
+      <header>ui/home/HomeDashboardWidget.h</header>
+    </customwidget>
     <customwidget>
       <class>ncad::TopBarWidget</class>
       <extends>QWidget</extends>
