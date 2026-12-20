@@ -115,6 +115,8 @@ qt_add_executable(NCAD
     src/ui/contextmenu/ContextMenuCatalog.cpp
     src/ui/contextmenu/ContextMenuFactory.h
     src/ui/contextmenu/ContextMenuFactory.cpp
+    src/ui/contextmenu/ViewportContextMenu.ui
+    src/ui/contextmenu/ViewportQuickActions.ui
 
     src/controllers/HeaderController.h
     src/controllers/HeaderController.cpp
@@ -143,7 +145,7 @@ qt_add_resources(NCAD "brand_assets"
 )
 
 set_target_properties(NCAD PROPERTIES
-    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR};${CMAKE_CURRENT_SOURCE_DIR}/src/ui;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/topbar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/home;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/ribbon;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/icons;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/browser;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/palette;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/properties;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/bottombar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/dialogs"
+    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR};${CMAKE_CURRENT_SOURCE_DIR}/src/ui;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/topbar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/home;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/ribbon;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/icons;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/browser;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/palette;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/properties;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/bottombar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/dialogs;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/contextmenu"
 )
 
 target_include_directories(NCAD

@@ -20,6 +20,7 @@ struct ContextMenuRequest {
     QString entityName;
     int timelineStep = -1;
     QPoint globalPos;
+    bool fromViewport = false;
 };
 
 const QVector<ContextMenuItemSpec> &contextMenuItemsFor(ContextTarget target);

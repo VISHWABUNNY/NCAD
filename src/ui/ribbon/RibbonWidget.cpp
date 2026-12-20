@@ -108,6 +108,12 @@ void RibbonWidget::setActiveWorkspace(WorkspaceMode mode)
     ui->workspaceButton->setText(workspaceLabel(mode));
 }
 
+void RibbonWidget::selectWorkspace(WorkspaceMode mode)
+{
+    setActiveWorkspace(mode);
+    emit workspaceChanged(mode);
+}
+
 void RibbonWidget::setActiveToolId(const QString &toolId)
 {
     m_activeToolId = toolId;
@@ -149,8 +155,7 @@ void RibbonWidget::buildWorkspaceMenu()
     for (const auto &entry : items) {
         const WorkspaceMode mode = entry.first;
         connect(entry.second, &QAction::triggered, this, [this, mode]() {
-            setActiveWorkspace(mode);
-            emit workspaceChanged(mode);
+            selectWorkspace(mode);
         });
     }
     ui->workspaceButton->setMenu(ui->workspaceMenu);

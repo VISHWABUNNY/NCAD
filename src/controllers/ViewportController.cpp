@@ -9,6 +9,7 @@
 #include "ui/palette/CommandPalettePopup.h"
 #include "ui/properties/PropertiesWidget.h"
 #include "ui/ribbon/Section3Catalog.h"
+#include "ui/ribbon/RibbonWidget.h"
 #include "ui/viewport/ViewCubeWidget.h"
 #include "ui_mainwindow.h"
 
@@ -42,6 +43,7 @@ QString toolDisplayName(const QString &toolId)
 
 ViewportController::ViewportController(Ui::NCAD *ui,
                                        IViewportService *viewport,
+                                       IDocumentService *documents,
                                        ISceneService *scene,
                                        ICommandService *commands,
                                        PropertiesWidget *properties,
@@ -49,6 +51,7 @@ ViewportController::ViewportController(Ui::NCAD *ui,
     : QObject(parent)
     , m_ui(ui)
     , m_viewport(viewport)
+    , m_documents(documents)
     , m_scene(scene)
     , m_commands(commands)
     , m_properties(properties)
@@ -96,8 +99,15 @@ ViewportController::ViewportController(Ui::NCAD *ui,
         }
         if (low == QStringLiteral("orbit") || low == QStringLiteral("pan") ||
             low == QStringLiteral("zoom") || low == QStringLiteral("window selection") ||
-            low == QStringLiteral("select")) {
+            low == QStringLiteral("select") || low == QStringLiteral("constrained orbit") ||
+            low == QStringLiteral("set orbit center") || low == QStringLiteral("reset orbit center") ||
+            low == QStringLiteral("show all") || low == QStringLiteral("unisolate")) {
             return;
+        }
+        if (m_activePopup && m_activePopup->isSketchPalette() &&
+            (low == QStringLiteral("line") || low == QStringLiteral("2-point rectangle") ||
+             low == QStringLiteral("center diameter circle") || low == QStringLiteral("3-point arc"))) {
+            return; // keep the active sketch palette while choosing a sketch tool
         }
         showCommandPopup(cmdId);
     });
@@ -151,8 +161,66 @@ void ViewportController::showCommandSearchPopup()
 
 void ViewportController::showContextMenu(const ContextMenuRequest &request)
 {
-    ContextMenuFactory::show(request, m_lastCommandLabel, m_ui->viewportHost,
+    const bool hasPopup = m_activePopup && !m_activePopup->isHidden();
+    ContextMenuState state;
+    state.lastCommandLabel = m_lastCommandLabel;
+    state.canUndo = m_documents && m_documents->canUndo();
+    state.canRedo = m_documents && m_documents->canRedo();
+    state.hasFaceSelection = request.target == ContextTarget::Face;
+    state.hasSelection = state.hasFaceSelection || !m_scene->selectedBodyName().isEmpty();
+    state.canAccept = hasPopup && m_activePopup->canAcceptFromContext();
+    const QString activeTool = m_commands->activeToolId();
+    state.canCancel = hasPopup || (!activeTool.isEmpty() && activeTool != QStringLiteral("select"));
+    state.sketchActive = hasPopup && m_activePopup->isSketchPalette();
+
+    ContextMenuFactory::show(request, state, m_ui->viewportHost,
                              [this](const QString &cmdId, const QString &label, const ContextMenuRequest &req) {
+        if (cmdId == QStringLiteral("undo") || cmdId == QStringLiteral("redo")) {
+            if (m_documents && cmdId == QStringLiteral("undo") && m_documents->canUndo()) m_documents->undo();
+            if (m_documents && cmdId == QStringLiteral("redo") && m_documents->canRedo()) m_documents->redo();
+            return;
+        }
+        if (cmdId == QStringLiteral("accept_command") || cmdId == QStringLiteral("finish_sketch") ||
+            cmdId == QStringLiteral("cancel_command")) {
+            const bool cancel = cmdId == QStringLiteral("cancel_command");
+            const bool isSketch = m_activePopup && m_activePopup->isSketchPalette();
+            if (m_activePopup && !m_activePopup->isHidden()) {
+                if (cancel) m_activePopup->cancelFromContext();
+                else m_activePopup->acceptFromContext();
+            }
+            if (isSketch) m_ui->ribbon->setContextualMode(ContextualMode::None);
+            if (cancel || isSketch) m_commands->setActiveTool(QStringLiteral("select"));
+            return;
+        }
+        if (cmdId == QStringLiteral("pan") || cmdId == QStringLiteral("zoom")) {
+            m_commands->setActiveTool(cmdId);
+            return;
+        }
+        if (cmdId == QStringLiteral("constrained_orbit")) {
+            m_commands->setActiveTool(QStringLiteral("orbit"));
+            m_commands->executeCommand(label);
+            return;
+        }
+        if (cmdId.startsWith(QStringLiteral("workspace_"))) {
+            if (cmdId == QStringLiteral("workspace_design")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Design);
+            else if (cmdId == QStringLiteral("workspace_drawing")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Drawing);
+            else if (cmdId == QStringLiteral("workspace_render")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Render);
+            else if (cmdId == QStringLiteral("workspace_animation")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Animation);
+            else if (cmdId == QStringLiteral("workspace_simulation")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Simulation);
+            else if (cmdId == QStringLiteral("workspace_manufacture")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Manufacture);
+            return;
+        }
+        if (cmdId == QStringLiteral("create_sketch") && (req.fromViewport || req.target == ContextTarget::EmptyViewport)) {
+            m_ui->ribbon->setContextualMode(ContextualMode::SketchEdit);
+            m_commands->setActiveTool(QStringLiteral("sketch"));
+            m_commands->executeCommand(label);
+            return;
+        }
+        if (cmdId.startsWith(QStringLiteral("sketch_"))) {
+            m_commands->setActiveTool(cmdId.mid(7));
+            m_commands->executeCommand(label);
+            return;
+        }
         if (cmdId == QStringLiteral("repeat_last")) {
             if (!m_lastCommandLabel.isEmpty()) {
                 m_commands->executeCommand(m_lastCommandLabel);
@@ -218,7 +286,7 @@ void ViewportController::setupCanvasAndStatusRow()
 
     connect(m_canvas, &ViewportCanvasWidget::cursorPositionChanged, this, &ViewportController::updateCoordsReadout);
     connect(m_canvas, &ViewportCanvasWidget::contextMenuRequested, this, [this](const QPoint &globalPos) {
-        showContextMenu({ContextTarget::EmptyViewport, QString(), -1, globalPos});
+        showContextMenu({ContextTarget::EmptyViewport, QString(), -1, globalPos, true});
     });
 
     m_statusHint = m_ui->statusHint;

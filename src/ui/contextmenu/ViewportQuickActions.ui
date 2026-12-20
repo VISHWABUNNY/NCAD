@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>ViewportQuickActions</class>
+  <widget name="ViewportQuickActions" class="QWidget">
+    <property name="styleSheet">
+      <string>QWidget#ViewportQuickActions {
+    background: #292f39;
+    border: 1px solid #485362;
+    border-radius: 5px;
+}
+QToolButton {
+    font: 11px "Segoe UI";
+    color: #dfe3ec;
+    border: 1px solid #46505e;
+    background: #353d49;
+    border-radius: 3px;
+    padding: 4px 5px;
+}
+QToolButton:hover, QToolButton:focus {
+    color: #ffffff;
+    background: #4a7296;
+    border-color: #6594b7;
+}
+QToolButton:pressed { background: #395c7b; }
+QToolButton:disabled { color: #7d8594; background: #303641; border-color: #3a4350; }
+QToolButton#repeatButton { text-align: left; }
+</string>
+    </property>
+    <layout name="quickLayout" class="QGridLayout">
+      <property name="leftMargin">
+        <number>5</number>
+      </property>
+      <property name="topMargin">
+        <number>5</number>
+      </property>
+      <property name="rightMargin">
+        <number>5</number>
+      </property>
+      <property name="bottomMargin">
+        <number>5</number>
+      </property>
+      <property name="horizontalSpacing">
+        <number>4</number>
+      </property>
+      <property name="verticalSpacing">
+        <number>4</number>
+      </property>
+      <item row="0" column="0" colspan="3">
+        <widget name="repeatButton" class="QToolButton">
+          <property name="text">
+            <string>Repeat Last</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/menu_icons.qrc">
+              <normaloff>:/menu-icons/repeat.png</normaloff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>16</width>
+              <height>16</height>
+            </size>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>29</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="toolButtonStyle">
+            <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+          <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="commandId" stdset="0">
+            <string notr="true">repeat_last</string>
+          </property>
+        </widget>
+      </item>
+      <item row="1" column="0">
+        <widget name="undoButton" class="QToolButton">
+          <property name="text">
+            <string>Undo</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/menu_icons.qrc">
+              <normaloff>:/menu-icons/undo.png</normaloff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>16</width>
+              <height>16</height>
+            </size>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>96</width>
+              <height>29</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="toolButtonStyle">
+            <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+          <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="commandId" stdset="0">
+            <string notr="true">undo</string>
+          </property>
+        </widget>
+      </item>
+      <item row="1" column="1">
+        <widget name="redoButton" class="QToolButton">
+          <property name="text">
+            <string>Redo</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/menu_icons.qrc">
+              <normaloff>:/menu-icons/redo.png</normaloff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>16</width>
+              <height>16</height>
+            </size>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>96</width>
+              <height>29</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="toolButtonStyle">
+            <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+          <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="commandId" stdset="0">
+            <string notr="true">redo</string>
+          </property>
+        </widget>
+      </item>
+      <item row="1" column="2">
+        <widget name="deleteButton" class="QToolButton">
+          <property name="text">
+            <string>Delete</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/menu_icons.qrc">
+              <normaloff>:/menu-icons/delete.png</normaloff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>16</width>
+              <height>16</height>
+            </size>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>96</width>
+              <height>29</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="toolButtonStyle">
+            <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+          <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="commandId" stdset="0">
+            <string notr="true">delete</string>
+          </property>
+        </widget>
+      </item>
+      <item row="2" column="0">
+        <widget name="moveButton" class="QToolButton">
+          <property name="text">
+            <string>Move / Copy</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/menu_icons.qrc">
+              <normaloff>:/menu-icons/move.png</normaloff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>16</width>
+              <height>16</height>
+            </size>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>96</width>
+              <height>29</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="toolButtonStyle">
+            <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+          <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="commandId" stdset="0">
+            <string notr="true">move_copy</string>
+          </property>
+        </widget>
+      </item>
+      <item row="2" column="1">
+        <widget name="pressPullButton" class="QToolButton">
+          <property name="text">
+            <string>Press Pull</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/menu_icons.qrc">
+              <normaloff>:/menu-icons/press_pull.png</normaloff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>16</width>
+              <height>16</height>
+            </size>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>96</width>
+              <height>29</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="toolButtonStyle">
+            <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+          <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="commandId" stdset="0">
+            <string notr="true">press_pull</string>
+          </property>
+        </widget>
+      </item>
+      <item row="2" column="2">
+        <widget name="holeButton" class="QToolButton">
+          <property name="text">
+            <string>Hole</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/menu_icons.qrc">
+              <normaloff>:/menu-icons/hole.png</normaloff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>16</width>
+              <height>16</height>
+            </size>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>96</width>
+              <height>29</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="toolButtonStyle">
+            <enum>Qt::ToolButtonTextBesideIcon</enum>
+          </property>
+          <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="commandId" stdset="0">
+            <string notr="true">hole</string>
+          </property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources>
+    <include location="../../../resources/menu_icons.qrc" />
+  </resources>
+  <connections />
+</ui>

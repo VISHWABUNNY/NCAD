@@ -60,6 +60,27 @@ CommandPalettePopup::CommandPalettePopup(const QString &title, QWidget *parent)
     });
 }
 
+bool CommandPalettePopup::canAcceptFromContext() const
+{
+    return !isHidden() && m_acceptButton && m_acceptButton->isEnabled();
+}
+
+void CommandPalettePopup::acceptFromContext()
+{
+    if (canAcceptFromContext()) m_acceptButton->click();
+}
+
+void CommandPalettePopup::cancelFromContext()
+{
+    if (isHidden()) return;
+    if (m_cancelButton && m_cancelButton->isEnabled()) {
+        m_cancelButton->click();
+    } else {
+        emit actionCancelled();
+        close();
+    }
+}
+
 CommandPalettePopup *CommandPalettePopup::createSketchPalette(QWidget *parent)
 {
     auto *palette = new CommandPalettePopup(QString(), parent);
@@ -80,6 +101,9 @@ CommandPalettePopup *CommandPalettePopup::createSketchPalette(QWidget *parent)
 
     QPushButton *cancelBtn = bodyUi.cancelBtn;
     QPushButton *finishBtn = bodyUi.finishBtn;
+    palette->m_isSketchPalette = true;
+    palette->m_acceptButton = finishBtn;
+    palette->m_cancelButton = cancelBtn;
     connect(cancelBtn, &QPushButton::clicked, palette, [palette]() {
         emit palette->actionCancelled();
         palette->close();
@@ -203,6 +227,8 @@ CommandPalettePopup *CommandPalettePopup::createCommandPopup(const QString &comm
     QPushButton *cancelBtn = bodyUi.cancelBtn;
     QPushButton *applyBtn = bodyUi.applyBtn;
     QPushButton *okBtn = bodyUi.okBtn;
+    palette->m_acceptButton = okBtn;
+    palette->m_cancelButton = cancelBtn;
 
     connect(resetBtn, &QPushButton::clicked, palette, [palette, bodyUi]() {
         bodyUi.toleranceSpin->setValue(0.01);
@@ -240,6 +266,7 @@ CommandPalettePopup *CommandPalettePopup::createPreferencesPalette(QWidget *pare
     palette->bindCollapsibleSection(bodyUi.generalHeader, bodyUi.generalContent);
 
     QPushButton *doneBtn = bodyUi.doneBtn;
+    palette->m_acceptButton = doneBtn;
     connect(doneBtn, &QPushButton::clicked, palette, [palette]() {
         emit palette->actionAccepted(QStringLiteral("Preferences saved (preview)"));
         palette->close();
@@ -290,6 +317,7 @@ CommandPalettePopup *CommandPalettePopup::createCommandSearchPalette(const QStri
     connect(completer, qOverload<const QString &>(&QCompleter::activated), palette, trigger);
 
     QPushButton *closeBtn = bodyUi.closeBtn;
+    palette->m_cancelButton = closeBtn;
     connect(closeBtn, &QPushButton::clicked, palette, [palette]() {
         emit palette->actionCancelled();
         palette->close();

@@ -1,0 +1,565 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>ViewportContextMenu</class>
+  <widget name="ViewportContextMenu" class="QMenu">
+    <property name="styleSheet">
+      <string>QMenu {
+    background: rgba(42,47,56,246);
+    border: 1px solid rgba(80,89,106,235);
+    border-radius: 4px;
+    padding: 4px;
+    color: #dfe3ec;
+    font: 11px "Segoe UI";
+    menu-scrollable: 1;
+}
+QMenu::item { padding: 3px 22px 3px 12px; border-radius: 2px; }
+QMenu::item:selected { background: rgba(74,114,150,220); color: #ffffff; }
+QMenu::item:disabled { color: #7d8594; background: transparent; }
+QMenu::separator { height: 1px; background: rgba(78,86,102,195); margin: 3px 6px; }
+</string>
+    </property>
+    <action name="actionCreateSketch">
+      <property name="text">
+        <string>Create Sketch</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sketch.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">create_sketch</string>
+      </property>
+    </action>
+    <action name="actionLine">
+      <property name="text">
+        <string>Line</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sketch.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">sketch_line</string>
+      </property>
+    </action>
+    <action name="actionRectangle">
+      <property name="text">
+        <string>2-Point Rectangle</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/primitives.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">sketch_rectangle</string>
+      </property>
+    </action>
+    <action name="actionCircle">
+      <property name="text">
+        <string>Center Diameter Circle</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/hole.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">sketch_circle</string>
+      </property>
+    </action>
+    <action name="actionArc">
+      <property name="text">
+        <string>3-Point Arc</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sweep.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">sketch_arc</string>
+      </property>
+    </action>
+    <action name="actionFinishSketch">
+      <property name="text">
+        <string>Finish Sketch</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/finish.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">finish_sketch</string>
+      </property>
+    </action>
+    <widget name="sketchMenu" class="QMenu">
+      <property name="title">
+        <string>Sketch</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sketch.png</normaloff>
+        </iconset>
+      </property>
+      <property name="toolTipsVisible">
+        <bool>true</bool>
+      </property>
+      <addaction name="actionCreateSketch" />
+      <addaction name="actionLine" />
+      <addaction name="actionRectangle" />
+      <addaction name="actionCircle" />
+      <addaction name="actionArc" />
+      <addaction name="separator" />
+      <addaction name="actionFinishSketch" />
+    </widget>
+    <action name="actionAccept">
+      <property name="text">
+        <string>OK</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/finish.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">accept_command</string>
+      </property>
+    </action>
+    <action name="actionCancel">
+      <property name="text">
+        <string>Cancel</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/cancel.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">cancel_command</string>
+      </property>
+    </action>
+    <action name="actionPan">
+      <property name="text">
+        <string>Pan</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_pan.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">pan</string>
+      </property>
+    </action>
+    <action name="actionZoom">
+      <property name="text">
+        <string>Zoom</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/zoom.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">zoom</string>
+      </property>
+    </action>
+    <action name="actionConstrainedOrbit">
+      <property name="text">
+        <string>Constrained Orbit</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/orbit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">constrained_orbit</string>
+      </property>
+    </action>
+    <action name="actionSetOrbitCenter">
+      <property name="text">
+        <string>Set Orbit Center</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/pin.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">set_orbit_center</string>
+      </property>
+    </action>
+    <action name="actionResetOrbitCenter">
+      <property name="text">
+        <string>Reset Orbit Center</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/reset.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">reset_orbit_center</string>
+      </property>
+    </action>
+    <action name="actionFitAll">
+      <property name="text">
+        <string>Fit All</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/fit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">fit_all</string>
+      </property>
+    </action>
+    <action name="actionHomeView">
+      <property name="text">
+        <string>Home View</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/home.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">home_view</string>
+      </property>
+    </action>
+    <action name="actionRemove">
+      <property name="text">
+        <string>Remove</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/delete.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">remove</string>
+      </property>
+    </action>
+    <action name="actionShowAll">
+      <property name="text">
+        <string>Show All</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/eye.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">show_all</string>
+      </property>
+    </action>
+    <action name="actionUnisolate">
+      <property name="text">
+        <string>Unisolate</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/groups.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">unisolate</string>
+      </property>
+    </action>
+    <action name="actionWorkspaceDesign">
+      <property name="text">
+        <string>Design</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/component.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">workspace_design</string>
+      </property>
+    </action>
+    <action name="actionWorkspaceDrawing">
+      <property name="text">
+        <string>Drawing</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/drawing.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">workspace_drawing</string>
+      </property>
+    </action>
+    <action name="actionWorkspaceRender">
+      <property name="text">
+        <string>Render</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/render.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">workspace_render</string>
+      </property>
+    </action>
+    <action name="actionWorkspaceAnimation">
+      <property name="text">
+        <string>Animation</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/animation.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">workspace_animation</string>
+      </property>
+    </action>
+    <action name="actionWorkspaceSimulation">
+      <property name="text">
+        <string>Simulation</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/simulation.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">workspace_simulation</string>
+      </property>
+    </action>
+    <action name="actionWorkspaceManufacture">
+      <property name="text">
+        <string>Manufacture</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/manufacture.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">workspace_manufacture</string>
+      </property>
+    </action>
+    <widget name="workspaceMenu" class="QMenu">
+      <property name="title">
+        <string>Workspace</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/viewports.png</normaloff>
+        </iconset>
+      </property>
+      <property name="toolTipsVisible">
+        <bool>true</bool>
+      </property>
+      <addaction name="actionWorkspaceDesign" />
+      <addaction name="actionWorkspaceDrawing" />
+      <addaction name="actionWorkspaceRender" />
+      <addaction name="actionWorkspaceAnimation" />
+      <addaction name="actionWorkspaceSimulation" />
+      <addaction name="actionWorkspaceManufacture" />
+    </widget>
+    <action name="actionInsertComponent">
+      <property name="text">
+        <string>Insert Component</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/component.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">insert_component</string>
+      </property>
+    </action>
+    <action name="actionNewComponent">
+      <property name="text">
+        <string>New Component</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/new.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">new_component</string>
+      </property>
+    </action>
+    <action name="actionConstrainComponents">
+      <property name="text">
+        <string>Constrain Components</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/joint.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">constrain_components</string>
+      </property>
+    </action>
+    <action name="actionCommandSearch">
+      <property name="text">
+        <string>Command Search</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/search.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">command_search</string>
+      </property>
+    </action>
+    <action name="actionDisplaySettings">
+      <property name="text">
+        <string>Display Settings</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/configure.png</normaloff>
+        </iconset>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="commandId" stdset="0">
+        <string notr="true">display_settings</string>
+      </property>
+    </action>
+    <widget class="QMenu" name="moreMenu">
+      <property name="title">
+        <string>More Commands</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/configure.png</normaloff>
+        </iconset>
+      </property>
+      <addaction name="actionFitAll" />
+      <addaction name="actionHomeView" />
+      <addaction name="actionCommandSearch" />
+      <addaction name="actionDisplaySettings" />
+    </widget>
+    <addaction name="sketchMenu" />
+    <addaction name="separator" />
+    <addaction name="actionAccept" />
+    <addaction name="actionCancel" />
+    <addaction name="separator" />
+    <addaction name="actionPan" />
+    <addaction name="actionZoom" />
+    <addaction name="actionConstrainedOrbit" />
+    <addaction name="actionSetOrbitCenter" />
+    <addaction name="actionResetOrbitCenter" />
+    <addaction name="separator" />
+    <addaction name="actionRemove" />
+    <addaction name="actionShowAll" />
+    <addaction name="actionUnisolate" />
+    <addaction name="workspaceMenu" />
+    <addaction name="separator" />
+    <addaction name="actionInsertComponent" />
+    <addaction name="actionNewComponent" />
+    <addaction name="actionConstrainComponents" />
+    <addaction name="separator" />
+    <addaction name="moreMenu" />
+  </widget>
+  <resources>
+    <include location="../../../resources/menu_icons.qrc" />
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
+  <connections />
+</ui>

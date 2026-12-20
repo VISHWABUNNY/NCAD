@@ -30,6 +30,7 @@ public:
 
     void setActiveTab(RibbonTab tab);
     void setActiveWorkspace(WorkspaceMode mode);
+    void selectWorkspace(WorkspaceMode mode);
     void setActiveToolId(const QString &toolId);
     void setContextualMode(ContextualMode mode);
 

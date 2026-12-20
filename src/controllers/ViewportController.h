@@ -18,6 +18,7 @@ namespace ncad {
 class CommandPalettePopup;
 class CommentsBarWidget;
 class ICommandService;
+class IDocumentService;
 class ISceneService;
 class IViewportService;
 class PropertiesWidget;
@@ -30,6 +31,7 @@ class ViewportController final : public QObject {
 public:
     ViewportController(Ui::NCAD *ui,
                        IViewportService *viewport,
+                       IDocumentService *documents,
                        ISceneService *scene,
                        ICommandService *commands,
                        PropertiesWidget *properties,
@@ -60,6 +62,7 @@ private:
 
     Ui::NCAD *m_ui = nullptr;
     IViewportService *m_viewport = nullptr;
+    IDocumentService *m_documents = nullptr;
     ISceneService *m_scene = nullptr;
     ICommandService *m_commands = nullptr;
     ViewCubeWidget *m_viewCube = nullptr;
