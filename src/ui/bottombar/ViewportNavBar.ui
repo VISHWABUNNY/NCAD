@@ -76,6 +76,7 @@ QToolButton::menu-arrow {
       <property name="spacing"><number>3</number></property>
       <item>
         <widget class="QToolButton" name="orbitButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize"><size><width>32</width><height>22</height></size></property>
           <property name="maximumSize"><size><width>32</width><height>22</height></size></property>
           <property name="checkable"><bool>true</bool></property>
@@ -86,6 +87,7 @@ QToolButton::menu-arrow {
       </item>
       <item>
         <widget class="QToolButton" name="lookAtButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize"><size><width>24</width><height>22</height></size></property>
           <property name="maximumSize"><size><width>24</width><height>22</height></size></property>
           <property name="toolTip"><string>Look At</string></property>
@@ -94,6 +96,7 @@ QToolButton::menu-arrow {
       </item>
       <item>
         <widget class="QToolButton" name="panButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize"><size><width>24</width><height>22</height></size></property>
           <property name="maximumSize"><size><width>24</width><height>22</height></size></property>
           <property name="checkable"><bool>true</bool></property>
@@ -103,6 +106,7 @@ QToolButton::menu-arrow {
       </item>
       <item>
         <widget class="QToolButton" name="zoomButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize"><size><width>32</width><height>22</height></size></property>
           <property name="maximumSize"><size><width>32</width><height>22</height></size></property>
           <property name="checkable"><bool>true</bool></property>
@@ -113,6 +117,7 @@ QToolButton::menu-arrow {
       </item>
       <item>
         <widget class="QToolButton" name="fitButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize"><size><width>32</width><height>22</height></size></property>
           <property name="maximumSize"><size><width>32</width><height>22</height></size></property>
           <property name="popupMode"><enum>QToolButton::InstantPopup</enum></property>
@@ -122,6 +127,7 @@ QToolButton::menu-arrow {
       </item>
       <item>
         <widget class="QToolButton" name="displayButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize"><size><width>32</width><height>22</height></size></property>
           <property name="maximumSize"><size><width>32</width><height>22</height></size></property>
           <property name="popupMode"><enum>QToolButton::InstantPopup</enum></property>
@@ -131,6 +137,7 @@ QToolButton::menu-arrow {
       </item>
       <item>
         <widget class="QToolButton" name="gridButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize"><size><width>32</width><height>22</height></size></property>
           <property name="maximumSize"><size><width>32</width><height>22</height></size></property>
           <property name="popupMode"><enum>QToolButton::InstantPopup</enum></property>
@@ -140,6 +147,7 @@ QToolButton::menu-arrow {
       </item>
       <item>
         <widget class="QToolButton" name="viewportsButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize"><size><width>32</width><height>22</height></size></property>
           <property name="maximumSize"><size><width>32</width><height>22</height></size></property>
           <property name="popupMode"><enum>QToolButton::InstantPopup</enum></property>
@@ -148,7 +156,599 @@ QToolButton::menu-arrow {
         </widget>
       </item>
     </layout>
+    <widget class="QMenu" name="orbitMenu">
+      <property name="title">
+        <string>Orbit</string>
+      </property>
+      <addaction name="orbitMenuActionOrbit" />
+      <addaction name="orbitMenuActionFreeOrbit" />
+      <addaction name="orbitMenuActionConstrainedOrbit" />
+      <addaction name="orbitMenuActionHomeView" />
+      <addaction name="orbitMenuActionFront" />
+      <addaction name="orbitMenuActionRear" />
+      <addaction name="orbitMenuActionLeft" />
+      <addaction name="orbitMenuActionRight" />
+      <addaction name="orbitMenuActionTop" />
+      <addaction name="orbitMenuActionBottom" />
+      <addaction name="orbitMenuActionIsometric" />
+    </widget>
+    <widget class="QMenu" name="zoomMenu">
+      <property name="title">
+        <string>Zoom</string>
+      </property>
+      <addaction name="zoomMenuActionZoom" />
+      <addaction name="zoomMenuActionZoomWindow" />
+      <addaction name="zoomMenuActionFitSelected" />
+      <addaction name="zoomMenuActionFit" />
+      <addaction name="zoomMenuActionOrthographic" />
+      <addaction name="zoomMenuActionPerspective" />
+    </widget>
+    <widget class="QMenu" name="fitMenu">
+      <property name="title">
+        <string>Fit</string>
+      </property>
+      <addaction name="fitMenuActionFit" />
+      <addaction name="fitMenuActionFitSelected" />
+      <addaction name="fitMenuActionZoomWindow" />
+    </widget>
+    <widget class="QMenu" name="displayMenu">
+      <property name="title">
+        <string>Display</string>
+      </property>
+      <addaction name="displayMenuActionShadedWithVisibleEdges" />
+      <addaction name="displayMenuActionShaded" />
+      <addaction name="displayMenuActionWireframe" />
+      <addaction name="displayMenuActionHiddenLine" />
+      <addaction name="displayMenuActionTransparent" />
+      <addaction name="displayMenuActionSectionClipping" />
+      <addaction name="displayMenuActionScreenshot" />
+    </widget>
+    <widget class="QMenu" name="gridMenu">
+      <property name="title">
+        <string>Grid and Snaps</string>
+      </property>
+      <addaction name="gridMenuActionLayoutGrid" />
+      <addaction name="gridMenuActionGridSpacing" />
+      <addaction name="gridMenuActionSnapToGrid" />
+      <addaction name="gridMenuActionSnapSettings" />
+      <addaction name="gridMenuActionIncrementalMove" />
+      <addaction name="gridMenuActionShowAll" />
+      <addaction name="gridMenuActionHideSelected" />
+      <addaction name="gridMenuActionIsolateUnisolate" />
+      <addaction name="gridMenuActionGhostOtherComponents" />
+    </widget>
+    <widget class="QMenu" name="viewportsMenu">
+      <property name="title">
+        <string>Viewports</string>
+      </property>
+      <addaction name="viewportsMenuActionSingleView" />
+      <addaction name="viewportsMenuActionMultipleViews" />
+      <addaction name="viewportsMenuActionSynchronizeViewports" />
+      <addaction name="viewportsMenuActionNamedViews" />
+    </widget>
+    <action name="orbitMenuActionOrbit">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/orbit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Orbit</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionFreeOrbit">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/orbit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Free Orbit</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionConstrainedOrbit">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/orbit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Constrained Orbit</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionHomeView">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/home.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Home View</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionFront">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Front</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionRear">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Rear</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionLeft">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Left</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionRight">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Right</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionTop">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Top</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionBottom">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Bottom</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="orbitMenuActionIsometric">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/component.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Isometric</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="zoomMenuActionZoom">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/zoom.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Zoom</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="zoomMenuActionZoomWindow">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/zoom_window.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Zoom Window</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="zoomMenuActionFitSelected">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/fit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Fit Selected</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="zoomMenuActionFit">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/fit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Fit</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="zoomMenuActionOrthographic">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Orthographic</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="zoomMenuActionPerspective">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/perspective.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Perspective</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="fitMenuActionFit">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/fit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Fit</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="fitMenuActionFitSelected">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/fit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Fit Selected</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="fitMenuActionZoomWindow">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/zoom_window.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Zoom Window</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="displayMenuActionShadedWithVisibleEdges">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Shaded with Visible Edges</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="displayMenuActionShaded">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/render.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Shaded</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="displayMenuActionWireframe">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/wireframe.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Wireframe</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="displayMenuActionHiddenLine">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/wireframe.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Hidden Line</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="displayMenuActionTransparent">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/shell.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Transparent</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="displayMenuActionSectionClipping">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/section.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Section Clipping</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="displayMenuActionScreenshot">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/canvas.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Screenshot</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionLayoutGrid">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/grid.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Layout Grid</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionGridSpacing">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/measure.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Grid Spacing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionSnapToGrid">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/grid.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Snap to Grid</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionSnapSettings">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/configure.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Snap Settings</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionIncrementalMove">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/move.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Incremental Move</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionShowAll">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/eye.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Show All</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionHideSelected">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/eye.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Hide Selected</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionIsolateUnisolate">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/select.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Isolate / Unisolate</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="gridMenuActionGhostOtherComponents">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/shell.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Ghost Other Components</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="viewportsMenuActionSingleView">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Single View</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="viewportsMenuActionMultipleViews">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/viewports.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Multiple Views</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="viewportsMenuActionSynchronizeViewports">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sync.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Synchronize Viewports</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="viewportsMenuActionNamedViews">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/file.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Named Views</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
   </widget>
-  <resources/>
+  <resources>
+    <include location="../../../resources/menu_icons.qrc"/>
+  </resources>
   <connections/>
 </ui>

@@ -1,0 +1,1037 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>MenuIconCatalog</class>
+  <widget class="QWidget" name="MenuIconCatalog">
+    <action name="icon_sketch">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sketch.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Sketch</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_extrude">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/extrude.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Extrude</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_revolve">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/revolve.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Revolve</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_hole">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/hole.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Hole</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_pattern">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/pattern.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Pattern</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_press_pull">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/press_pull.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Press Pull</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_fillet">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/fillet.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Fillet</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_shell">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/shell.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Shell</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_combine">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/combine.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Combine</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_split">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/split.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Split</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_move">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/move.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Move</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_parameters">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/parameters.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Parameters</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_joint">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/joint.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Joint</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_component">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/component.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Component</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_mirror">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/mirror.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Mirror</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_configure">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/configure.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Configure</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_config_table">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/config_table.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Config Table</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_rules">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/rules.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Rules</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_offset_plane">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/offset_plane.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Offset Plane</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_measure">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/measure.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Measure</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_section">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/section.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Section</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_canvas">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/canvas.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Canvas</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_insert_mesh">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/insert_mesh.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Insert Mesh</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_select">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/select.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Select</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_generic_tool">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/generic_tool.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Generic Tool</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_derive">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/derive.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Derive</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_sweep">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sweep.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Sweep</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_loft">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/loft.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Loft</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_rib">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/rib.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Rib</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_web">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/web.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Web</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_emboss">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/emboss.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Emboss</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_thread">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/thread.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Thread</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_primitives">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/primitives.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Primitives</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_thicken">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/thicken.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Thicken</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_boundary_fill">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/boundary_fill.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Boundary Fill</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_bounding_solid">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/bounding_solid.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Bounding Solid</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_find_features">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/find_features.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Find Features</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_fluid_volume">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/fluid_volume.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Fluid Volume</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_file">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/file.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>File</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_new">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/new.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>New</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_save">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/save.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Save</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_save_as">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/save_as.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Save As</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_export">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/export.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Export</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_open">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/open.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Open</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_drawing">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/drawing.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Drawing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_undo">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/undo.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Undo</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_redo">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/redo.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Redo</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_repeat">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/repeat.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Repeat</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_reset">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/reset.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Reset</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_sync">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sync.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Sync</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_orbit">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/orbit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Orbit</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_search">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/search.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Search</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_zoom">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/zoom.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Zoom</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_close">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/close.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Close</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_cancel">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/cancel.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Cancel</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_delete">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/delete.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Delete</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_finish">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/finish.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Finish</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_validate">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/validate.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Validate</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_clock">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/clock.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Clock</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_bell">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/bell.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Bell</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_account">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/account.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Account</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_home">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/home.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Home</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_view">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/view.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>View</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_perspective">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/perspective.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Perspective</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_wireframe">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/wireframe.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Wireframe</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_render">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/render.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Render</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_simulation">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/simulation.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Simulation</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_manufacture">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/manufacture.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Manufacture</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_fit">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/fit.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Fit</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_zoom_window">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/zoom_window.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Zoom Window</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_grid">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/grid.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Grid</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_viewports">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/viewports.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Viewports</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_tabs">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/tabs.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Tabs</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_groups">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/groups.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Groups</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_eye">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/eye.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Eye</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_pin">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/pin.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Pin</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_reorder">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/reorder.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Reorder</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_animation">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/animation.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Animation</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="icon_keyboard">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/keyboard.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Keyboard</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+  </widget>
+  <resources>
+    <include location="../../../resources/menu_icons.qrc" />
+  </resources>
+  <connections />
+</ui>

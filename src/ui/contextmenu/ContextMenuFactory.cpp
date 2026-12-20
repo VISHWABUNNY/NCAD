@@ -1,4 +1,5 @@
 #include "ui/contextmenu/ContextMenuFactory.h"
+#include "ui/icons/MenuIcons.h"
 
 #include <QAction>
 #include <QMenu>
@@ -37,7 +38,8 @@ void ContextMenuFactory::show(const ContextMenuRequest &request,
             }
         }
 
-        QAction *action = menu.addAction(text);
+        QAction *action = menu.addAction(menu_icons::iconFor(menu_icons::keyForLabel(spec.label)), text);
+        action->setIconVisibleInMenu(true);
         action->setEnabled(enabled);
         action->setData(spec.id);
     }

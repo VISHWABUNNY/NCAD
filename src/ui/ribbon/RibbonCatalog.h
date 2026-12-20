@@ -14,6 +14,7 @@ struct RibbonMenuItemSpec {
     int nodeIndex = -1;
     bool optionalCapability = false;
     QVector<RibbonMenuItemSpec> children;
+    QString iconKey;
 };
 
 struct RibbonToolSpec {

@@ -1,5 +1,6 @@
 #include "ui/ribbon/RibbonCatalog.h"
 #include "ui/ribbon/Section3Catalog.h"
+#include "ui/icons/MenuIcons.h"
 
 #include <QSet>
 
@@ -70,7 +71,7 @@ int maxPinnedToolsForGroup(const QString &groupTitle, int groupCount)
 // Keep command submenus browsable (depth <= 2 below group = command -> variants),
 // while leaf parameter options open inside the §3.16 Command Dialog instead of
 // exploding dropdown menus to 6+ levels deep.
-RibbonMenuItemSpec buildMenuItem(int nodeIdx, int remainingDepth)
+RibbonMenuItemSpec buildMenuItem(int nodeIdx, int remainingDepth, const QString &fallbackKey)
 {
     const auto &n = section3::nodeAt(nodeIdx);
     RibbonMenuItemSpec item;
@@ -78,6 +79,7 @@ RibbonMenuItemSpec buildMenuItem(int nodeIdx, int remainingDepth)
     item.label = QString::fromUtf8(n.label);
     item.nodeIndex = nodeIdx;
     item.optionalCapability = n.optionalCapability;
+    item.iconKey = menu_icons::keyForLabel(item.label, fallbackKey);
 
     if (remainingDepth > 0) {
         const auto children = section3::childrenOf(nodeIdx);
@@ -85,7 +87,7 @@ RibbonMenuItemSpec buildMenuItem(int nodeIdx, int remainingDepth)
             const auto &cn = section3::nodeAt(ch);
             // If child itself has children, treat it as a submenu node.
             if (cn.childCount > 0) {
-                item.children.append(buildMenuItem(ch, remainingDepth - 1));
+                item.children.append(buildMenuItem(ch, remainingDepth - 1, item.iconKey));
             }
         }
     }
@@ -119,7 +121,7 @@ QVector<RibbonGroupSpec> buildGroupsForTab(const section3::TabEntry &entry)
 
         // Build full menu tree for the dropdown.
         for (int cmdIdx : cmdIndices) {
-            grp.menuTree.append(buildMenuItem(cmdIdx, 2));
+            grp.menuTree.append(buildMenuItem(cmdIdx, 2, inferIconKey(QString(), title)));
         }
 
         // Pick curated top pinned icon buttons for the ribbon strip (keeping layout compact & crisp).

@@ -5,6 +5,7 @@
 #include <memory>
 
 class QToolButton;
+class QMenu;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -30,7 +31,7 @@ signals:
     void commandTriggered(const QString &label);
 
 private:
-    void attachMenu(QToolButton *button, const QStringList &items);
+    void attachMenu(QToolButton *button, QMenu *menu);
 
     std::unique_ptr<Ui::ViewportNavBar> ui;
     QHash<QString, QToolButton *> m_toolButtons;

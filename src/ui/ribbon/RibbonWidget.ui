@@ -525,7 +525,98 @@ QFrame[class="ribbonSep"] {
         </layout>
       </item>
     </layout>
+    <widget class="QMenu" name="workspaceMenu">
+      <property name="title">
+        <string>Workspace</string>
+      </property>
+      <addaction name="actionWorkspaceDesign" />
+      <addaction name="actionWorkspaceDrawing" />
+      <addaction name="actionWorkspaceRender" />
+      <addaction name="actionWorkspaceAnimation" />
+      <addaction name="actionWorkspaceSimulation" />
+      <addaction name="actionWorkspaceManufacture" />
+    </widget>
+    <action name="actionWorkspaceDesign">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/component.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Design</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionWorkspaceDrawing">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/drawing.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Drawing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionWorkspaceRender">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/render.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Render</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionWorkspaceAnimation">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/animation.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Animation</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionWorkspaceSimulation">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/simulation.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Simulation (External)</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionWorkspaceManufacture">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/manufacture.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Manufacture (External)</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
   </widget>
-  <resources/>
+  <resources>
+    <include location="../../../resources/menu_icons.qrc"/>
+  </resources>
   <connections/>
 </ui>

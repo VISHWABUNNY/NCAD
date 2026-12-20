@@ -97,104 +97,60 @@ void TopBarWidget::applyIconsAndLogo()
         ui->logoMark->setToolTip(QStringLiteral("NCAD"));
     }
 
-    const QSize iconSz(14, 14);
     ui->homeButton->setIcon(icons::home());
-    ui->homeButton->setIconSize(iconSz);
     ui->dataPanelButton->setIcon(icons::dataPanel());
-    ui->dataPanelButton->setIconSize(iconSz);
     ui->fileMenuButton->setIcon(icons::fileMenu());
-    ui->fileMenuButton->setIconSize(iconSz);
     ui->saveButton->setIcon(icons::save());
-    ui->saveButton->setIconSize(iconSz);
     ui->undoButton->setIcon(icons::undo());
-    ui->undoButton->setIconSize(iconSz);
     ui->redoButton->setIcon(icons::redo());
-    ui->redoButton->setIconSize(iconSz);
     ui->newTabButton->setIcon(icons::plus());
-    ui->newTabButton->setIconSize(QSize(13, 13));
     ui->syncButton->setIcon(icons::syncStatus());
-    ui->syncButton->setIconSize(QSize(15, 15));
     ui->extensionsButton->setIcon(icons::extensions());
-    ui->extensionsButton->setIconSize(iconSz);
     ui->pluginsButton->setIcon(icons::plugins());
-    ui->pluginsButton->setIconSize(iconSz);
     ui->jobsButton->setIcon(icons::jobClock());
-    ui->jobsButton->setIconSize(QSize(13, 13));
     ui->notificationsButton->setIcon(icons::bell());
-    ui->notificationsButton->setIconSize(iconSz);
     ui->helpButton->setIcon(icons::helpCircle());
-    ui->helpButton->setIconSize(QSize(15, 15));
 }
 
 void TopBarWidget::buildMenus()
 {
-    auto *fileMenu = new QMenu(ui->fileMenuButton);
-    connect(fileMenu->addAction(QStringLiteral("New Design")), &QAction::triggered, this, &TopBarWidget::newDocumentRequested);
-    connect(fileMenu->addAction(QStringLiteral("Open…")), &QAction::triggered, this, &TopBarWidget::openDocumentRequested);
-    fileMenu->addSeparator();
-    m_saveAction = fileMenu->addAction(QStringLiteral("Save"));
-    m_saveAsAction = fileMenu->addAction(QStringLiteral("Save As…"));
-    m_exportAction = fileMenu->addAction(QStringLiteral("Export…"));
+    // Menu hierarchy, action labels, icons and default enabled states are
+    // defined in TopBarWidget.ui. C++ only attaches menus and routes actions.
+    ui->fileMenuButton->setMenu(ui->fileMenu);
+    ui->undoButton->setMenu(ui->undoMenu);
+    ui->redoButton->setMenu(ui->redoMenu);
+    ui->jobsButton->setMenu(ui->jobsMenu);
+    ui->notificationsButton->setMenu(ui->notificationsMenu);
+    ui->avatarButton->setMenu(ui->accountMenu);
+
+    m_saveAction = ui->actionSave;
+    m_saveAsAction = ui->actionSaveAs;
+    m_exportAction = ui->actionExport;
+    m_closeActiveAction = ui->actionClose;
+    connect(ui->actionNewDesign, &QAction::triggered, this, &TopBarWidget::newDocumentRequested);
+    connect(ui->actionOpen, &QAction::triggered, this, &TopBarWidget::openDocumentRequested);
     connect(m_saveAction, &QAction::triggered, this, &TopBarWidget::saveRequested);
     connect(m_saveAsAction, &QAction::triggered, this, &TopBarWidget::saveAsRequested);
     connect(m_exportAction, &QAction::triggered, this, &TopBarWidget::exportRequested);
-    fileMenu->addSeparator();
-    connect(fileMenu->addAction(QStringLiteral("Repeat Last Command")), &QAction::triggered, this, [this]() {
-        emit accountActionTriggered(QStringLiteral("Repeat Last Command"));
-    });
-    connect(fileMenu->addAction(QStringLiteral("Command Search…")), &QAction::triggered, this, [this]() {
-        emit accountActionTriggered(QStringLiteral("Command Search"));
-    });
-    connect(fileMenu->addAction(QStringLiteral("Cancel Active Command")), &QAction::triggered, this, [this]() {
-        emit accountActionTriggered(QStringLiteral("Cancel Active Command"));
-    });
-    connect(fileMenu->addAction(QStringLiteral("Finish Active Edit")), &QAction::triggered, this, [this]() {
-        emit accountActionTriggered(QStringLiteral("Finish Active Edit"));
-    });
-    connect(fileMenu->addAction(QStringLiteral("Recompute Design")), &QAction::triggered, this, [this]() {
-        emit accountActionTriggered(QStringLiteral("Recompute Design"));
-    });
-    connect(fileMenu->addAction(QStringLiteral("Switch Active Component")), &QAction::triggered, this, [this]() {
-        emit accountActionTriggered(QStringLiteral("Switch Active Component"));
-    });
-    fileMenu->addSeparator();
-    m_closeActiveAction = fileMenu->addAction(QStringLiteral("Close Active Tab"));
     connect(m_closeActiveAction, &QAction::triggered, this, [this]() {
-        if (!m_activeDocId.isEmpty()) {
-            emit closeDocumentRequested(m_activeDocId);
-        }
+        if (!m_activeDocId.isEmpty()) emit closeDocumentRequested(m_activeDocId);
     });
-    ui->fileMenuButton->setMenu(fileMenu);
+    connect(ui->actionPreferences, &QAction::triggered, this, &TopBarWidget::settingsRequested);
 
-    auto *undoMenu = new QMenu(ui->undoButton);
-    QAction *undoEmpty = undoMenu->addAction(QStringLiteral("No history yet (backend stub)"));
-    undoEmpty->setEnabled(false);
-    ui->undoButton->setMenu(undoMenu);
-
-    auto *redoMenu = new QMenu(ui->redoButton);
-    QAction *redoEmpty = redoMenu->addAction(QStringLiteral("Nothing to redo (backend stub)"));
-    redoEmpty->setEnabled(false);
-    ui->redoButton->setMenu(redoMenu);
-
-    auto *jobsMenu = new QMenu(ui->jobsButton);
-    QAction *jobItem = jobsMenu->addAction(QStringLiteral("No background jobs (backend not connected)"));
-    jobItem->setEnabled(false);
-    ui->jobsButton->setMenu(jobsMenu);
-
-    auto *notifMenu = new QMenu(ui->notificationsButton);
-    QAction *notifEmpty = notifMenu->addAction(QStringLiteral("No new notifications"));
-    notifEmpty->setEnabled(false);
-    ui->notificationsButton->setMenu(notifMenu);
-
-    auto *accountMenu = new QMenu(ui->avatarButton);
-    connect(accountMenu->addAction(QStringLiteral("Preferences…")), &QAction::triggered, this, &TopBarWidget::settingsRequested);
-    connect(accountMenu->addAction(QStringLiteral("Account Profile")), &QAction::triggered, this, [this]() {
-        emit accountActionTriggered(QStringLiteral("Account Profile"));
-    });
-    connect(accountMenu->addAction(QStringLiteral("Keyboard Shortcuts")), &QAction::triggered, this, [this]() {
-        emit accountActionTriggered(QStringLiteral("Keyboard Shortcuts"));
-    });
-    ui->avatarButton->setMenu(accountMenu);
+    const QVector<QPair<QAction *, QString>> commands = {
+        {ui->actionRepeat, QStringLiteral("Repeat Last Command")},
+        {ui->actionSearch, QStringLiteral("Command Search")},
+        {ui->actionCancel, QStringLiteral("Cancel Active Command")},
+        {ui->actionFinish, QStringLiteral("Finish Active Edit")},
+        {ui->actionRecompute, QStringLiteral("Recompute Design")},
+        {ui->actionSwitch, QStringLiteral("Switch Active Component")},
+        {ui->actionAccount, QStringLiteral("Account Profile")},
+        {ui->actionShortcuts, QStringLiteral("Keyboard Shortcuts")}
+    };
+    for (const auto &entry : commands) {
+        connect(entry.first, &QAction::triggered, this,
+                [this, command = entry.second]() { emit accountActionTriggered(command); });
+    }
 }
 
 } // namespace ncad

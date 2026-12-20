@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>RibbonCustomizeMenu</class>
+  <widget class="QMenu" name="RibbonCustomizeMenu">
+    <widget class="QMenu" name="modeMenu">
+      <property name="title">
+        <string>Contextual Mode</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/configure.png</normaloff>
+        </iconset>
+      </property>
+      <addaction name="actionModeDefault" />
+      <addaction name="actionModeSketch" />
+      <addaction name="actionModeForm" />
+      <addaction name="actionModeFlatPattern" />
+      <addaction name="actionModeComponent" />
+      <addaction name="actionModeDirect" />
+      <addaction name="actionModeFeature" />
+      <addaction name="actionModeConfiguration" />
+      <addaction name="actionModeMesh" />
+      <addaction name="actionModeReference" />
+    </widget>
+    <action name="actionModeDefault">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/component.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Default (Design)</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeSketch">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sketch.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Sketch editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeForm">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/shell.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Form editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeFlatPattern">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/split.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Flat Pattern editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeComponent">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/component.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Component editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeDirect">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/move.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Direct editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeFeature">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/generic_tool.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Feature editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeConfiguration">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/configure.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Configuration editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeMesh">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/insert_mesh.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Mesh editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionModeReference">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/offset_plane.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Reference editing</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+    </action>
+    <widget class="QMenu" name="tabsMenu">
+      <property name="title">
+        <string>Show / Hide Tabs</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/tabs.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <widget class="QMenu" name="groupsMenu">
+      <property name="title">
+        <string>Show / Hide Groups</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/groups.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <addaction name="modeMenu" />
+    <addaction name="separator" />
+    <addaction name="tabsMenu" />
+    <addaction name="groupsMenu" />
+    <addaction name="separator" />
+    <addaction name="pinAction" />
+    <addaction name="reorderAction" />
+    <addaction name="shortcutsAction" />
+    <addaction name="separator" />
+    <addaction name="resetAction" />
+    <action name="pinAction">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/pin.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Pin / Unpin Command…</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="reorderAction">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/reorder.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Reorder Commands…</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="shortcutsAction">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/keyboard.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Keyboard Shortcuts…</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="resetAction">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/reset.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Reset Toolbar</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+  </widget>
+  <resources>
+    <include location="../../../resources/menu_icons.qrc" />
+  </resources>
+  <connections />
+</ui>

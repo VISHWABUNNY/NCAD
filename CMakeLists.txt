@@ -3,6 +3,7 @@ project(NCAD LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTORCC ON)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 
@@ -35,6 +36,10 @@ qt_add_executable(NCAD
 
     src/ui/icons/TopBarIcons.h
     src/ui/icons/TopBarIcons.cpp
+    resources/menu_icons.qrc
+    src/ui/icons/MenuIcons.h
+    src/ui/icons/MenuIcons.cpp
+    src/ui/icons/MenuIconCatalog.ui
     src/ui/icons/RibbonIcons.h
     src/ui/icons/RibbonIcons.cpp
     src/ui/icons/BrowserIcons.h
@@ -57,6 +62,7 @@ qt_add_executable(NCAD
     src/ui/ribbon/RibbonWidget.h
     src/ui/ribbon/RibbonWidget.cpp
     src/ui/ribbon/RibbonWidget.ui
+    src/ui/ribbon/RibbonCustomizeMenu.ui
     src/ui/ribbon/RibbonGroupWidget.ui
     src/ui/ribbon/RibbonToolButton.ui
     src/ui/ribbon/RibbonSeparator.ui
@@ -130,7 +136,7 @@ qt_add_resources(NCAD "brand_assets"
 )
 
 set_target_properties(NCAD PROPERTIES
-    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR};${CMAKE_CURRENT_SOURCE_DIR}/src/ui;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/topbar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/ribbon;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/browser;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/palette;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/properties;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/bottombar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/dialogs"
+    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR};${CMAKE_CURRENT_SOURCE_DIR}/src/ui;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/topbar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/ribbon;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/icons;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/browser;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/palette;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/properties;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/bottombar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/dialogs"
 )
 
 target_include_directories(NCAD

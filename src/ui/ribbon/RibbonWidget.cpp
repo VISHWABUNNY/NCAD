@@ -3,6 +3,8 @@
 #include "ui_RibbonSeparator.h"
 #include "ui_RibbonToolButton.h"
 #include "ui_RibbonWidget.h"
+#include "ui_RibbonCustomizeMenu.h"
+#include "ui/icons/MenuIcons.h"
 
 #include "ui/icons/RibbonIcons.h"
 #include "ui/ribbon/RibbonCatalog.h"
@@ -42,11 +44,14 @@ void populateSubmenu(QMenu *menu,
             ? QStringLiteral("%1  (Optional)").arg(item.label)
             : item.label;
 
+        const QIcon icon = menu_icons::iconFor(item.iconKey);
         if (!item.children.isEmpty()) {
-            QMenu *sub = menu->addMenu(displayText);
+            QMenu *sub = menu->addMenu(icon, displayText);
+            sub->menuAction()->setIconVisibleInMenu(true);
             // Also provide a direct command action at top of submenu so the
             // parent command itself is executable as well as its variants.
-            QAction *openMain = sub->addAction(QStringLiteral("%1…").arg(item.label));
+            QAction *openMain = sub->addAction(icon, QStringLiteral("%1…").arg(item.label));
+            openMain->setIconVisibleInMenu(true);
             openMain->setToolTip(item.optionalCapability
                 ? QStringLiteral("Optional capability — requires kernel or translator validation")
                 : QStringLiteral("Open %1 command dialog").arg(item.label));
@@ -56,7 +61,8 @@ void populateSubmenu(QMenu *menu,
             sub->addSeparator();
             populateSubmenu(sub, item.children, onTrigger);
         } else {
-            QAction *action = menu->addAction(displayText);
+            QAction *action = menu->addAction(icon, displayText);
+            action->setIconVisibleInMenu(true);
             action->setToolTip(item.optionalCapability
                 ? QStringLiteral("Optional capability — requires kernel or translator validation")
                 : item.label);
@@ -132,25 +138,22 @@ void RibbonWidget::setContextualMode(ContextualMode mode)
 
 void RibbonWidget::buildWorkspaceMenu()
 {
-    auto *menu = new QMenu(ui->workspaceButton);
-    const QVector<QPair<WorkspaceMode, QString>> items = {
-        {WorkspaceMode::Design, QStringLiteral("Design")},
-        {WorkspaceMode::Drawing, QStringLiteral("Drawing")},
-        {WorkspaceMode::Render, QStringLiteral("Render")},
-        {WorkspaceMode::Animation, QStringLiteral("Animation")},
-        {WorkspaceMode::Simulation, QStringLiteral("Simulation (External)")},
-        {WorkspaceMode::Manufacture, QStringLiteral("Manufacture (External)")}
+    const QVector<QPair<WorkspaceMode, QAction *>> items = {
+        {WorkspaceMode::Design, ui->actionWorkspaceDesign},
+        {WorkspaceMode::Drawing, ui->actionWorkspaceDrawing},
+        {WorkspaceMode::Render, ui->actionWorkspaceRender},
+        {WorkspaceMode::Animation, ui->actionWorkspaceAnimation},
+        {WorkspaceMode::Simulation, ui->actionWorkspaceSimulation},
+        {WorkspaceMode::Manufacture, ui->actionWorkspaceManufacture}
     };
-
     for (const auto &entry : items) {
         const WorkspaceMode mode = entry.first;
-        QAction *action = menu->addAction(entry.second);
-        connect(action, &QAction::triggered, this, [this, mode]() {
+        connect(entry.second, &QAction::triggered, this, [this, mode]() {
             setActiveWorkspace(mode);
             emit workspaceChanged(mode);
         });
     }
-    ui->workspaceButton->setMenu(menu);
+    ui->workspaceButton->setMenu(ui->workspaceMenu);
 }
 
 void RibbonWidget::buildCustomizeMenu()
@@ -158,23 +161,25 @@ void RibbonWidget::buildCustomizeMenu()
     QMenu *old = ui->toolbarCustomizeButton->menu();
     auto *menu = new QMenu(ui->toolbarCustomizeButton);
 
-    // §3.1 / §3.15 Contextual Modes
-    QMenu *modeMenu = menu->addMenu(QStringLiteral("Contextual Mode"));
-    const QVector<QPair<ContextualMode, QString>> modes = {
-        {ContextualMode::None, QStringLiteral("Default (Design)")},
-        {ContextualMode::SketchEdit, QStringLiteral("Sketch editing")},
-        {ContextualMode::FormEdit, QStringLiteral("Form editing")},
-        {ContextualMode::FlatPatternEdit, QStringLiteral("Flat Pattern editing")},
-        {ContextualMode::ComponentEdit, QStringLiteral("Component editing")},
-        {ContextualMode::DirectEdit, QStringLiteral("Direct editing")},
-        {ContextualMode::FeatureEdit, QStringLiteral("Feature editing")},
-        {ContextualMode::ConfigurationEdit, QStringLiteral("Configuration editing")},
-        {ContextualMode::MeshEdit, QStringLiteral("Mesh editing")},
-        {ContextualMode::ReferenceEdit, QStringLiteral("Reference editing")}
+    Ui::RibbonCustomizeMenu menuUi;
+    menuUi.setupUi(menu);
+    for (QMenu *sub : {menuUi.modeMenu, menuUi.tabsMenu, menuUi.groupsMenu}) {
+        sub->menuAction()->setIconVisibleInMenu(true);
+    }
+    const QVector<QPair<ContextualMode, QAction *>> modes = {
+        {ContextualMode::None, menuUi.actionModeDefault},
+        {ContextualMode::SketchEdit, menuUi.actionModeSketch},
+        {ContextualMode::FormEdit, menuUi.actionModeForm},
+        {ContextualMode::FlatPatternEdit, menuUi.actionModeFlatPattern},
+        {ContextualMode::ComponentEdit, menuUi.actionModeComponent},
+        {ContextualMode::DirectEdit, menuUi.actionModeDirect},
+        {ContextualMode::FeatureEdit, menuUi.actionModeFeature},
+        {ContextualMode::ConfigurationEdit, menuUi.actionModeConfiguration},
+        {ContextualMode::MeshEdit, menuUi.actionModeMesh},
+        {ContextualMode::ReferenceEdit, menuUi.actionModeReference}
     };
     for (const auto &entry : modes) {
-        QAction *a = modeMenu->addAction(entry.second);
-        a->setCheckable(true);
+        QAction *a = entry.second;
         a->setChecked(entry.first == m_contextualMode);
         const ContextualMode m = entry.first;
         connect(a, &QAction::triggered, this, [this, m]() {
@@ -183,12 +188,11 @@ void RibbonWidget::buildCustomizeMenu()
         });
     }
 
-    menu->addSeparator();
-
     // §3.1 Show / hide tab
-    QMenu *tabsMenu = menu->addMenu(QStringLiteral("Show / Hide Tabs"));
+    QMenu *tabsMenu = menuUi.tabsMenu;
     for (const auto &spec : ribbonCatalog()) {
-        QAction *a = tabsMenu->addAction(spec.title);
+        QAction *a = tabsMenu->addAction(menu_icons::iconFor(menu_icons::keyForLabel(spec.title, QStringLiteral("tabs"))), spec.title);
+        a->setIconVisibleInMenu(true);
         a->setCheckable(true);
         a->setChecked(!m_hiddenTabs.contains(spec.tab));
         const RibbonTab tab = spec.tab;
@@ -205,10 +209,11 @@ void RibbonWidget::buildCustomizeMenu()
     }
 
     // §3.1 Show / hide group on active tab
-    QMenu *groupsMenu = menu->addMenu(QStringLiteral("Show / Hide Groups"));
+    QMenu *groupsMenu = menuUi.groupsMenu;
     const RibbonTabSpec &activeSpec = ribbonSpecFor(m_activeTab);
     for (const auto &grp : activeSpec.groups) {
-        QAction *a = groupsMenu->addAction(grp.title);
+        QAction *a = groupsMenu->addAction(menu_icons::iconFor(menu_icons::keyForLabel(grp.title, QStringLiteral("groups"))), grp.title);
+        a->setIconVisibleInMenu(true);
         a->setCheckable(true);
         a->setChecked(!m_hiddenGroups.contains(grp.id));
         const QString gid = grp.id;
@@ -222,18 +227,16 @@ void RibbonWidget::buildCustomizeMenu()
         });
     }
 
-    menu->addSeparator();
-    connect(menu->addAction(QStringLiteral("Pin / Unpin Command…")), &QAction::triggered, this, [this]() {
+    connect(menuUi.pinAction, &QAction::triggered, this, [this]() {
         emit commandTriggered(QStringLiteral("Pin command"));
     });
-    connect(menu->addAction(QStringLiteral("Reorder Commands…")), &QAction::triggered, this, [this]() {
+    connect(menuUi.reorderAction, &QAction::triggered, this, [this]() {
         emit commandTriggered(QStringLiteral("Reorder commands"));
     });
-    connect(menu->addAction(QStringLiteral("Keyboard Shortcuts…")), &QAction::triggered, this, [this]() {
+    connect(menuUi.shortcutsAction, &QAction::triggered, this, [this]() {
         emit commandTriggered(QStringLiteral("Keyboard shortcuts"));
     });
-    menu->addSeparator();
-    connect(menu->addAction(QStringLiteral("Reset Toolbar")), &QAction::triggered, this, [this]() {
+    connect(menuUi.resetAction, &QAction::triggered, this, [this]() {
         m_hiddenTabs.clear();
         m_hiddenGroups.clear();
         for (auto it = m_tabButtons.cbegin(); it != m_tabButtons.cend(); ++it) {

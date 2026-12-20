@@ -165,6 +165,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="homeButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -187,6 +188,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="dataPanelButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -212,6 +214,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="fileMenuButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>34</width>
@@ -234,6 +237,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="saveButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -253,6 +257,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="undoButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>34</width>
@@ -275,6 +280,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="redoButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>34</width>
@@ -326,6 +332,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="newTabButton">
+          <property name="iconSize"><size><width>13</width><height>13</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -352,6 +359,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="syncButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -371,6 +379,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="extensionsButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -390,6 +399,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="pluginsButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -409,6 +419,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="jobsButton">
+          <property name="iconSize"><size><width>13</width><height>13</height></size></property>
           <property name="minimumSize">
             <size>
               <width>36</width>
@@ -440,6 +451,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="notificationsButton">
+          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -465,6 +477,7 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="helpButton">
+          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -511,6 +524,317 @@ QWidget[class="docTab"][active="true"] {
         </widget>
       </item>
     </layout>
+    <widget class="QMenu" name="fileMenu">
+      <property name="title">
+        <string>File</string>
+      </property>
+      <addaction name="actionNewDesign" />
+      <addaction name="actionOpen" />
+      <addaction name="separator" />
+      <addaction name="actionSave" />
+      <addaction name="actionSaveAs" />
+      <addaction name="actionExport" />
+      <addaction name="separator" />
+      <addaction name="actionRepeat" />
+      <addaction name="actionSearch" />
+      <addaction name="actionCancel" />
+      <addaction name="actionFinish" />
+      <addaction name="actionRecompute" />
+      <addaction name="actionSwitch" />
+      <addaction name="separator" />
+      <addaction name="actionClose" />
+    </widget>
+    <widget class="QMenu" name="undoMenu">
+      <property name="title">
+        <string>Undo History</string>
+      </property>
+      <addaction name="actionUndoEmpty" />
+    </widget>
+    <widget class="QMenu" name="redoMenu">
+      <property name="title">
+        <string>Redo History</string>
+      </property>
+      <addaction name="actionRedoEmpty" />
+    </widget>
+    <widget class="QMenu" name="jobsMenu">
+      <property name="title">
+        <string>Jobs</string>
+      </property>
+      <addaction name="actionJobsEmpty" />
+    </widget>
+    <widget class="QMenu" name="notificationsMenu">
+      <property name="title">
+        <string>Notifications</string>
+      </property>
+      <addaction name="actionNotificationsEmpty" />
+    </widget>
+    <widget class="QMenu" name="accountMenu">
+      <property name="title">
+        <string>Account</string>
+      </property>
+      <addaction name="actionPreferences" />
+      <addaction name="actionAccount" />
+      <addaction name="actionShortcuts" />
+    </widget>
+    <action name="actionNewDesign">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/new.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>New Design</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionOpen">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/open.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Open…</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionSave">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/save.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Save</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionSaveAs">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/save_as.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Save As…</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionExport">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/export.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Export…</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionRepeat">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/repeat.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Repeat Last Command</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionSearch">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/search.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Command Search…</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionCancel">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/cancel.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Cancel Active Command</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionFinish">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/finish.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Finish Active Edit</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionRecompute">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/sync.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Recompute Design</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionSwitch">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/component.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Switch Active Component</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionClose">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/close.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Close Active Tab</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionUndoEmpty">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/undo.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>No history yet (backend stub)</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="enabled">
+        <bool>false</bool>
+      </property>
+    </action>
+    <action name="actionRedoEmpty">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/redo.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Nothing to redo (backend stub)</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="enabled">
+        <bool>false</bool>
+      </property>
+    </action>
+    <action name="actionJobsEmpty">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/clock.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>No background jobs (backend not connected)</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="enabled">
+        <bool>false</bool>
+      </property>
+    </action>
+    <action name="actionNotificationsEmpty">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/bell.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>No new notifications</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+      <property name="enabled">
+        <bool>false</bool>
+      </property>
+    </action>
+    <action name="actionPreferences">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/configure.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Preferences…</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionAccount">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/account.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Account Profile</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
+    <action name="actionShortcuts">
+      <property name="icon">
+        <iconset resource="../../../resources/menu_icons.qrc">
+          <normaloff>:/menu-icons/keyboard.png</normaloff>
+        </iconset>
+      </property>
+      <property name="text">
+        <string>Keyboard Shortcuts</string>
+      </property>
+      <property name="iconVisibleInMenu">
+        <bool>true</bool>
+      </property>
+    </action>
   </widget>
   <customwidgets>
     <customwidget>
@@ -520,6 +844,8 @@ QWidget[class="docTab"][active="true"] {
       <container>1</container>
     </customwidget>
   </customwidgets>
-  <resources/>
+  <resources>
+    <include location="../../../resources/menu_icons.qrc"/>
+  </resources>
   <connections/>
 </ui>
