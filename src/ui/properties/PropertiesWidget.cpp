@@ -7,20 +7,20 @@
 namespace ncad {
 
 PropertiesWidget::PropertiesWidget(QWidget *parent)
-    : FloatingPalette(QStringLiteral("Properties"), 228, parent)
+    : FloatingPalette(QString(), parent)
     , m_bodyUi(std::make_unique<Ui::PropertiesBody>())
 {
     auto *bodyWidget = new QWidget(this);
     m_bodyUi->setupUi(bodyWidget);
     setBodyWidget(bodyWidget);
 
-    bindCollapsibleSection(m_bodyUi->selHeader, m_bodyUi->selContent, true);
-    bindCollapsibleSection(m_bodyUi->posHeader, m_bodyUi->posContent, true);
-    bindCollapsibleSection(m_bodyUi->rotHeader, m_bodyUi->rotContent, false);
-    bindCollapsibleSection(m_bodyUi->scaleHeader, m_bodyUi->scaleContent, false);
-    bindCollapsibleSection(m_bodyUi->planesHeader, m_bodyUi->planesContent, true);
+    bindCollapsibleSection(m_bodyUi->selHeader, m_bodyUi->selContent);
+    bindCollapsibleSection(m_bodyUi->posHeader, m_bodyUi->posContent);
+    bindCollapsibleSection(m_bodyUi->rotHeader, m_bodyUi->rotContent);
+    bindCollapsibleSection(m_bodyUi->scaleHeader, m_bodyUi->scaleContent);
+    bindCollapsibleSection(m_bodyUi->planesHeader, m_bodyUi->planesContent);
 
-    QPushButton *fromFaceBtn = addFooterButton(QStringLiteral("Plane from Face"));
+    QPushButton *fromFaceBtn = m_bodyUi->fromFaceBtn;
     connect(fromFaceBtn, &QPushButton::clicked, this, &PropertiesWidget::planeFromFaceRequested);
 
     connect(m_bodyUi->selectionCombo, &QComboBox::currentTextChanged, this, &PropertiesWidget::bodySelected);

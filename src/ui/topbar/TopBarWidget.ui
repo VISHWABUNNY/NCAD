@@ -159,13 +159,18 @@ QWidget[class="docTab"][active="true"] {
       <item>
         <widget class="QLabel" name="logoMark">
           <property name="text">
-            <string/>
+            <string />
           </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="homeButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -184,11 +189,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>Home</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_home.png</normaloff>
+              <activeoff>:/ui-art/top_home_hover.png</activeoff>
+              <normalon>:/ui-art/top_home_hover.png</normalon>
+              <disabledoff>:/ui-art/top_home_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="dataPanelButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -210,11 +228,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>Toggle Data Panel / Browser</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_dataPanel.png</normaloff>
+              <activeoff>:/ui-art/top_dataPanel_hover.png</activeoff>
+              <normalon>:/ui-art/top_dataPanel_hover.png</normalon>
+              <disabledoff>:/ui-art/top_dataPanel_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="fileMenuButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>34</width>
@@ -233,11 +264,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>File</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_fileMenu.png</normaloff>
+              <activeoff>:/ui-art/top_fileMenu_hover.png</activeoff>
+              <normalon>:/ui-art/top_fileMenu_hover.png</normalon>
+              <disabledoff>:/ui-art/top_fileMenu_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="saveButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -253,11 +297,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>Save (Ctrl+S)</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_save.png</normaloff>
+              <activeoff>:/ui-art/top_save_hover.png</activeoff>
+              <normalon>:/ui-art/top_save_hover.png</normalon>
+              <disabledoff>:/ui-art/top_save_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="undoButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>34</width>
@@ -276,11 +333,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>Undo (Ctrl+Z)</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_undo.png</normaloff>
+              <activeoff>:/ui-art/top_undo_hover.png</activeoff>
+              <normalon>:/ui-art/top_undo_hover.png</normalon>
+              <disabledoff>:/ui-art/top_undo_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="redoButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>34</width>
@@ -298,6 +368,14 @@ QWidget[class="docTab"][active="true"] {
           </property>
           <property name="toolTip">
             <string>Redo (Ctrl+Y)</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_redo.png</normaloff>
+              <activeoff>:/ui-art/top_redo_hover.png</activeoff>
+              <normalon>:/ui-art/top_redo_hover.png</normalon>
+              <disabledoff>:/ui-art/top_redo_disabled.png</disabledoff>
+            </iconset>
           </property>
         </widget>
       </item>
@@ -332,7 +410,12 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="newTabButton">
-          <property name="iconSize"><size><width>13</width><height>13</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>13</width>
+              <height>13</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -348,6 +431,14 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>New Design</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_plus.png</normaloff>
+              <activeoff>:/ui-art/top_plus_hover.png</activeoff>
+              <normalon>:/ui-art/top_plus_hover.png</normalon>
+              <disabledoff>:/ui-art/top_plus_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
@@ -359,7 +450,12 @@ QWidget[class="docTab"][active="true"] {
       </item>
       <item>
         <widget class="QToolButton" name="syncButton">
-          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>15</width>
+              <height>15</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -375,11 +471,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>Updates / Sync Status</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_syncStatus.png</normaloff>
+              <activeoff>:/ui-art/top_syncStatus_hover.png</activeoff>
+              <normalon>:/ui-art/top_syncStatus_hover.png</normalon>
+              <disabledoff>:/ui-art/top_syncStatus_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="extensionsButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -395,11 +504,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>Extensions</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_extensions.png</normaloff>
+              <activeoff>:/ui-art/top_extensions_hover.png</activeoff>
+              <normalon>:/ui-art/top_extensions_hover.png</normalon>
+              <disabledoff>:/ui-art/top_extensions_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="pluginsButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -415,11 +537,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="toolTip">
             <string>Add-Ins &amp; Integrations</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_plugins.png</normaloff>
+              <activeoff>:/ui-art/top_plugins_hover.png</activeoff>
+              <normalon>:/ui-art/top_plugins_hover.png</normalon>
+              <disabledoff>:/ui-art/top_plugins_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="jobsButton">
-          <property name="iconSize"><size><width>13</width><height>13</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>13</width>
+              <height>13</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>36</width>
@@ -433,7 +568,7 @@ QWidget[class="docTab"][active="true"] {
             </size>
           </property>
           <property name="text">
-            <string/>
+            <string />
           </property>
           <property name="toolButtonStyle">
             <enum>Qt::ToolButtonTextBesideIcon</enum>
@@ -447,11 +582,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="styleSheet">
             <string>QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_jobClock.png</normaloff>
+              <activeoff>:/ui-art/top_jobClock_hover.png</activeoff>
+              <normalon>:/ui-art/top_jobClock_hover.png</normalon>
+              <disabledoff>:/ui-art/top_jobClock_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="notificationsButton">
-          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>14</width>
+              <height>14</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -473,11 +621,24 @@ QWidget[class="docTab"][active="true"] {
           <property name="styleSheet">
             <string>QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_bell.png</normaloff>
+              <activeoff>:/ui-art/top_bell_hover.png</activeoff>
+              <normalon>:/ui-art/top_bell_hover.png</normalon>
+              <disabledoff>:/ui-art/top_bell_disabled.png</disabledoff>
+            </iconset>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="helpButton">
-          <property name="iconSize"><size><width>15</width><height>15</height></size></property>
+          <property name="iconSize">
+            <size>
+              <width>15</width>
+              <height>15</height>
+            </size>
+          </property>
           <property name="minimumSize">
             <size>
               <width>24</width>
@@ -492,6 +653,14 @@ QWidget[class="docTab"][active="true"] {
           </property>
           <property name="toolTip">
             <string>Help &amp; About NCAD</string>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/top_helpCircle.png</normaloff>
+              <activeoff>:/ui-art/top_helpCircle_hover.png</activeoff>
+              <normalon>:/ui-art/top_helpCircle_hover.png</normalon>
+              <disabledoff>:/ui-art/top_helpCircle_disabled.png</disabledoff>
+            </iconset>
           </property>
         </widget>
       </item>
@@ -845,7 +1014,8 @@ QWidget[class="docTab"][active="true"] {
     </customwidget>
   </customwidgets>
   <resources>
-    <include location="../../../resources/menu_icons.qrc"/>
+    <include location="../../../resources/menu_icons.qrc" />
+    <include location="../../../resources/ui_art.qrc" />
   </resources>
-  <connections/>
+  <connections />
 </ui>

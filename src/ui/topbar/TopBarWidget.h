@@ -53,7 +53,7 @@ signals:
     void accountActionTriggered(const QString &actionLabel);
 
 private:
-    void applyIconsAndLogo();
+    void applyScaledLogo();
     void buildMenus();
 
     std::unique_ptr<Ui::TopBarWidget> ui;

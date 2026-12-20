@@ -1,7 +1,6 @@
 #include "ui/bottombar/CommentsBarWidget.h"
 #include "ui_CommentsBarWidget.h"
 
-#include "ui/icons/BottomBarIcons.h"
 
 namespace ncad {
 
@@ -12,8 +11,6 @@ CommentsBarWidget::CommentsBarWidget(QWidget *parent)
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
 
-    ui->commentsPlusBtn->setIcon(bottom_icons::plus());
-    ui->commentsPlusBtn->setIconSize(QSize(11, 11));
     connect(ui->commentsPlusBtn, &QToolButton::clicked, this, &CommentsBarWidget::addCommentRequested);
 }
 

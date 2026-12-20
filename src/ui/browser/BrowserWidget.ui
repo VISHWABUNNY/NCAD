@@ -148,6 +148,18 @@ QToolButton[class="browserRowBtn"]:hover {
                 <property name="toolTip">
                   <string>Hide Browser</string>
                 </property>
+                <property name="icon">
+                  <iconset resource="../../../resources/ui_art.qrc">
+                    <normaloff>:/ui-art/browser_doubleChevronLeft.png</normaloff>
+                    <activeoff>:/ui-art/browser_doubleChevronLeft_hover.png</activeoff>
+                  </iconset>
+                </property>
+                <property name="iconSize">
+                  <size>
+                    <width>12</width>
+                    <height>12</height>
+                  </size>
+                </property>
               </widget>
             </item>
             <item>
@@ -186,6 +198,18 @@ QToolButton[class="browserRowBtn"]:hover {
                 </property>
                 <property name="toolTip">
                   <string>Collapse / Expand Browser Tree</string>
+                </property>
+                <property name="icon">
+                  <iconset resource="../../../resources/ui_art.qrc">
+                    <normaloff>:/ui-art/browser_minus.png</normaloff>
+                    <activeoff>:/ui-art/browser_minus_hover.png</activeoff>
+                  </iconset>
+                </property>
+                <property name="iconSize">
+                  <size>
+                    <width>12</width>
+                    <height>12</height>
+                  </size>
                 </property>
               </widget>
             </item>
@@ -228,4 +252,7 @@ QToolButton[class="browserRowBtn"]:hover {
       </item>
     </layout>
   </widget>
+  <resources>
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
 </ui>

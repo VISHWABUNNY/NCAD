@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>NewDesignDialog</class>
+  <widget class="QDialog" name="newDesignDialog">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>860</width>
+        <height>545</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>780</width>
+        <height>500</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>Create New Design</string>
+    </property>
+    <property name="modal">
+      <bool>true</bool>
+    </property>
+    <property name="styleSheet">
+      <string>
+QDialog#newDesignDialog {
+    background: #414d61;
+    border: 1px solid #6a778b;
+    color: #eef2f7;
+    font: 12px "Segoe UI";
+}
+QWidget#dialogHeader {
+    background: #3a4659;
+    border-bottom: 1px solid #59677b;
+}
+QLabel#dialogTitle {
+    color: #f5f6f9;
+    font: 600 16px "Segoe UI";
+}
+QToolButton#dialogClose {
+    background: transparent;
+    border: none;
+    color: #c5ceda;
+    font: 18px "Segoe UI";
+    min-width: 24px;
+    min-height: 24px;
+}
+QToolButton#dialogClose:hover {
+    background: #536075;
+    color: #ffffff;
+}
+QToolButton#partCard, QToolButton#assemblyCard, QToolButton#hybridCard, QToolButton#drawingCard, QToolButton#electronicsCard, QToolButton#libraryCard {
+    background: #3d485b;
+    border: 1px solid #303a4a;
+    color: #f0f3f8;
+    font: 12px "Segoe UI";
+    padding: 8px;
+    text-align: left;
+}
+QToolButton#partCard:hover, QToolButton#assemblyCard:hover, QToolButton#hybridCard:hover, QToolButton#drawingCard:hover, QToolButton#electronicsCard:hover, QToolButton#libraryCard:hover {
+    background: #46556b;
+    border-color: #66778f;
+}
+QToolButton#partCard:checked, QToolButton#assemblyCard:checked, QToolButton#hybridCard:checked, QToolButton#drawingCard:checked, QToolButton#electronicsCard:checked, QToolButton#libraryCard:checked {
+    background: #3e5b73;
+    border: 2px solid #35b5dd;
+}
+QFrame#designDetails {
+    background: #3b4658;
+    border-left: 1px solid #59677b;
+}
+QLabel#designDetailTitle {
+    color: #f4f6fa;
+    font: 600 13px "Segoe UI";
+}
+QLabel#designDescription {
+    color: #e0e6ef;
+}
+QLabel#unitLabel {
+    color: #edf1f7;
+}
+QComboBox#unitCombo {
+    background: #303a4a;
+    border: 1px solid #56647a;
+    border-radius: 2px;
+    color: #f0f3f8;
+    padding: 5px 8px;
+    min-width: 190px;
+}
+QComboBox#unitCombo::drop-down {
+    border: none;
+    width: 22px;
+}
+QLabel#backendNote {
+    color: #b6c1d0;
+    font: 10px "Segoe UI";
+}
+QWidget#dialogFooter {
+    background: #3a4659;
+    border-top: 1px solid #59677b;
+}
+QPushButton#cancelButton {
+    background: transparent;
+    border: 1px solid #8e9bad;
+    border-radius: 2px;
+    color: #f0f3f8;
+    padding: 6px 15px;
+}
+QPushButton#cancelButton:hover {
+    background: #4a566a;
+}
+QPushButton#createButton {
+    background: #149bc6;
+    border: 1px solid #1aaed8;
+    border-radius: 2px;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 6px 16px;
+}
+QPushButton#createButton:hover {
+    background: #1aaed8;
+}
+</string>
+    </property>
+    <layout class="QVBoxLayout" name="rootLayout" stretch="0,1,0">
+      <property name="leftMargin">
+        <number>0</number>
+      </property>
+      <property name="topMargin">
+        <number>0</number>
+      </property>
+      <property name="rightMargin">
+        <number>0</number>
+      </property>
+      <property name="bottomMargin">
+        <number>0</number>
+      </property>
+      <property name="spacing">
+        <number>0</number>
+      </property>
+      <item>
+        <widget class="QWidget" name="dialogHeader">
+          <layout class="QHBoxLayout" name="headerLayout" stretch="0,1,0">
+            <property name="leftMargin">
+              <number>16</number>
+            </property>
+            <property name="topMargin">
+              <number>8</number>
+            </property>
+            <property name="rightMargin">
+              <number>12</number>
+            </property>
+            <property name="bottomMargin">
+              <number>8</number>
+            </property>
+            <item>
+              <widget class="QLabel" name="dialogTitle">
+                <property name="text">
+                  <string>What do you want to create?</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <spacer name="headerStretch">
+                <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                  <enum>QSizePolicy::Expanding</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                  <size>
+                    <width>0</width>
+                    <height>0</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QToolButton" name="dialogClose">
+                <property name="text">
+                  <string>x</string>
+                </property>
+                <property name="toolTip">
+                  <string>Close</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="body">
+          <layout class="QHBoxLayout" name="bodyLayout" stretch="11,9">
+            <property name="leftMargin">
+              <number>16</number>
+            </property>
+            <property name="topMargin">
+              <number>16</number>
+            </property>
+            <property name="rightMargin">
+              <number>16</number>
+            </property>
+            <property name="bottomMargin">
+              <number>16</number>
+            </property>
+            <property name="spacing">
+              <number>0</number>
+            </property>
+            <item>
+              <widget class="QWidget" name="cardArea">
+                <layout class="QGridLayout" name="cardGrid" rowstretch="1,1" columnstretch="1,1,1">
+                  <property name="leftMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="horizontalSpacing">
+                    <number>10</number>
+                  </property>
+                  <property name="verticalSpacing">
+                    <number>10</number>
+                  </property>
+                  <item row="0" column="0">
+                    <widget class="QToolButton" name="partCard">
+                      <property name="text">
+                        <string>Part Design</string>
+                      </property>
+                      <property name="checkable">
+                        <bool>true</bool>
+                      </property>
+                      <property name="checked">
+                        <bool>true</bool>
+                      </property>
+                      <property name="toolButtonStyle">
+                        <enum>Qt::ToolButtonTextUnderIcon</enum>
+                      </property>
+                      <property name="icon">
+                        <iconset resource="../../../resources/ui_art.qrc">
+                          <normaloff>:/ui-art/design_part.png</normaloff>
+                        </iconset>
+                      </property>
+                      <property name="iconSize">
+                        <size>
+                          <width>78</width>
+                          <height>74</height>
+                        </size>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>130</width>
+                          <height>176</height>
+                        </size>
+                      </property>
+                      <property name="designType" stdset="0">
+                        <string notr="true">Part Design</string>
+                      </property>
+                      <property name="designDescription" stdset="0">
+                        <string>Create a single component and build its geometry in the design workspace.</string>
+                      </property>
+                      <attribute name="buttonGroup">
+                        <string notr="true">cardGroup</string>
+                      </attribute>
+                    </widget>
+                  </item>
+                  <item row="0" column="1">
+                    <widget class="QToolButton" name="assemblyCard">
+                      <property name="text">
+                        <string>Assembly Design</string>
+                      </property>
+                      <property name="checkable">
+                        <bool>true</bool>
+                      </property>
+                      <property name="checked">
+                        <bool>false</bool>
+                      </property>
+                      <property name="toolButtonStyle">
+                        <enum>Qt::ToolButtonTextUnderIcon</enum>
+                      </property>
+                      <property name="icon">
+                        <iconset resource="../../../resources/ui_art.qrc">
+                          <normaloff>:/ui-art/design_assembly.png</normaloff>
+                        </iconset>
+                      </property>
+                      <property name="iconSize">
+                        <size>
+                          <width>78</width>
+                          <height>74</height>
+                        </size>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>130</width>
+                          <height>176</height>
+                        </size>
+                      </property>
+                      <property name="designType" stdset="0">
+                        <string notr="true">Assembly Design</string>
+                      </property>
+                      <property name="designDescription" stdset="0">
+                        <string>Combine parts and assemblies as components, then define their relationships.</string>
+                      </property>
+                      <attribute name="buttonGroup">
+                        <string notr="true">cardGroup</string>
+                      </attribute>
+                    </widget>
+                  </item>
+                  <item row="0" column="2">
+                    <widget class="QToolButton" name="hybridCard">
+                      <property name="text">
+                        <string>Hybrid Design</string>
+                      </property>
+                      <property name="checkable">
+                        <bool>true</bool>
+                      </property>
+                      <property name="checked">
+                        <bool>false</bool>
+                      </property>
+                      <property name="toolButtonStyle">
+                        <enum>Qt::ToolButtonTextUnderIcon</enum>
+                      </property>
+                      <property name="icon">
+                        <iconset resource="../../../resources/ui_art.qrc">
+                          <normaloff>:/ui-art/design_hybrid.png</normaloff>
+                        </iconset>
+                      </property>
+                      <property name="iconSize">
+                        <size>
+                          <width>78</width>
+                          <height>74</height>
+                        </size>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>130</width>
+                          <height>176</height>
+                        </size>
+                      </property>
+                      <property name="designType" stdset="0">
+                        <string notr="true">Hybrid Design</string>
+                      </property>
+                      <property name="designDescription" stdset="0">
+                        <string>Start a document for combining solid modeling and direct geometry.</string>
+                      </property>
+                      <attribute name="buttonGroup">
+                        <string notr="true">cardGroup</string>
+                      </attribute>
+                    </widget>
+                  </item>
+                  <item row="1" column="0">
+                    <widget class="QToolButton" name="drawingCard">
+                      <property name="text">
+                        <string>Drawing</string>
+                      </property>
+                      <property name="checkable">
+                        <bool>true</bool>
+                      </property>
+                      <property name="checked">
+                        <bool>false</bool>
+                      </property>
+                      <property name="toolButtonStyle">
+                        <enum>Qt::ToolButtonTextUnderIcon</enum>
+                      </property>
+                      <property name="icon">
+                        <iconset resource="../../../resources/ui_art.qrc">
+                          <normaloff>:/ui-art/design_drawing.png</normaloff>
+                        </iconset>
+                      </property>
+                      <property name="iconSize">
+                        <size>
+                          <width>78</width>
+                          <height>74</height>
+                        </size>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>130</width>
+                          <height>176</height>
+                        </size>
+                      </property>
+                      <property name="designType" stdset="0">
+                        <string notr="true">Drawing</string>
+                      </property>
+                      <property name="designDescription" stdset="0">
+                        <string>Create a drawing document to describe a design for review or manufacturing.</string>
+                      </property>
+                      <attribute name="buttonGroup">
+                        <string notr="true">cardGroup</string>
+                      </attribute>
+                    </widget>
+                  </item>
+                  <item row="1" column="1">
+                    <widget class="QToolButton" name="electronicsCard">
+                      <property name="text">
+                        <string>Electronics Design</string>
+                      </property>
+                      <property name="checkable">
+                        <bool>true</bool>
+                      </property>
+                      <property name="checked">
+                        <bool>false</bool>
+                      </property>
+                      <property name="toolButtonStyle">
+                        <enum>Qt::ToolButtonTextUnderIcon</enum>
+                      </property>
+                      <property name="icon">
+                        <iconset resource="../../../resources/ui_art.qrc">
+                          <normaloff>:/ui-art/design_electronics.png</normaloff>
+                        </iconset>
+                      </property>
+                      <property name="iconSize">
+                        <size>
+                          <width>78</width>
+                          <height>74</height>
+                        </size>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>130</width>
+                          <height>176</height>
+                        </size>
+                      </property>
+                      <property name="designType" stdset="0">
+                        <string notr="true">Electronics Design</string>
+                      </property>
+                      <property name="designDescription" stdset="0">
+                        <string>Start an electronics design document for boards and components.</string>
+                      </property>
+                      <attribute name="buttonGroup">
+                        <string notr="true">cardGroup</string>
+                      </attribute>
+                    </widget>
+                  </item>
+                  <item row="1" column="2">
+                    <widget class="QToolButton" name="libraryCard">
+                      <property name="text">
+                        <string>Electronics Library</string>
+                      </property>
+                      <property name="checkable">
+                        <bool>true</bool>
+                      </property>
+                      <property name="checked">
+                        <bool>false</bool>
+                      </property>
+                      <property name="toolButtonStyle">
+                        <enum>Qt::ToolButtonTextUnderIcon</enum>
+                      </property>
+                      <property name="icon">
+                        <iconset resource="../../../resources/ui_art.qrc">
+                          <normaloff>:/ui-art/design_library.png</normaloff>
+                        </iconset>
+                      </property>
+                      <property name="iconSize">
+                        <size>
+                          <width>78</width>
+                          <height>74</height>
+                        </size>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>130</width>
+                          <height>176</height>
+                        </size>
+                      </property>
+                      <property name="designType" stdset="0">
+                        <string notr="true">Electronics Library</string>
+                      </property>
+                      <property name="designDescription" stdset="0">
+                        <string>Create a library document for reusable electronics components.</string>
+                      </property>
+                      <attribute name="buttonGroup">
+                        <string notr="true">cardGroup</string>
+                      </attribute>
+                    </widget>
+                  </item>
+                </layout>
+              </widget>
+            </item>
+            <item>
+              <widget class="QFrame" name="designDetails">
+                <layout class="QVBoxLayout" name="detailsLayout" stretch="0,0,0,0,1">
+                  <property name="leftMargin">
+                    <number>18</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>18</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>8</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>8</number>
+                  </property>
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="designDetailTitle">
+                      <property name="text">
+                        <string>Part Design</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="designDescription">
+                      <property name="text">
+                        <string>Create a single component and build its geometry in the design workspace.</string>
+                      </property>
+                      <property name="wordWrap">
+                        <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                        <size>
+                          <width>0</width>
+                          <height>82</height>
+                        </size>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignTop|Qt::AlignLeft</set>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <layout class="QHBoxLayout" name="unitRow" stretch="0,0,1">
+                      <item>
+                        <widget class="QLabel" name="unitLabel">
+                          <property name="text">
+                            <string>Unit System</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <spacer name="unitGap">
+                          <property name="orientation">
+                            <enum>Qt::Horizontal</enum>
+                          </property>
+                          <property name="sizeType">
+                            <enum>QSizePolicy::Fixed</enum>
+                          </property>
+                          <property name="sizeHint" stdset="0">
+                            <size>
+                              <width>10</width>
+                              <height>0</height>
+                            </size>
+                          </property>
+                        </spacer>
+                      </item>
+                      <item>
+                        <widget class="QComboBox" name="unitCombo">
+                          <item>
+                            <property name="text">
+                              <string>millimeter (mm), gram (g)</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>centimeter (cm), gram (g)</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>meter (m), kilogram (kg)</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>inch (in), pound (lb)</string>
+                            </property>
+                          </item>
+                        </widget>
+                      </item>
+                    </layout>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="backendNote">
+                      <property name="text">
+                        <string>Design type and units are stored with the document. Modeling tools depend on the connected CAD backend.</string>
+                      </property>
+                      <property name="wordWrap">
+                        <bool>true</bool>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <spacer name="detailsStretch">
+                      <property name="orientation">
+                        <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeType">
+                        <enum>QSizePolicy::Expanding</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                        <size>
+                          <width>0</width>
+                          <height>0</height>
+                        </size>
+                      </property>
+                    </spacer>
+                  </item>
+                </layout>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="dialogFooter">
+          <layout class="QHBoxLayout" name="footerLayout" stretch="1,0,0">
+            <property name="leftMargin">
+              <number>16</number>
+            </property>
+            <property name="topMargin">
+              <number>10</number>
+            </property>
+            <property name="rightMargin">
+              <number>16</number>
+            </property>
+            <property name="bottomMargin">
+              <number>10</number>
+            </property>
+            <item>
+              <spacer name="footerStretch">
+                <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                  <enum>QSizePolicy::Expanding</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                  <size>
+                    <width>0</width>
+                    <height>0</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QPushButton" name="cancelButton">
+                <property name="text">
+                  <string>Cancel</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="createButton">
+                <property name="text">
+                  <string>Create New</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources>
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
+  <connections />
+  <buttongroups>
+    <buttongroup name="cardGroup" />
+  </buttongroups>
+</ui>

@@ -22,9 +22,7 @@ namespace ncad {
 class FloatingPalette : public QFrame {
     Q_OBJECT
 public:
-    explicit FloatingPalette(const QString &title,
-                             int fixedWidth = 236,
-                             QWidget *parent = nullptr);
+    explicit FloatingPalette(const QString &title = QString(), QWidget *parent = nullptr);
     ~FloatingPalette() override;
 
     void setTitle(const QString &title);
@@ -32,8 +30,7 @@ public:
     [[nodiscard]] bool isMinimized() const { return m_minimized; }
 
     void setBodyWidget(QWidget *widget);
-    QPushButton *addFooterButton(const QString &text);
-    void bindCollapsibleSection(QAbstractButton *headerButton, QWidget *contentWidget, bool initiallyExpanded = true);
+    void bindCollapsibleSection(QAbstractButton *headerButton, QWidget *contentWidget);
 
 signals:
     void closeOrDockRequested();

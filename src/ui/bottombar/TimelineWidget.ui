@@ -65,42 +65,172 @@ QToolButton:pressed {
       </property>
       <item>
         <widget class="QToolButton" name="firstButton">
-          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="toolTip"><string>Move to Beginning</string></property>
-          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+          <property name="minimumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Move to Beginning</string>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/bottom_stepFirst.png</normaloff>
+              <activeoff>:/ui-art/bottom_stepFirst_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>13</width>
+              <height>13</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="previousButton">
-          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="toolTip"><string>Step Backward</string></property>
-          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+          <property name="minimumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Step Backward</string>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/bottom_stepPrev.png</normaloff>
+              <activeoff>:/ui-art/bottom_stepPrev_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>13</width>
+              <height>13</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="playButton">
-          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="toolTip"><string>Play</string></property>
-          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+          <property name="minimumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Play</string>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/bottom_play.png</normaloff>
+              <activeoff>:/ui-art/bottom_play_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>13</width>
+              <height>13</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="nextButton">
-          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="toolTip"><string>Step Forward</string></property>
-          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+          <property name="minimumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Step Forward</string>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/bottom_stepNext.png</normaloff>
+              <activeoff>:/ui-art/bottom_stepNext_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>13</width>
+              <height>13</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="lastButton">
-          <property name="minimumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="maximumSize"><size><width>22</width><height>24</height></size></property>
-          <property name="toolTip"><string>Move to End</string></property>
-          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+          <property name="minimumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>22</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Move to End</string>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/bottom_stepLast.png</normaloff>
+              <activeoff>:/ui-art/bottom_stepLast_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>13</width>
+              <height>13</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
@@ -111,17 +241,58 @@ QToolButton:pressed {
               <verstretch>0</verstretch>
             </sizepolicy>
           </property>
+          <property name="minimumSize">
+            <size>
+              <width>120</width>
+              <height>0</height>
+            </size>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QToolButton" name="settingsButton">
-          <property name="minimumSize"><size><width>24</width><height>24</height></size></property>
-          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
-          <property name="toolTip"><string>Timeline Settings</string></property>
-          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+          <property name="minimumSize">
+            <size>
+              <width>24</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>24</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="toolTip">
+            <string>Timeline Settings</string>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/bottom_gear.png</normaloff>
+              <activeoff>:/ui-art/bottom_gear_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>15</width>
+              <height>15</height>
+            </size>
+          </property>
         </widget>
       </item>
     </layout>
+    <property name="collapsedHeight" stdset="0">
+      <number>4</number>
+    </property>
+    <property name="expandedHeight" stdset="0">
+      <number>28</number>
+    </property>
   </widget>
   <customwidgets>
     <customwidget>
@@ -130,6 +301,8 @@ QToolButton:pressed {
       <header>ui/bottombar/TimelineTrackWidget.h</header>
     </customwidget>
   </customwidgets>
-  <resources/>
-  <connections/>
+  <resources>
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
+  <connections />
 </ui>

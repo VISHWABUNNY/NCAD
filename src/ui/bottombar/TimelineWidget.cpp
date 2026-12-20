@@ -5,6 +5,7 @@
 
 #include <QPainter>
 #include <QStyle>
+#include <QVariant>
 
 namespace ncad {
 
@@ -15,20 +16,6 @@ TimelineWidget::TimelineWidget(QWidget *parent)
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setMouseTracking(true);
-
-    const QSize iconSz(13, 13);
-    ui->firstButton->setIcon(bottom_icons::stepFirst());
-    ui->firstButton->setIconSize(iconSz);
-    ui->previousButton->setIcon(bottom_icons::stepPrev());
-    ui->previousButton->setIconSize(iconSz);
-    ui->playButton->setIcon(bottom_icons::play());
-    ui->playButton->setIconSize(iconSz);
-    ui->nextButton->setIcon(bottom_icons::stepNext());
-    ui->nextButton->setIconSize(iconSz);
-    ui->lastButton->setIcon(bottom_icons::stepLast());
-    ui->lastButton->setIconSize(iconSz);
-    ui->settingsButton->setIcon(bottom_icons::gear());
-    ui->settingsButton->setIconSize(QSize(15, 15));
 
     connect(ui->firstButton, &QToolButton::clicked, this, &TimelineWidget::firstClicked);
     connect(ui->previousButton, &QToolButton::clicked, this, &TimelineWidget::previousClicked);
@@ -56,7 +43,7 @@ void TimelineWidget::setCollapsed(bool collapsed)
     ui->lastButton->setVisible(!collapsed);
     ui->trackContainer->setVisible(!collapsed);
     ui->settingsButton->setVisible(!collapsed);
-    setFixedHeight(collapsed ? 4 : 28);
+    setFixedHeight(property(collapsed ? "collapsedHeight" : "expandedHeight").toInt());
     setProperty("collapsed", collapsed);
     style()->unpolish(this);
     style()->polish(this);

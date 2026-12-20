@@ -10,9 +10,6 @@ namespace ncad {
 TimelineTrackWidget::TimelineTrackWidget(QWidget *parent)
     : QWidget(parent)
 {
-    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    setCursor(Qt::PointingHandCursor);
-    setMinimumWidth(120);
 }
 
 void TimelineTrackWidget::setRange(int step, int count)

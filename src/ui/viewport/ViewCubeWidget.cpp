@@ -48,12 +48,9 @@ ViewCubeWidget::ViewCubeWidget(QWidget *parent)
     : QWidget(parent)
     , m_animTimer(new QTimer(this))
 {
-    setFixedSize(128, 124);
     setMouseTracking(true);
-    setCursor(Qt::PointingHandCursor);
     setAttribute(Qt::WA_TranslucentBackground, true);
     setAttribute(Qt::WA_NoSystemBackground, true);
-    setToolTip(QStringLiteral("Click a face or drag to orbit · House for Iso"));
 
     m_animTimer->setInterval(16);
     connect(m_animTimer, &QTimer::timeout, this, &ViewCubeWidget::tickAnimation);

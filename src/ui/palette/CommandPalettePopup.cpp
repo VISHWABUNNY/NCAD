@@ -51,8 +51,8 @@ QStringList splitInlineChoices(const QString &label, QString &outName)
 
 } // namespace
 
-CommandPalettePopup::CommandPalettePopup(const QString &title, int fixedWidth, QWidget *parent)
-    : FloatingPalette(title, fixedWidth, parent)
+CommandPalettePopup::CommandPalettePopup(const QString &title, QWidget *parent)
+    : FloatingPalette(title, parent)
 {
     connect(this, &FloatingPalette::closeOrDockRequested, this, [this]() {
         emit actionCancelled();
@@ -62,14 +62,14 @@ CommandPalettePopup::CommandPalettePopup(const QString &title, int fixedWidth, Q
 
 CommandPalettePopup *CommandPalettePopup::createSketchPalette(QWidget *parent)
 {
-    auto *palette = new CommandPalettePopup(QStringLiteral("Sketch Palette"), 248, parent);
+    auto *palette = new CommandPalettePopup(QString(), parent);
     auto *body = new QWidget(palette);
     Ui::SketchPaletteBody bodyUi;
     bodyUi.setupUi(body);
     palette->setBodyWidget(body);
 
-    palette->bindCollapsibleSection(bodyUi.statusHeader, bodyUi.statusContent, true);
-    palette->bindCollapsibleSection(bodyUi.optionsHeader, bodyUi.optionsContent, true);
+    palette->bindCollapsibleSection(bodyUi.statusHeader, bodyUi.statusContent);
+    palette->bindCollapsibleSection(bodyUi.optionsHeader, bodyUi.optionsContent);
 
     connect(bodyUi.lookAtBtn, &QPushButton::clicked, palette, [palette]() {
         emit palette->actionAccepted(QStringLiteral("Sketch view: Look At plane (preview)"));
@@ -78,8 +78,8 @@ CommandPalettePopup *CommandPalettePopup::createSketchPalette(QWidget *parent)
         emit palette->actionAccepted(QStringLiteral("Sketch constraints solved (preview)"));
     });
 
-    QPushButton *cancelBtn = palette->addFooterButton(QStringLiteral("Cancel"));
-    QPushButton *finishBtn = palette->addFooterButton(QStringLiteral("Finish Sketch"));
+    QPushButton *cancelBtn = bodyUi.cancelBtn;
+    QPushButton *finishBtn = bodyUi.finishBtn;
     connect(cancelBtn, &QPushButton::clicked, palette, [palette]() {
         emit palette->actionCancelled();
         palette->close();
@@ -104,7 +104,7 @@ CommandPalettePopup *CommandPalettePopup::createCommandPopup(const QString &comm
         ? QString::fromUtf8(section3::nodeAt(nodeIdx).label)
         : commandIdOrLabel;
 
-    auto *palette = new CommandPalettePopup(title, 268, parent);
+    auto *palette = new CommandPalettePopup(title, parent);
     auto *body = new QWidget(palette);
     Ui::CommandPopupBody bodyUi;
     bodyUi.setupUi(body);
@@ -195,14 +195,14 @@ CommandPalettePopup *CommandPalettePopup::createCommandPopup(const QString &comm
         bodyUi.dynamicFieldsLayout->addWidget(row);
     }
 
-    palette->bindCollapsibleSection(bodyUi.inputsHeader, bodyUi.inputsContent, true);
-    palette->bindCollapsibleSection(bodyUi.advancedHeader, bodyUi.advancedContent, false);
-    palette->bindCollapsibleSection(bodyUi.resultHeader, bodyUi.resultContent, true);
+    palette->bindCollapsibleSection(bodyUi.inputsHeader, bodyUi.inputsContent);
+    palette->bindCollapsibleSection(bodyUi.advancedHeader, bodyUi.advancedContent);
+    palette->bindCollapsibleSection(bodyUi.resultHeader, bodyUi.resultContent);
 
-    QPushButton *resetBtn = palette->addFooterButton(QStringLiteral("Reset"));
-    QPushButton *cancelBtn = palette->addFooterButton(QStringLiteral("Cancel"));
-    QPushButton *applyBtn = palette->addFooterButton(QStringLiteral("Apply"));
-    QPushButton *okBtn = palette->addFooterButton(QStringLiteral("OK"));
+    QPushButton *resetBtn = bodyUi.resetBtn;
+    QPushButton *cancelBtn = bodyUi.cancelBtn;
+    QPushButton *applyBtn = bodyUi.applyBtn;
+    QPushButton *okBtn = bodyUi.okBtn;
 
     connect(resetBtn, &QPushButton::clicked, palette, [palette, bodyUi]() {
         bodyUi.toleranceSpin->setValue(0.01);
@@ -231,15 +231,15 @@ CommandPalettePopup *CommandPalettePopup::createCommandPopup(const QString &comm
 
 CommandPalettePopup *CommandPalettePopup::createPreferencesPalette(QWidget *parent)
 {
-    auto *palette = new CommandPalettePopup(QStringLiteral("Preferences"), 240, parent);
+    auto *palette = new CommandPalettePopup(QString(), parent);
     auto *body = new QWidget(palette);
     Ui::PreferencesPopupBody bodyUi;
     bodyUi.setupUi(body);
     palette->setBodyWidget(body);
 
-    palette->bindCollapsibleSection(bodyUi.generalHeader, bodyUi.generalContent, true);
+    palette->bindCollapsibleSection(bodyUi.generalHeader, bodyUi.generalContent);
 
-    QPushButton *doneBtn = palette->addFooterButton(QStringLiteral("Done"));
+    QPushButton *doneBtn = bodyUi.doneBtn;
     connect(doneBtn, &QPushButton::clicked, palette, [palette]() {
         emit palette->actionAccepted(QStringLiteral("Preferences saved (preview)"));
         palette->close();
@@ -251,13 +251,13 @@ CommandPalettePopup *CommandPalettePopup::createPreferencesPalette(QWidget *pare
 
 CommandPalettePopup *CommandPalettePopup::createCommandSearchPalette(const QStringList &commands, QWidget *parent)
 {
-    auto *palette = new CommandPalettePopup(QStringLiteral("Command Search"), 264, parent);
+    auto *palette = new CommandPalettePopup(QString(), parent);
     auto *body = new QWidget(palette);
     Ui::CommandSearchPopupBody bodyUi;
     bodyUi.setupUi(body);
     palette->setBodyWidget(body);
 
-    palette->bindCollapsibleSection(bodyUi.searchHeader, bodyUi.searchContent, true);
+    palette->bindCollapsibleSection(bodyUi.searchHeader, bodyUi.searchContent);
 
     QStringList allNames = commands;
     if (allNames.size() < 30) {
@@ -289,7 +289,7 @@ CommandPalettePopup *CommandPalettePopup::createCommandSearchPalette(const QStri
     });
     connect(completer, qOverload<const QString &>(&QCompleter::activated), palette, trigger);
 
-    QPushButton *closeBtn = palette->addFooterButton(QStringLiteral("Close"));
+    QPushButton *closeBtn = bodyUi.closeBtn;
     connect(closeBtn, &QPushButton::clicked, palette, [palette]() {
         emit palette->actionCancelled();
         palette->close();

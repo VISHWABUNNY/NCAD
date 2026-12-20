@@ -88,7 +88,7 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
             <property name="currentIndex">
               <number>0</number>
             </property>
-            <widget class="ncad::HomeDashboardWidget" name="homeDashboard"/>
+            <widget class="ncad::HomeDashboardWidget" name="homeDashboard" />
             <widget class="QWidget" name="workspacePage">
               <layout class="QVBoxLayout" name="designPageLayout">
                 <property name="leftMargin">
@@ -185,6 +185,24 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
                               <width>128</width>
                               <height>124</height>
                             </rect>
+                          </property>
+                          <property name="minimumSize">
+                            <size>
+                              <width>128</width>
+                              <height>124</height>
+                            </size>
+                          </property>
+                          <property name="maximumSize">
+                            <size>
+                              <width>128</width>
+                              <height>124</height>
+                            </size>
+                          </property>
+                          <property name="cursor">
+                            <cursorShape>PointingHandCursor</cursorShape>
+                          </property>
+                          <property name="toolTip">
+                            <string>Click a face or drag to orbit · House for Iso</string>
                           </property>
                         </widget>
                         <widget class="ncad::PropertiesWidget" name="properties">
@@ -298,7 +316,7 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
                                     <set>Qt::AlignRight|Qt::AlignVCenter</set>
                                   </property>
                                   <property name="text">
-                                    <string/>
+                                    <string />
                                   </property>
                                 </widget>
                               </item>
@@ -375,6 +393,6 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
       <header>ui/bottombar/TimelineWidget.h</header>
     </customwidget>
   </customwidgets>
-  <resources/>
-  <connections/>
+  <resources />
+  <connections />
 </ui>

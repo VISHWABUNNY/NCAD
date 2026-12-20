@@ -1,6 +1,5 @@
 #include "ui/palette/FloatingPalette.h"
 #include "ui_FloatingPalette.h"
-#include "ui_PaletteFooterButton.h"
 
 #include "ui/icons/BrowserIcons.h"
 
@@ -11,26 +10,21 @@
 #include <QPushButton>
 #include <QStyle>
 #include <QToolButton>
+#include <QVariant>
 
 namespace ncad {
 
-FloatingPalette::FloatingPalette(const QString &title, int fixedWidth, QWidget *parent)
+FloatingPalette::FloatingPalette(const QString &title, QWidget *parent)
     : QFrame(parent)
     , ui(std::make_unique<Ui::FloatingPalette>())
 {
     ui->setupUi(this);
-    setFixedWidth(fixedWidth);
+    setFixedWidth(property("paletteWidth").toInt());
     setAttribute(Qt::WA_StyledBackground, true);
 
     ui->paletteTitle->setText(title.toUpper());
     ui->paletteTitle->setAttribute(Qt::WA_TransparentForMouseEvents, true);
-    ui->paletteMinBtn->setIcon(browser_icons::minus());
-    ui->paletteMinBtn->setIconSize(QSize(11, 11));
-    ui->paletteDockBtn->setIcon(browser_icons::doubleChevronRight());
-    ui->paletteDockBtn->setIconSize(QSize(11, 11));
 
-    ui->paletteDivider->setVisible(false);
-    ui->paletteFooter->setVisible(false);
     ui->paletteHeader->installEventFilter(this);
 
     connect(ui->paletteMinBtn, &QToolButton::clicked, this, [this]() {
@@ -67,38 +61,42 @@ void FloatingPalette::setBodyWidget(QWidget *widget)
     if (!widget) {
         return;
     }
+    // The per-popup form owns its preferred width, title, and footer controls.
+    const QVariant width = widget->property("paletteWidth");
+    if (width.isValid()) setFixedWidth(width.toInt());
+    const QVariant title = widget->property("paletteTitle");
+    if (title.isValid()) setTitle(title.toString());
     widget->setParent(ui->paletteBody);
     ui->paletteBodyLayout->addWidget(widget);
+    if (QWidget *footer = widget->findChild<QWidget *>(QStringLiteral("footerActions"), Qt::FindDirectChildrenOnly)) {
+        if (QLayout *source = footer->layout()) {
+            while (QLayoutItem *item = source->takeAt(0)) {
+                if (QWidget *button = item->widget()) {
+                    button->setParent(ui->paletteFooter);
+                    ui->paletteFooterLayout->addWidget(button);
+                    button->show();
+                }
+                delete item;
+            }
+        }
+    }
+    const bool hasFooter = ui->paletteFooterLayout->count() > 1;
+    ui->paletteDivider->setVisible(!m_minimized && hasFooter);
+    ui->paletteFooter->setVisible(!m_minimized && hasFooter);
     layout()->activate();
     adjustSize();
 }
 
-QPushButton *FloatingPalette::addFooterButton(const QString &text)
-{
-    auto *btn = new QPushButton(ui->paletteFooter);
-    Ui::PaletteFooterButton btnUi;
-    btnUi.setupUi(btn);
-    btn->setText(text);
-    ui->paletteFooterLayout->addWidget(btn);
-    ui->paletteDivider->setVisible(!m_minimized);
-    ui->paletteFooter->setVisible(!m_minimized);
-    layout()->activate();
-    adjustSize();
-    return btn;
-}
-
-void FloatingPalette::bindCollapsibleSection(QAbstractButton *headerButton, QWidget *contentWidget, bool initiallyExpanded)
+void FloatingPalette::bindCollapsibleSection(QAbstractButton *headerButton, QWidget *contentWidget)
 {
     if (!headerButton || !contentWidget) {
         return;
     }
-    headerButton->setProperty("paletteSectionHeader", true);
-    headerButton->style()->unpolish(headerButton);
-    headerButton->style()->polish(headerButton);
-    headerButton->setIconSize(QSize(10, 10));
-    headerButton->setIcon(initiallyExpanded ? browser_icons::chevronDown() : browser_icons::chevronRight());
-    headerButton->setCursor(Qt::PointingHandCursor);
-    contentWidget->setVisible(initiallyExpanded);
+    contentWidget->setVisible(contentWidget->property("initiallyExpanded").toBool());
+    // The old footer builder adjusted the palette after all fields were created.
+    // Do the same when the form-backed sections have been initialized.
+    layout()->activate();
+    adjustSize();
 
     connect(headerButton, &QAbstractButton::clicked, this, [this, headerButton, contentWidget]() {
         const bool next = !contentWidget->isVisible();

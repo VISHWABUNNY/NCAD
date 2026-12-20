@@ -3,7 +3,12 @@
   <class>FloatingPalette</class>
   <widget class="QFrame" name="FloatingPalette">
     <property name="geometry">
-      <rect><x>0</x><y>0</y><width>236</width><height>200</height></rect>
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>236</width>
+        <height>200</height>
+      </rect>
     </property>
     <property name="styleSheet">
       <string>
@@ -168,46 +173,137 @@ QPushButton[paletteSectionHeader="true"]:hover {
 </string>
     </property>
     <layout class="QVBoxLayout" name="paletteRootLayout">
-      <property name="leftMargin"><number>0</number></property>
-      <property name="rightMargin"><number>0</number></property>
-      <property name="topMargin"><number>0</number></property>
-      <property name="bottomMargin"><number>0</number></property>
-      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin">
+        <number>0</number>
+      </property>
+      <property name="rightMargin">
+        <number>0</number>
+      </property>
+      <property name="topMargin">
+        <number>0</number>
+      </property>
+      <property name="bottomMargin">
+        <number>0</number>
+      </property>
+      <property name="spacing">
+        <number>0</number>
+      </property>
       <item>
         <widget class="QFrame" name="paletteHeader">
-          <property name="minimumSize"><size><width>0</width><height>24</height></size></property>
-          <property name="maximumSize"><size><width>16777215</width><height>24</height></size></property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>24</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>16777215</width>
+              <height>24</height>
+            </size>
+          </property>
           <layout class="QHBoxLayout" name="paletteHeaderLayout">
-            <property name="leftMargin"><number>5</number></property>
-            <property name="rightMargin"><number>5</number></property>
-            <property name="topMargin"><number>0</number></property>
-            <property name="bottomMargin"><number>0</number></property>
-            <property name="spacing"><number>4</number></property>
+            <property name="leftMargin">
+              <number>5</number>
+            </property>
+            <property name="rightMargin">
+              <number>5</number>
+            </property>
+            <property name="topMargin">
+              <number>0</number>
+            </property>
+            <property name="bottomMargin">
+              <number>0</number>
+            </property>
+            <property name="spacing">
+              <number>4</number>
+            </property>
             <item>
               <widget class="QToolButton" name="paletteMinBtn">
-                <property name="minimumSize"><size><width>18</width><height>18</height></size></property>
-                <property name="maximumSize"><size><width>18</width><height>18</height></size></property>
-                <property name="toolTip"><string>Collapse / Expand</string></property>
-                <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                <property name="minimumSize">
+                  <size>
+                    <width>18</width>
+                    <height>18</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>18</width>
+                    <height>18</height>
+                  </size>
+                </property>
+                <property name="toolTip">
+                  <string>Collapse / Expand</string>
+                </property>
+                <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="icon">
+                  <iconset resource="../../../resources/ui_art.qrc">
+                    <normaloff>:/ui-art/browser_minus.png</normaloff>
+                    <activeoff>:/ui-art/browser_minus_hover.png</activeoff>
+                  </iconset>
+                </property>
+                <property name="iconSize">
+                  <size>
+                    <width>11</width>
+                    <height>11</height>
+                  </size>
+                </property>
               </widget>
             </item>
             <item>
               <widget class="QLabel" name="paletteTitle">
-                <property name="text"><string>PALETTE</string></property>
+                <property name="text">
+                  <string>PALETTE</string>
+                </property>
               </widget>
             </item>
             <item>
               <spacer name="paletteHeaderSpacer">
-                <property name="orientation"><enum>Qt::Horizontal</enum></property>
-                <property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property>
+                <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                  <size>
+                    <width>1</width>
+                    <height>1</height>
+                  </size>
+                </property>
               </spacer>
             </item>
             <item>
               <widget class="QToolButton" name="paletteDockBtn">
-                <property name="minimumSize"><size><width>18</width><height>18</height></size></property>
-                <property name="maximumSize"><size><width>18</width><height>18</height></size></property>
-                <property name="toolTip"><string>Hide / Close</string></property>
-                <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                <property name="minimumSize">
+                  <size>
+                    <width>18</width>
+                    <height>18</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>18</width>
+                    <height>18</height>
+                  </size>
+                </property>
+                <property name="toolTip">
+                  <string>Hide / Close</string>
+                </property>
+                <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="icon">
+                  <iconset resource="../../../resources/ui_art.qrc">
+                    <normaloff>:/ui-art/browser_doubleChevronRight.png</normaloff>
+                    <activeoff>:/ui-art/browser_doubleChevronRight_hover.png</activeoff>
+                  </iconset>
+                </property>
+                <property name="iconSize">
+                  <size>
+                    <width>11</width>
+                    <height>11</height>
+                  </size>
+                </property>
               </widget>
             </item>
           </layout>
@@ -216,38 +312,78 @@ QPushButton[paletteSectionHeader="true"]:hover {
       <item>
         <widget class="QWidget" name="paletteBody" native="true">
           <layout class="QVBoxLayout" name="paletteBodyLayout">
-            <property name="leftMargin"><number>0</number></property>
-            <property name="rightMargin"><number>0</number></property>
-            <property name="topMargin"><number>2</number></property>
-            <property name="bottomMargin"><number>4</number></property>
-            <property name="spacing"><number>0</number></property>
+            <property name="leftMargin">
+              <number>0</number>
+            </property>
+            <property name="rightMargin">
+              <number>0</number>
+            </property>
+            <property name="topMargin">
+              <number>2</number>
+            </property>
+            <property name="bottomMargin">
+              <number>4</number>
+            </property>
+            <property name="spacing">
+              <number>0</number>
+            </property>
           </layout>
         </widget>
       </item>
       <item>
         <widget class="QFrame" name="paletteDivider">
-          <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+          <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="visible">
+            <bool>false</bool>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QWidget" name="paletteFooter" native="true">
           <layout class="QHBoxLayout" name="paletteFooterLayout">
-            <property name="leftMargin"><number>8</number></property>
-            <property name="rightMargin"><number>8</number></property>
-            <property name="topMargin"><number>6</number></property>
-            <property name="bottomMargin"><number>6</number></property>
-            <property name="spacing"><number>6</number></property>
+            <property name="leftMargin">
+              <number>8</number>
+            </property>
+            <property name="rightMargin">
+              <number>8</number>
+            </property>
+            <property name="topMargin">
+              <number>6</number>
+            </property>
+            <property name="bottomMargin">
+              <number>6</number>
+            </property>
+            <property name="spacing">
+              <number>6</number>
+            </property>
             <item>
               <spacer name="paletteFooterSpacer">
-                <property name="orientation"><enum>Qt::Horizontal</enum></property>
-                <property name="sizeHint" stdset="0"><size><width>1</width><height>1</height></size></property>
+                <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                  <size>
+                    <width>1</width>
+                    <height>1</height>
+                  </size>
+                </property>
               </spacer>
             </item>
           </layout>
+          <property name="visible">
+            <bool>false</bool>
+          </property>
         </widget>
       </item>
     </layout>
+    <property name="paletteWidth" stdset="0">
+      <number>236</number>
+    </property>
   </widget>
-  <resources/>
-  <connections/>
+  <resources>
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
+  <connections />
 </ui>

@@ -3,47 +3,206 @@
   <class>PreferencesPopupBody</class>
   <widget class="QWidget" name="PreferencesPopupBody">
     <layout class="QVBoxLayout" name="rootLayout">
-      <property name="leftMargin"><number>0</number></property>
-      <property name="rightMargin"><number>0</number></property>
-      <property name="topMargin"><number>0</number></property>
-      <property name="bottomMargin"><number>0</number></property>
-      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin">
+        <number>0</number>
+      </property>
+      <property name="rightMargin">
+        <number>0</number>
+      </property>
+      <property name="topMargin">
+        <number>0</number>
+      </property>
+      <property name="bottomMargin">
+        <number>0</number>
+      </property>
+      <property name="spacing">
+        <number>0</number>
+      </property>
       <item>
         <widget class="QPushButton" name="generalHeader">
-          <property name="text"><string>General</string></property>
-          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
-          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+          <property name="text">
+            <string>General</string>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="paletteSectionHeader" stdset="0">
+            <bool>true</bool>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/browser_chevronDown.png</normaloff>
+              <activeoff>:/ui-art/browser_chevronDown_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>10</width>
+              <height>10</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QWidget" name="generalContent" native="true">
           <layout class="QFormLayout" name="generalForm">
-            <property name="leftMargin"><number>10</number></property>
-            <property name="rightMargin"><number>10</number></property>
-            <property name="topMargin"><number>2</number></property>
-            <property name="bottomMargin"><number>6</number></property>
-            <property name="horizontalSpacing"><number>8</number></property>
-            <property name="verticalSpacing"><number>5</number></property>
-            <item row="0" column="0"><widget class="QLabel" name="unitsLbl"><property name="text"><string>Default Units</string></property></widget></item>
-            <item row="0" column="1">
-              <widget class="QComboBox" name="unitsCombo">
-                <property name="minimumSize"><size><width>96</width><height>0</height></size></property>
-                <property name="maximumSize"><size><width>96</width><height>16777215</height></size></property>
-                <item><property name="text"><string>mm</string></property></item>
-                <item><property name="text"><string>cm</string></property></item>
-                <item><property name="text"><string>m</string></property></item>
-                <item><property name="text"><string>in</string></property></item>
+            <property name="leftMargin">
+              <number>10</number>
+            </property>
+            <property name="rightMargin">
+              <number>10</number>
+            </property>
+            <property name="topMargin">
+              <number>2</number>
+            </property>
+            <property name="bottomMargin">
+              <number>6</number>
+            </property>
+            <property name="horizontalSpacing">
+              <number>8</number>
+            </property>
+            <property name="verticalSpacing">
+              <number>5</number>
+            </property>
+            <item row="0" column="0">
+              <widget class="QLabel" name="unitsLbl">
+                <property name="text">
+                  <string>Default Units</string>
+                </property>
               </widget>
             </item>
-            <item row="1" column="0"><widget class="QLabel" name="gridLbl"><property name="text"><string>Show Grid</string></property></widget></item>
-            <item row="1" column="1"><widget class="QCheckBox" name="showGridCheck"><property name="checked"><bool>true</bool></property></widget></item>
-            <item row="2" column="0"><widget class="QLabel" name="snapLbl"><property name="text"><string>Snap to Grid</string></property></widget></item>
-            <item row="2" column="1"><widget class="QCheckBox" name="snapGridCheck"><property name="checked"><bool>true</bool></property></widget></item>
+            <item row="0" column="1">
+              <widget class="QComboBox" name="unitsCombo">
+                <property name="minimumSize">
+                  <size>
+                    <width>96</width>
+                    <height>0</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>96</width>
+                    <height>16777215</height>
+                  </size>
+                </property>
+                <item>
+                  <property name="text">
+                    <string>mm</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>cm</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>m</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>in</string>
+                  </property>
+                </item>
+              </widget>
+            </item>
+            <item row="1" column="0">
+              <widget class="QLabel" name="gridLbl">
+                <property name="text">
+                  <string>Show Grid</string>
+                </property>
+              </widget>
+            </item>
+            <item row="1" column="1">
+              <widget class="QCheckBox" name="showGridCheck">
+                <property name="checked">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
+            <item row="2" column="0">
+              <widget class="QLabel" name="snapLbl">
+                <property name="text">
+                  <string>Snap to Grid</string>
+                </property>
+              </widget>
+            </item>
+            <item row="2" column="1">
+              <widget class="QCheckBox" name="snapGridCheck">
+                <property name="checked">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
           </layout>
+          <property name="initiallyExpanded" stdset="0">
+            <bool>true</bool>
+          </property>
         </widget>
       </item>
     </layout>
+    <property name="paletteWidth" stdset="0">
+      <number>240</number>
+    </property>
+    <property name="paletteTitle" stdset="0">
+      <string>Preferences</string>
+    </property>
+    <widget class="QWidget" name="footerActions">
+      <property name="visible">
+        <bool>false</bool>
+      </property>
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>240</width>
+          <height>40</height>
+        </rect>
+      </property>
+      <layout class="QHBoxLayout" name="footerActionsLayout">
+        <property name="leftMargin">
+          <number>0</number>
+        </property>
+        <property name="topMargin">
+          <number>0</number>
+        </property>
+        <property name="rightMargin">
+          <number>0</number>
+        </property>
+        <property name="bottomMargin">
+          <number>0</number>
+        </property>
+        <property name="spacing">
+          <number>6</number>
+        </property>
+        <item>
+          <widget class="QPushButton" name="doneBtn">
+            <property name="text">
+              <string>Done</string>
+            </property>
+            <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+          </widget>
+        </item>
+      </layout>
+    </widget>
   </widget>
-  <resources/>
-  <connections/>
+  <resources>
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
+  <connections />
 </ui>

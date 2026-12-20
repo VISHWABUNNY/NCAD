@@ -1,7 +1,6 @@
 #include "ui/topbar/TopBarWidget.h"
 #include "ui_TopBarWidget.h"
 
-#include "ui/icons/TopBarIcons.h"
 #include "ui/topbar/DocumentTabBar.h"
 
 #include <QAction>
@@ -21,7 +20,7 @@ TopBarWidget::TopBarWidget(QWidget *parent)
     // DocumentTabBar is promoted directly inside TopBarWidget.ui.
     m_tabBar = ui->tabsContainer;
 
-    applyIconsAndLogo();
+    applyScaledLogo();
     buildMenus();
 
     connect(ui->homeButton, &QToolButton::clicked, this, [this]() {
@@ -86,7 +85,7 @@ void TopBarWidget::setJobCount(int count)
     ui->jobsButton->setText(count > 0 ? QString::number(count) : QString());
 }
 
-void TopBarWidget::applyIconsAndLogo()
+void TopBarWidget::applyScaledLogo()
 {
     const QPixmap logo(QStringLiteral(":/brand/ncad_logo.png"));
     if (!logo.isNull()) {
@@ -97,19 +96,6 @@ void TopBarWidget::applyIconsAndLogo()
         ui->logoMark->setToolTip(QStringLiteral("NCAD"));
     }
 
-    ui->homeButton->setIcon(icons::home());
-    ui->dataPanelButton->setIcon(icons::dataPanel());
-    ui->fileMenuButton->setIcon(icons::fileMenu());
-    ui->saveButton->setIcon(icons::save());
-    ui->undoButton->setIcon(icons::undo());
-    ui->redoButton->setIcon(icons::redo());
-    ui->newTabButton->setIcon(icons::plus());
-    ui->syncButton->setIcon(icons::syncStatus());
-    ui->extensionsButton->setIcon(icons::extensions());
-    ui->pluginsButton->setIcon(icons::plugins());
-    ui->jobsButton->setIcon(icons::jobClock());
-    ui->notificationsButton->setIcon(icons::bell());
-    ui->helpButton->setIcon(icons::helpCircle());
 }
 
 void TopBarWidget::buildMenus()

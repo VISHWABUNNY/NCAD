@@ -1,7 +1,6 @@
 #include "ui/bottombar/ViewportNavBar.h"
 #include "ui_ViewportNavBar.h"
 
-#include "ui/icons/BottomBarIcons.h"
 
 #include <QAction>
 #include <QMenu>
@@ -16,14 +15,6 @@ ViewportNavBar::ViewportNavBar(QWidget *parent)
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
 
-    ui->orbitButton->setIcon(bottom_icons::orbit());
-    ui->lookAtButton->setIcon(bottom_icons::lookAt());
-    ui->panButton->setIcon(bottom_icons::pan());
-    ui->zoomButton->setIcon(bottom_icons::zoom());
-    ui->fitButton->setIcon(bottom_icons::zoomWindow());
-    ui->displayButton->setIcon(bottom_icons::displaySettings());
-    ui->gridButton->setIcon(bottom_icons::gridSnaps());
-    ui->viewportsButton->setIcon(bottom_icons::viewports());
 
     m_toolButtons = {
         {QStringLiteral("orbit"), ui->orbitButton},

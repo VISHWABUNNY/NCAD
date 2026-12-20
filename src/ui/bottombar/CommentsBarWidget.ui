@@ -102,10 +102,24 @@
           <property name="cursor">
             <cursorShape>PointingHandCursor</cursorShape>
           </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/bottom_plus.png</normaloff>
+              <activeoff>:/ui-art/bottom_plus_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>11</width>
+              <height>11</height>
+            </size>
+          </property>
         </widget>
       </item>
     </layout>
   </widget>
-  <resources/>
-  <connections/>
+  <resources>
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
+  <connections />
 </ui>

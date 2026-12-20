@@ -8,6 +8,8 @@
 #include <QMouseEvent>
 #include <QStyle>
 
+#include <QVariant>
+
 namespace ncad {
 
 namespace {
@@ -27,7 +29,7 @@ public:
         style()->polish(this);
 
         if (showLock) {
-            ui->lockIcon->setPixmap(icons::lock(active ? QColor(0xa6, 0xaa, 0xb6) : QColor(0x76, 0x79, 0x82)).pixmap(11, 11));
+            ui->lockIcon->setPixmap(icons::lock(active).pixmap(ui->lockIcon->property("artworkSize").toSize()));
             ui->lockIcon->setAttribute(Qt::WA_TransparentForMouseEvents, true);
         } else {
             ui->lockIcon->hide();
@@ -40,7 +42,7 @@ public:
         ui->docTabTitle->style()->polish(ui->docTabTitle);
         ui->docTabTitle->setAttribute(Qt::WA_TransparentForMouseEvents, true);
 
-        ui->docTabClose->setIcon(icons::close(active ? QColor(0xa8, 0xac, 0xb8) : QColor(0x70, 0x73, 0x7c)));
+        ui->docTabClose->setIcon(icons::close(active));
         ui->docTabClose->setToolTip(QStringLiteral("Close %1").arg(doc.name));
         connect(ui->docTabClose, &QToolButton::clicked, this, [this]() {
             emit closeRequested(m_docId);

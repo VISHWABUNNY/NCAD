@@ -24,7 +24,7 @@ signals:
     void commandSelected(const QString &commandName);
 
 private:
-    explicit CommandPalettePopup(const QString &title, int fixedWidth, QWidget *parent = nullptr);
+    explicit CommandPalettePopup(const QString &title, QWidget *parent = nullptr);
 };
 
 } // namespace ncad

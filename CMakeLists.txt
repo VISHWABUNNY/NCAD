@@ -27,8 +27,11 @@ qt_add_executable(NCAD
     src/ui/SplashScreen.ui
     src/ui/home/HomeDashboardWidget.h
     src/ui/home/HomeDashboardWidget.cpp
+    src/ui/home/HomeDashboardWidget.ui
+    src/ui/home/HomeBannerWidget.h
     src/ui/home/NewDesignDialog.h
     src/ui/home/NewDesignDialog.cpp
+    src/ui/home/NewDesignDialog.ui
     src/ui/ViewportCanvasWidget.h
     src/ui/ViewportCanvasWidget.cpp
     src/ui/viewport/ViewCubeWidget.h
@@ -37,6 +40,10 @@ qt_add_executable(NCAD
     src/ui/icons/TopBarIcons.h
     src/ui/icons/TopBarIcons.cpp
     resources/menu_icons.qrc
+    resources/ui_art.qrc
+    src/ui/icons/UiIconCatalog.ui
+    src/ui/icons/UiIcons.h
+    src/ui/icons/UiIcons.cpp
     src/ui/icons/MenuIcons.h
     src/ui/icons/MenuIcons.cpp
     src/ui/icons/MenuIconCatalog.ui
@@ -136,7 +143,7 @@ qt_add_resources(NCAD "brand_assets"
 )
 
 set_target_properties(NCAD PROPERTIES
-    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR};${CMAKE_CURRENT_SOURCE_DIR}/src/ui;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/topbar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/ribbon;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/icons;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/browser;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/palette;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/properties;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/bottombar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/dialogs"
+    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR};${CMAKE_CURRENT_SOURCE_DIR}/src/ui;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/topbar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/home;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/ribbon;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/icons;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/browser;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/palette;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/properties;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/bottombar;${CMAKE_CURRENT_SOURCE_DIR}/src/ui/dialogs"
 )
 
 target_include_directories(NCAD

@@ -8,6 +8,8 @@
 #include <QStyle>
 #include <functional>
 
+#include <QVariant>
+
 namespace ncad {
 
 namespace {
@@ -70,7 +72,7 @@ public:
         }
 
         if (!spec.icon.isNull()) {
-            ui->iconLbl->setPixmap(spec.icon.pixmap(14, 14));
+            ui->iconLbl->setPixmap(spec.icon.pixmap(ui->iconLbl->property("artworkSize").toSize()));
             ui->iconLbl->setAttribute(Qt::WA_TransparentForMouseEvents, true);
             ui->iconLbl->show();
         } else {
@@ -85,7 +87,6 @@ public:
 
         ui->radioPill->setVisible(spec.showRadio);
         if (spec.showRadio) {
-            ui->radioPill->setIcon(browser_icons::activeRadio());
             connect(ui->radioPill, &QToolButton::clicked, this, [cb = spec.onRadio]() {
                 if (cb) cb();
             });
@@ -124,10 +125,6 @@ BrowserWidget::BrowserWidget(QWidget *parent)
 
     m_expandedNodes.insert(QStringLiteral("root"));
 
-    ui->collapseSideButton->setIcon(browser_icons::doubleChevronLeft());
-    ui->collapseSideButton->setIconSize(QSize(12, 12));
-    ui->minimizeButton->setIcon(browser_icons::minus());
-    ui->minimizeButton->setIconSize(QSize(12, 12));
 
     connect(ui->collapseSideButton, &QToolButton::clicked, this, &BrowserWidget::hideRequested);
     connect(ui->minimizeButton, &QToolButton::clicked, this, &BrowserWidget::toggleMinimized);

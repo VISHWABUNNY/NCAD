@@ -1,0 +1,1292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>HomeDashboardWidget</class>
+  <widget class="QWidget" name="homeDashboard">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1360</width>
+        <height>760</height>
+      </rect>
+    </property>
+    <property name="styleSheet">
+      <string>
+QWidget#homeDashboard {
+    background: #414d61;
+    color: #e8edf5;
+    font: 12px "Segoe UI";
+}
+QFrame#homeSidebar {
+    background: #2e3541;
+    border-right: 1px solid #29313c;
+}
+QLabel#brandLabel {
+    color: #f3f5f8;
+    font: 700 20px "Segoe UI";
+}
+QLabel#sideCaption {
+    color: #a4afbf;
+    font: 600 9px "Segoe UI";
+}
+QLabel#sectionCaption {
+    color: #c2cad6;
+    font: 600 10px "Segoe UI";
+}
+QLabel#pageTitle {
+    color: #f3f5f8;
+    font: 600 18px "Segoe UI";
+}
+QLabel#widgetsChevron, QLabel#widgetsTitle, QLabel#startTitle, QLabel#recentTitle, QLabel#exploreTitleHeading {
+    color: #f0f3f8;
+    font: 600 13px "Segoe UI";
+}
+QLabel#workspaceDescription, QLabel#sessionDescription {
+    color: #c1cad8;
+}
+QPushButton#openButton, QPushButton#newButton {
+    background: transparent;
+    border: 1px solid #69768a;
+    border-radius: 2px;
+    color: #e4e9f1;
+    padding: 5px 8px;
+    text-align: left;
+}
+QPushButton#openButton:hover, QPushButton#newButton:hover {
+    background: #3b4658;
+}
+QPushButton#homeButton {
+    background: #424e61;
+    border: none;
+    border-left: 3px solid #20a5cf;
+    color: #ffffff;
+    padding: 6px 10px;
+    text-align: left;
+}
+QPushButton#projectsButton, QPushButton#samplesButton {
+    background: transparent;
+    border: none;
+    color: #d3dae4;
+    padding: 5px 13px;
+    text-align: left;
+}
+QPushButton#projectsButton:hover, QPushButton#samplesButton:hover {
+    background: #3a4556;
+}
+QWidget#homeBanner {
+    border-bottom: 1px solid #59677b;
+}
+QLineEdit#searchField, QLineEdit#recentSearchField {
+    background: #293342;
+    border: 1px solid #252e3b;
+    border-radius: 2px;
+    color: #edf1f7;
+    padding: 5px 9px;
+}
+QLineEdit#searchField {
+    min-width: 290px;
+    max-width: 420px;
+}
+QLineEdit#recentSearchField {
+    min-width: 210px;
+    max-width: 330px;
+}
+QLineEdit#searchField:focus, QLineEdit#recentSearchField:focus {
+    border-color: #54a4cc;
+}
+QPushButton#bannerSearchButton {
+    background: #455369;
+    border: 1px solid #78869a;
+    border-radius: 2px;
+    color: #f0f3f8;
+    padding: 4px 11px;
+}
+QPushButton#bannerSearchButton:hover {
+    background: #53647c;
+}
+QFrame#workspaceCard, QFrame#sessionCard {
+    background: #3c485b;
+    border: 1px solid #4f5c70;
+    border-radius: 2px;
+}
+QLabel#workspaceTitle, QLabel#sessionTitle {
+    color: #f2f4f8;
+    font: 600 13px "Segoe UI";
+}
+QPushButton#workspaceAction, QPushButton#newAction {
+    background: #159bc5;
+    border: 1px solid #20aed9;
+    border-radius: 2px;
+    color: #ffffff;
+    padding: 4px 11px;
+}
+QPushButton#workspaceAction:hover, QPushButton#newAction:hover {
+    background: #1aaed8;
+}
+QPushButton#continueCardButton, QPushButton#assemblyAction, QPushButton#projectAction, QPushButton#openAction, QPushButton#uploadAction {
+    background: transparent;
+    border: 1px solid #8794a7;
+    border-radius: 2px;
+    color: #f0f3f8;
+    padding: 4px 11px;
+}
+QPushButton#continueCardButton:hover, QPushButton#assemblyAction:hover, QPushButton#projectAction:hover, QPushButton#openAction:hover, QPushButton#uploadAction:hover {
+    background: #505d71;
+}
+QPushButton#assemblyAction:disabled, QPushButton#projectAction:disabled, QPushButton#openAction:disabled, QPushButton#uploadAction:disabled {
+    color: #8994a4;
+    border-color: #667286;
+}
+QLabel#recentCount {
+    color: #c4ccda;
+    font: 10px "Segoe UI";
+}
+QToolButton#listViewButton, QToolButton#gridViewButton {
+    background: transparent;
+    border: none;
+    border-radius: 2px;
+    color: #d4dce7;
+    min-width: 22px;
+    min-height: 22px;
+    font: 15px "Segoe UI Symbol";
+}
+QToolButton#listViewButton:checked, QToolButton#gridViewButton:checked {
+    background: #2f8db4;
+    color: #ffffff;
+}
+QToolButton#refreshButton {
+    background: transparent;
+    border: none;
+    color: #d4dce7;
+    padding: 3px 7px;
+}
+QToolButton#refreshButton:hover {
+    background: #536075;
+}
+QComboBox#recentFilter {
+    background: #303a4a;
+    border: 1px solid #56647a;
+    border-radius: 2px;
+    color: #eef2f7;
+    padding: 3px 6px;
+    min-width: 95px;
+}
+QTableWidget#recentTable {
+    background: #3b4658;
+    alternate-background-color: #404b5f;
+    border: 1px solid #59667a;
+    color: #edf1f7;
+    gridline-color: transparent;
+    selection-background-color: #276f91;
+    outline: none;
+}
+QHeaderView::section {
+    background: #303a4a;
+    border: none;
+    border-bottom: 1px solid #59667a;
+    color: #e1e6ee;
+    font: 600 10px "Segoe UI";
+    padding: 6px 9px;
+}
+QTableWidget::item {
+    border-bottom: 1px solid #4b5769;
+    padding: 5px 9px;
+}
+QTableWidget::item:hover {
+    background: #4a586d;
+}
+QTableWidget::item:selected {
+    background: #276f91;
+    color: #ffffff;
+}
+QListWidget#recentGrid {
+    background: #3b4658;
+    border: 1px solid #59667a;
+    color: #edf1f7;
+}
+QListWidget#recentGrid::item {
+    background: #414d61;
+    border: 1px solid #59667a;
+    padding: 6px;
+}
+QListWidget#recentGrid::item:selected {
+    background: #276f91;
+}
+QLabel#emptyState {
+    background: #3b4658;
+    border: 1px solid #59667a;
+    color: #c1cad8;
+    padding: 20px;
+}
+QLabel#statusMessage {
+    color: #ffe0a0;
+    padding: 2px 0;
+}
+QFrame#exploreCard0, QFrame#exploreCard1, QFrame#exploreCard2, QFrame#exploreCard3, QFrame#exploreCard4, QFrame#exploreCard5 {
+    background: transparent;
+    border: none;
+}
+QLabel#exploreTitle0, QLabel#exploreTitle1, QLabel#exploreTitle2, QLabel#exploreTitle3, QLabel#exploreTitle4, QLabel#exploreTitle5 {
+    color: #e7ebf2;
+    font: 600 10px "Segoe UI";
+}
+QLabel#exploreDescription0, QLabel#exploreDescription1, QLabel#exploreDescription2, QLabel#exploreDescription3, QLabel#exploreDescription4, QLabel#exploreDescription5 {
+    color: #c1cad8;
+    font: 9px "Segoe UI";
+}
+</string>
+    </property>
+    <layout class="QVBoxLayout" name="rootLayout" stretch="1">
+      <property name="leftMargin">
+        <number>0</number>
+      </property>
+      <property name="topMargin">
+        <number>0</number>
+      </property>
+      <property name="rightMargin">
+        <number>0</number>
+      </property>
+      <property name="bottomMargin">
+        <number>0</number>
+      </property>
+      <property name="spacing">
+        <number>0</number>
+      </property>
+      <item>
+        <widget class="QWidget" name="body">
+          <layout class="QHBoxLayout" name="bodyLayout" stretch="0,1">
+            <property name="leftMargin">
+              <number>0</number>
+            </property>
+            <property name="topMargin">
+              <number>0</number>
+            </property>
+            <property name="rightMargin">
+              <number>0</number>
+            </property>
+            <property name="bottomMargin">
+              <number>0</number>
+            </property>
+            <property name="spacing">
+              <number>0</number>
+            </property>
+            <item>
+              <widget class="QFrame" name="homeSidebar">
+                <property name="minimumSize">
+                  <size>
+                    <width>178</width>
+                    <height>0</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>178</width>
+                    <height>16777215</height>
+                  </size>
+                </property>
+                <layout class="QVBoxLayout" name="sidebarLayout" stretch="0,0,0,0,0,0,0,0,0,1">
+                  <property name="leftMargin">
+                    <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>27</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>16</number>
+                  </property>
+                  <property name="spacing">
+                    <number>8</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="brandLabel">
+                      <property name="text">
+                        <string>NCAD</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="sideCaption">
+                      <property name="text">
+                        <string>DESIGN WORKSPACE</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QFrame" name="sidebarRule">
+                      <property name="frameShape">
+                        <enum>QFrame::HLine</enum>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="openButton">
+                      <property name="text">
+                        <string>Open...</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="newButton">
+                      <property name="text">
+                        <string>New...</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="sectionCaption">
+                      <property name="text">
+                        <string>MY NCAD</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="homeButton">
+                      <property name="text">
+                        <string>My NCAD</string>
+                      </property>
+                      <property name="enabled">
+                        <bool>false</bool>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="projectsButton">
+                      <property name="text">
+                        <string>Projects</string>
+                      </property>
+                      <property name="enabled">
+                        <bool>true</bool>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="samplesButton">
+                      <property name="text">
+                        <string>Samples</string>
+                      </property>
+                      <property name="enabled">
+                        <bool>true</bool>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <spacer name="sidebarStretch">
+                      <property name="orientation">
+                        <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeType">
+                        <enum>QSizePolicy::Expanding</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                        <size>
+                          <width>0</width>
+                          <height>0</height>
+                        </size>
+                      </property>
+                    </spacer>
+                  </item>
+                </layout>
+              </widget>
+            </item>
+            <item>
+              <widget class="QWidget" name="mainColumn">
+                <layout class="QVBoxLayout" name="mainLayout" stretch="0,1">
+                  <property name="leftMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="spacing">
+                    <number>0</number>
+                  </property>
+                  <item>
+                    <widget class="ncad::HomeBannerWidget" name="homeBanner">
+                      <property name="minimumSize">
+                        <size>
+                          <width>0</width>
+                          <height>48</height>
+                        </size>
+                      </property>
+                      <property name="maximumSize">
+                        <size>
+                          <width>16777215</width>
+                          <height>48</height>
+                        </size>
+                      </property>
+                      <layout class="QHBoxLayout" name="bannerLayout" stretch="1,0,0,1">
+                        <property name="leftMargin">
+                          <number>18</number>
+                        </property>
+                        <property name="topMargin">
+                          <number>7</number>
+                        </property>
+                        <property name="rightMargin">
+                          <number>18</number>
+                        </property>
+                        <property name="bottomMargin">
+                          <number>7</number>
+                        </property>
+                        <item>
+                          <spacer name="bannerStart">
+                            <property name="orientation">
+                              <enum>Qt::Horizontal</enum>
+                            </property>
+                            <property name="sizeType">
+                              <enum>QSizePolicy::Expanding</enum>
+                            </property>
+                            <property name="sizeHint" stdset="0">
+                              <size>
+                                <width>0</width>
+                                <height>0</height>
+                              </size>
+                            </property>
+                          </spacer>
+                        </item>
+                        <item>
+                          <widget class="QLineEdit" name="searchField">
+                            <property name="placeholderText">
+                              <string>Search recent designs</string>
+                            </property>
+                            <property name="minimumSize">
+                              <size>
+                                <width>370</width>
+                                <height>0</height>
+                              </size>
+                            </property>
+                            <property name="maximumSize">
+                              <size>
+                                <width>370</width>
+                                <height>16777215</height>
+                              </size>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="bannerSearchButton">
+                            <property name="text">
+                              <string>Search</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <spacer name="bannerEnd">
+                            <property name="orientation">
+                              <enum>Qt::Horizontal</enum>
+                            </property>
+                            <property name="sizeType">
+                              <enum>QSizePolicy::Expanding</enum>
+                            </property>
+                            <property name="sizeHint" stdset="0">
+                              <size>
+                                <width>0</width>
+                                <height>0</height>
+                              </size>
+                            </property>
+                          </spacer>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QWidget" name="content">
+                      <layout class="QVBoxLayout" name="contentLayout" stretch="0,0,0,0,0,0,0,0,1,0,0">
+                        <property name="leftMargin">
+                          <number>20</number>
+                        </property>
+                        <property name="topMargin">
+                          <number>13</number>
+                        </property>
+                        <property name="rightMargin">
+                          <number>26</number>
+                        </property>
+                        <property name="bottomMargin">
+                          <number>12</number>
+                        </property>
+                        <property name="spacing">
+                          <number>7</number>
+                        </property>
+                        <item>
+                          <widget class="QLabel" name="pageTitle">
+                            <property name="text">
+                              <string>Hi, welcome to NCAD</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="widgetsHeader" stretch="0,0,1">
+                            <item>
+                              <widget class="QLabel" name="widgetsChevron">
+                                <property name="text">
+                                  <string>⌄</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="widgetsTitle">
+                                <property name="text">
+                                  <string>Widgets</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="widgetsStretch">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeType">
+                                  <enum>QSizePolicy::Expanding</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>0</width>
+                                    <height>0</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="featureRow" stretch="1,1">
+                            <property name="spacing">
+                              <number>10</number>
+                            </property>
+                            <item>
+                              <widget class="QFrame" name="workspaceCard">
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>88</height>
+                                  </size>
+                                </property>
+                                <layout class="QHBoxLayout" name="workspaceLayout" stretch="1,0">
+                                  <property name="leftMargin">
+                                    <number>10</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>8</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>10</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>8</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>10</number>
+                                  </property>
+                                  <item>
+                                    <layout class="QVBoxLayout" name="workspaceCopy">
+                                      <property name="spacing">
+                                        <number>3</number>
+                                      </property>
+                                      <item>
+                                        <widget class="QLabel" name="workspaceTitle">
+                                          <property name="text">
+                                            <string>NCAD design workspace</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QLabel" name="workspaceDescription">
+                                          <property name="text">
+                                            <string>Create and explore designs in the full-screen 3D workspace.</string>
+                                          </property>
+                                          <property name="wordWrap">
+                                            <bool>true</bool>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item alignment="Qt::AlignLeft">
+                                        <widget class="QPushButton" name="workspaceAction">
+                                          <property name="text">
+                                            <string>New design</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                    </layout>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="workspaceArt">
+                                      <property name="pixmap">
+                                        <pixmap resource="../../../resources/ui_art.qrc">:/ui-art/home_part.png</pixmap>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="sessionCard">
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>88</height>
+                                  </size>
+                                </property>
+                                <layout class="QHBoxLayout" name="sessionLayout" stretch="1,0">
+                                  <property name="leftMargin">
+                                    <number>10</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>8</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>10</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>8</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>10</number>
+                                  </property>
+                                  <item>
+                                    <layout class="QVBoxLayout" name="sessionCopy">
+                                      <property name="spacing">
+                                        <number>3</number>
+                                      </property>
+                                      <item>
+                                        <widget class="QLabel" name="sessionTitle">
+                                          <property name="text">
+                                            <string>What's in NCAD</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QLabel" name="sessionDescription">
+                                          <property name="text">
+                                            <string>Explore the viewport, feature timeline and design tools.</string>
+                                          </property>
+                                          <property name="wordWrap">
+                                            <bool>true</bool>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item alignment="Qt::AlignLeft">
+                                        <widget class="QPushButton" name="continueCardButton">
+                                          <property name="text">
+                                            <string>Continue design</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                    </layout>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="sessionArt">
+                                      <property name="pixmap">
+                                        <pixmap resource="../../../resources/ui_art.qrc">:/ui-art/home_assembly.png</pixmap>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="startTitle">
+                            <property name="text">
+                              <string>Start working</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="actionsLayout" stretch="0,0,0,0,0,1">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <item>
+                              <widget class="QPushButton" name="newAction">
+                                <property name="text">
+                                  <string>+ New</string>
+                                </property>
+                                <property name="enabled">
+                                  <bool>true</bool>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="assemblyAction">
+                                <property name="text">
+                                  <string>New Assembly Design</string>
+                                </property>
+                                <property name="enabled">
+                                  <bool>true</bool>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="projectAction">
+                                <property name="text">
+                                  <string>New Project</string>
+                                </property>
+                                <property name="enabled">
+                                  <bool>false</bool>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Project storage is not connected in this preview.</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="openAction">
+                                <property name="text">
+                                  <string>Open</string>
+                                </property>
+                                <property name="enabled">
+                                  <bool>true</bool>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="uploadAction">
+                                <property name="text">
+                                  <string>Upload</string>
+                                </property>
+                                <property name="enabled">
+                                  <bool>false</bool>
+                                </property>
+                                <property name="toolTip">
+                                  <string>File storage is not connected in this preview.</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="actionStretch">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeType">
+                                  <enum>QSizePolicy::Expanding</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>0</width>
+                                    <height>0</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="recentHeader" stretch="0,1,0">
+                            <item>
+                              <widget class="QLabel" name="recentTitle">
+                                <property name="text">
+                                  <string>Recent</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="recentHeaderStretch">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeType">
+                                  <enum>QSizePolicy::Expanding</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>0</width>
+                                    <height>0</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="recentCount">
+                                <property name="text">
+                                  <string>Available in this session</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="recentToolbar" stretch="0,0,1,0,0,0">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <item>
+                              <widget class="QToolButton" name="listViewButton">
+                                <property name="text">
+                                  <string>≡</string>
+                                </property>
+                                <property name="toolTip">
+                                  <string>List view</string>
+                                </property>
+                                <property name="checkable">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="checked">
+                                  <bool>true</bool>
+                                </property>
+                                <attribute name="buttonGroup">
+                                  <string notr="true">viewGroup</string>
+                                </attribute>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="gridViewButton">
+                                <property name="text">
+                                  <string>▦</string>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Grid view</string>
+                                </property>
+                                <property name="checkable">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="checked">
+                                  <bool>false</bool>
+                                </property>
+                                <attribute name="buttonGroup">
+                                  <string notr="true">viewGroup</string>
+                                </attribute>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="recentToolbarStretch">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeType">
+                                  <enum>QSizePolicy::Expanding</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>0</width>
+                                    <height>0</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                            <item>
+                              <widget class="QLineEdit" name="recentSearchField">
+                                <property name="placeholderText">
+                                  <string>Search for recent designs</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>300</width>
+                                    <height>0</height>
+                                  </size>
+                                </property>
+                                <property name="maximumSize">
+                                  <size>
+                                    <width>300</width>
+                                    <height>16777215</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QComboBox" name="recentFilter">
+                                <item>
+                                  <property name="text">
+                                    <string>All designs</string>
+                                  </property>
+                                </item>
+                                <item>
+                                  <property name="text">
+                                    <string>Current</string>
+                                  </property>
+                                </item>
+                                <item>
+                                  <property name="text">
+                                    <string>Unsaved</string>
+                                  </property>
+                                </item>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="refreshButton">
+                                <property name="text">
+                                  <string>Refresh</string>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Refresh session designs</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="statusMessage">
+                            <property name="visible">
+                              <bool>false</bool>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QStackedWidget" name="recentViews">
+                            <widget class="QTableWidget" name="recentTable">
+                              <property name="minimumSize">
+                                <size>
+                                  <width>0</width>
+                                  <height>120</height>
+                                </size>
+                              </property>
+                              <property name="selectionBehavior">
+                                <enum>QAbstractItemView::SelectRows</enum>
+                              </property>
+                              <property name="selectionMode">
+                                <enum>QAbstractItemView::SingleSelection</enum>
+                              </property>
+                              <property name="editTriggers">
+                                <set>QAbstractItemView::NoEditTriggers</set>
+                              </property>
+                              <property name="alternatingRowColors">
+                                <bool>true</bool>
+                              </property>
+                              <property name="showGrid">
+                                <bool>false</bool>
+                              </property>
+                              <attribute name="verticalHeaderVisible">
+                                <bool>false</bool>
+                              </attribute>
+                              <column>
+                                <property name="text">
+                                  <string>Name</string>
+                                </property>
+                              </column>
+                              <column>
+                                <property name="text">
+                                  <string>Type</string>
+                                </property>
+                              </column>
+                              <column>
+                                <property name="text">
+                                  <string>Location</string>
+                                </property>
+                              </column>
+                              <column>
+                                <property name="text">
+                                  <string>Units</string>
+                                </property>
+                              </column>
+                              <column>
+                                <property name="text">
+                                  <string>Status</string>
+                                </property>
+                              </column>
+                            </widget>
+                            <widget class="QListWidget" name="recentGrid">
+                              <property name="viewMode">
+                                <enum>QListView::IconMode</enum>
+                              </property>
+                              <property name="flow">
+                                <enum>QListView::LeftToRight</enum>
+                              </property>
+                              <property name="resizeMode">
+                                <enum>QListView::Adjust</enum>
+                              </property>
+                              <property name="movement">
+                                <enum>QListView::Static</enum>
+                              </property>
+                              <property name="wrapping">
+                                <bool>true</bool>
+                              </property>
+                              <property name="gridSize">
+                                <size>
+                                  <width>180</width>
+                                  <height>90</height>
+                                </size>
+                              </property>
+                              <property name="iconSize">
+                                <size>
+                                  <width>42</width>
+                                  <height>42</height>
+                                </size>
+                              </property>
+                              <property name="spacing">
+                                <number>5</number>
+                              </property>
+                            </widget>
+                            <widget class="QLabel" name="emptyState">
+                              <property name="alignment">
+                                <set>Qt::AlignCenter</set>
+                              </property>
+                            </widget>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="exploreTitleHeading">
+                            <property name="text">
+                              <string>Ways to explore</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <layout class="QHBoxLayout" name="exploreRow" stretch="1,1,1,1,1,1">
+                            <property name="spacing">
+                              <number>14</number>
+                            </property>
+                            <item>
+                              <widget class="QFrame" name="exploreCard0">
+                                <layout class="QVBoxLayout" name="exploreLayout0">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>2</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="exploreTitle0">
+                                      <property name="text">
+                                        <string>3D viewport</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="exploreDescription0">
+                                      <property name="text">
+                                        <string>Inspect your design in the workspace.</string>
+                                      </property>
+                                      <property name="wordWrap">
+                                        <bool>true</bool>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="exploreCard1">
+                                <layout class="QVBoxLayout" name="exploreLayout1">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>2</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="exploreTitle1">
+                                      <property name="text">
+                                        <string>Sketch tools</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="exploreDescription1">
+                                      <property name="text">
+                                        <string>Create and edit 2D profiles.</string>
+                                      </property>
+                                      <property name="wordWrap">
+                                        <bool>true</bool>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="exploreCard2">
+                                <layout class="QVBoxLayout" name="exploreLayout2">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>2</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="exploreTitle2">
+                                      <property name="text">
+                                        <string>Design history</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="exploreDescription2">
+                                      <property name="text">
+                                        <string>Review feature steps on the timeline.</string>
+                                      </property>
+                                      <property name="wordWrap">
+                                        <bool>true</bool>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="exploreCard3">
+                                <layout class="QVBoxLayout" name="exploreLayout3">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>2</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="exploreTitle3">
+                                      <property name="text">
+                                        <string>Scene browser</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="exploreDescription3">
+                                      <property name="text">
+                                        <string>Navigate bodies and components.</string>
+                                      </property>
+                                      <property name="wordWrap">
+                                        <bool>true</bool>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="exploreCard4">
+                                <layout class="QVBoxLayout" name="exploreLayout4">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>2</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="exploreTitle4">
+                                      <property name="text">
+                                        <string>Properties</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="exploreDescription4">
+                                      <property name="text">
+                                        <string>Adjust settings for a selection.</string>
+                                      </property>
+                                      <property name="wordWrap">
+                                        <bool>true</bool>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="exploreCard5">
+                                <layout class="QVBoxLayout" name="exploreLayout5">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>2</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="exploreTitle5">
+                                      <property name="text">
+                                        <string>View controls</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="exploreDescription5">
+                                      <property name="text">
+                                        <string>Change orientation and camera view.</string>
+                                      </property>
+                                      <property name="wordWrap">
+                                        <bool>true</bool>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                </layout>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <customwidgets>
+    <customwidget>
+      <class>ncad::HomeBannerWidget</class>
+      <extends>QWidget</extends>
+      <header>ui/home/HomeBannerWidget.h</header>
+      <container>1</container>
+    </customwidget>
+  </customwidgets>
+  <resources>
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
+  <connections />
+  <buttongroups>
+    <buttongroup name="viewGroup" />
+  </buttongroups>
+</ui>

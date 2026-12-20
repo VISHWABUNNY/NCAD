@@ -3,144 +3,541 @@
   <class>CommandPopupBody</class>
   <widget class="QWidget" name="CommandPopupBody">
     <property name="geometry">
-      <rect><x>0</x><y>0</y><width>264</width><height>320</height></rect>
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>264</width>
+        <height>320</height>
+      </rect>
     </property>
     <layout class="QVBoxLayout" name="rootLayout">
-      <property name="leftMargin"><number>0</number></property>
-      <property name="rightMargin"><number>0</number></property>
-      <property name="topMargin"><number>0</number></property>
-      <property name="bottomMargin"><number>0</number></property>
-      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin">
+        <number>0</number>
+      </property>
+      <property name="rightMargin">
+        <number>0</number>
+      </property>
+      <property name="topMargin">
+        <number>0</number>
+      </property>
+      <property name="bottomMargin">
+        <number>0</number>
+      </property>
+      <property name="spacing">
+        <number>0</number>
+      </property>
       <item>
         <widget class="QLabel" name="pathLabel">
-          <property name="text"><string>SOLID / CREATE</string></property>
-          <property name="wordWrap"><bool>true</bool></property>
-          <property name="styleSheet"><string>color:#8c95a6;font:9px "Segoe UI";padding:3px 10px 2px 10px;background:rgba(36,41,49,180);border-bottom:1px solid rgba(70,78,92,160);</string></property>
+          <property name="text">
+            <string>SOLID / CREATE</string>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+          <property name="styleSheet">
+            <string>color:#8c95a6;font:9px "Segoe UI";padding:3px 10px 2px 10px;background:rgba(36,41,49,180);border-bottom:1px solid rgba(70,78,92,160);</string>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QLabel" name="availabilityBanner">
-          <property name="text"><string/></property>
-          <property name="wordWrap"><bool>true</bool></property>
-          <property name="styleSheet"><string>color:#e8c16c;font:9px "Segoe UI";padding:3px 10px;background:rgba(82,64,28,150);border-bottom:1px solid rgba(138,108,46,160);</string></property>
+          <property name="text">
+            <string />
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+          <property name="styleSheet">
+            <string>color:#e8c16c;font:9px "Segoe UI";padding:3px 10px;background:rgba(82,64,28,150);border-bottom:1px solid rgba(138,108,46,160);</string>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QPushButton" name="inputsHeader">
-          <property name="text"><string>Inputs</string></property>
-          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
-          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+          <property name="text">
+            <string>Inputs</string>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="paletteSectionHeader" stdset="0">
+            <bool>true</bool>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/browser_chevronDown.png</normaloff>
+              <activeoff>:/ui-art/browser_chevronDown_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>10</width>
+              <height>10</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QWidget" name="inputsContent" native="true">
           <layout class="QVBoxLayout" name="inputsLayout">
-            <property name="leftMargin"><number>10</number></property>
-            <property name="rightMargin"><number>10</number></property>
-            <property name="topMargin"><number>2</number></property>
-            <property name="bottomMargin"><number>6</number></property>
-            <property name="spacing"><number>4</number></property>
+            <property name="leftMargin">
+              <number>10</number>
+            </property>
+            <property name="rightMargin">
+              <number>10</number>
+            </property>
+            <property name="topMargin">
+              <number>2</number>
+            </property>
+            <property name="bottomMargin">
+              <number>6</number>
+            </property>
+            <property name="spacing">
+              <number>4</number>
+            </property>
             <item>
               <widget class="QLabel" name="contextLabel">
-                <property name="text"><string>Active: Drive Assembly v3</string></property>
-                <property name="styleSheet"><string>color:#9aa3b2;font:10px "Segoe UI";</string></property>
+                <property name="text">
+                  <string>Active: Drive Assembly v3</string>
+                </property>
+                <property name="styleSheet">
+                  <string>color:#9aa3b2;font:10px "Segoe UI";</string>
+                </property>
               </widget>
             </item>
             <item>
               <widget class="QWidget" name="dynamicFieldsHost" native="true">
                 <layout class="QVBoxLayout" name="dynamicFieldsLayout">
-                  <property name="leftMargin"><number>0</number></property>
-                  <property name="rightMargin"><number>0</number></property>
-                  <property name="topMargin"><number>0</number></property>
-                  <property name="bottomMargin"><number>0</number></property>
-                  <property name="spacing"><number>4</number></property>
+                  <property name="leftMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="spacing">
+                    <number>4</number>
+                  </property>
                 </layout>
               </widget>
             </item>
           </layout>
+          <property name="initiallyExpanded" stdset="0">
+            <bool>true</bool>
+          </property>
         </widget>
       </item>
-      <item><widget class="QFrame" name="divAdv"><property name="paletteDivider" stdset="0"><bool>true</bool></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property></widget></item>
+      <item>
+        <widget class="QFrame" name="divAdv">
+          <property name="paletteDivider" stdset="0">
+            <bool>true</bool>
+          </property>
+          <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+          </property>
+        </widget>
+      </item>
       <item>
         <widget class="QPushButton" name="advancedHeader">
-          <property name="text"><string>Advanced Settings</string></property>
-          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
-          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+          <property name="text">
+            <string>Advanced Settings</string>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="paletteSectionHeader" stdset="0">
+            <bool>true</bool>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/browser_chevronRight.png</normaloff>
+              <activeoff>:/ui-art/browser_chevronRight_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>10</width>
+              <height>10</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QWidget" name="advancedContent" native="true">
           <layout class="QFormLayout" name="advancedForm">
-            <property name="leftMargin"><number>10</number></property>
-            <property name="rightMargin"><number>10</number></property>
-            <property name="topMargin"><number>2</number></property>
-            <property name="bottomMargin"><number>6</number></property>
-            <property name="horizontalSpacing"><number>8</number></property>
-            <property name="verticalSpacing"><number>4</number></property>
-            <item row="0" column="0"><widget class="QLabel" name="tolLbl"><property name="text"><string>Tolerance</string></property></widget></item>
-            <item row="0" column="1"><widget class="QDoubleSpinBox" name="toleranceSpin"><property name="decimals"><number>4</number></property><property name="minimum"><double>0.0001</double></property><property name="maximum"><double>10</double></property><property name="value"><double>0.01</double></property><property name="suffix"><string> mm</string></property></widget></item>
-            <item row="1" column="0"><widget class="QLabel" name="contLbl"><property name="text"><string>Continuity</string></property></widget></item>
-            <item row="1" column="1">
-              <widget class="QComboBox" name="continuityCombo">
-                <item><property name="text"><string>G0 Position</string></property></item>
-                <item><property name="text"><string>G1 Tangent</string></property></item>
-                <item><property name="text"><string>G2 Curvature</string></property></item>
+            <property name="leftMargin">
+              <number>10</number>
+            </property>
+            <property name="rightMargin">
+              <number>10</number>
+            </property>
+            <property name="topMargin">
+              <number>2</number>
+            </property>
+            <property name="bottomMargin">
+              <number>6</number>
+            </property>
+            <property name="horizontalSpacing">
+              <number>8</number>
+            </property>
+            <property name="verticalSpacing">
+              <number>4</number>
+            </property>
+            <item row="0" column="0">
+              <widget class="QLabel" name="tolLbl">
+                <property name="text">
+                  <string>Tolerance</string>
+                </property>
               </widget>
             </item>
-            <item row="2" column="0"><widget class="QLabel" name="nameLbl"><property name="text"><string>Result Name</string></property></widget></item>
-            <item row="2" column="1"><widget class="QLineEdit" name="resultNameEdit"><property name="placeholderText"><string>Auto</string></property></widget></item>
+            <item row="0" column="1">
+              <widget class="QDoubleSpinBox" name="toleranceSpin">
+                <property name="decimals">
+                  <number>4</number>
+                </property>
+                <property name="minimum">
+                  <double>0.0001</double>
+                </property>
+                <property name="maximum">
+                  <double>10</double>
+                </property>
+                <property name="value">
+                  <double>0.01</double>
+                </property>
+                <property name="suffix">
+                  <string> mm</string>
+                </property>
+              </widget>
+            </item>
+            <item row="1" column="0">
+              <widget class="QLabel" name="contLbl">
+                <property name="text">
+                  <string>Continuity</string>
+                </property>
+              </widget>
+            </item>
+            <item row="1" column="1">
+              <widget class="QComboBox" name="continuityCombo">
+                <item>
+                  <property name="text">
+                    <string>G0 Position</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>G1 Tangent</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>G2 Curvature</string>
+                  </property>
+                </item>
+              </widget>
+            </item>
+            <item row="2" column="0">
+              <widget class="QLabel" name="nameLbl">
+                <property name="text">
+                  <string>Result Name</string>
+                </property>
+              </widget>
+            </item>
+            <item row="2" column="1">
+              <widget class="QLineEdit" name="resultNameEdit">
+                <property name="placeholderText">
+                  <string>Auto</string>
+                </property>
+              </widget>
+            </item>
           </layout>
+          <property name="initiallyExpanded" stdset="0">
+            <bool>false</bool>
+          </property>
         </widget>
       </item>
-      <item><widget class="QFrame" name="divRes"><property name="paletteDivider" stdset="0"><bool>true</bool></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property></widget></item>
+      <item>
+        <widget class="QFrame" name="divRes">
+          <property name="paletteDivider" stdset="0">
+            <bool>true</bool>
+          </property>
+          <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+          </property>
+        </widget>
+      </item>
       <item>
         <widget class="QPushButton" name="resultHeader">
-          <property name="text"><string>Result &amp; Preview</string></property>
-          <property name="minimumSize"><size><width>0</width><height>22</height></size></property>
-          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+          <property name="text">
+            <string>Result &amp; Preview</string>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>22</height>
+            </size>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="paletteSectionHeader" stdset="0">
+            <bool>true</bool>
+          </property>
+          <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="icon">
+            <iconset resource="../../../resources/ui_art.qrc">
+              <normaloff>:/ui-art/browser_chevronDown.png</normaloff>
+              <activeoff>:/ui-art/browser_chevronDown_hover.png</activeoff>
+            </iconset>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>10</width>
+              <height>10</height>
+            </size>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QWidget" name="resultContent" native="true">
           <layout class="QFormLayout" name="resultForm">
-            <property name="leftMargin"><number>10</number></property>
-            <property name="rightMargin"><number>10</number></property>
-            <property name="topMargin"><number>2</number></property>
-            <property name="bottomMargin"><number>6</number></property>
-            <property name="horizontalSpacing"><number>8</number></property>
-            <property name="verticalSpacing"><number>4</number></property>
-            <item row="0" column="0"><widget class="QLabel" name="opLbl"><property name="text"><string>Output Target</string></property></widget></item>
-            <item row="0" column="1">
-              <widget class="QComboBox" name="operationCombo">
-                <item><property name="text"><string>New Body</string></property></item>
-                <item><property name="text"><string>New Component</string></property></item>
-                <item><property name="text"><string>Join</string></property></item>
-                <item><property name="text"><string>Cut</string></property></item>
-                <item><property name="text"><string>Intersect</string></property></item>
-                <item><property name="text"><string>Surface body</string></property></item>
-                <item><property name="text"><string>Mesh body</string></property></item>
-                <item><property name="text"><string>Reference object</string></property></item>
-                <item><property name="text"><string>Modify existing</string></property></item>
-                <item><property name="text"><string>Analysis object</string></property></item>
-                <item><property name="text"><string>File / report</string></property></item>
+            <property name="leftMargin">
+              <number>10</number>
+            </property>
+            <property name="rightMargin">
+              <number>10</number>
+            </property>
+            <property name="topMargin">
+              <number>2</number>
+            </property>
+            <property name="bottomMargin">
+              <number>6</number>
+            </property>
+            <property name="horizontalSpacing">
+              <number>8</number>
+            </property>
+            <property name="verticalSpacing">
+              <number>4</number>
+            </property>
+            <item row="0" column="0">
+              <widget class="QLabel" name="opLbl">
+                <property name="text">
+                  <string>Output Target</string>
+                </property>
               </widget>
             </item>
-            <item row="1" column="0"><widget class="QLabel" name="keepLbl"><property name="text"><string>Keep Tools</string></property></widget></item>
-            <item row="1" column="1"><widget class="QCheckBox" name="keepToolsCheck"/></item>
-            <item row="2" column="0"><widget class="QLabel" name="prevLbl"><property name="text"><string>Preview</string></property></widget></item>
-            <item row="2" column="1"><widget class="QCheckBox" name="previewCheck"><property name="checked"><bool>true</bool></property></widget></item>
+            <item row="0" column="1">
+              <widget class="QComboBox" name="operationCombo">
+                <item>
+                  <property name="text">
+                    <string>New Body</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>New Component</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>Join</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>Cut</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>Intersect</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>Surface body</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>Mesh body</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>Reference object</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>Modify existing</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>Analysis object</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>File / report</string>
+                  </property>
+                </item>
+              </widget>
+            </item>
+            <item row="1" column="0">
+              <widget class="QLabel" name="keepLbl">
+                <property name="text">
+                  <string>Keep Tools</string>
+                </property>
+              </widget>
+            </item>
+            <item row="1" column="1">
+              <widget class="QCheckBox" name="keepToolsCheck" />
+            </item>
+            <item row="2" column="0">
+              <widget class="QLabel" name="prevLbl">
+                <property name="text">
+                  <string>Preview</string>
+                </property>
+              </widget>
+            </item>
+            <item row="2" column="1">
+              <widget class="QCheckBox" name="previewCheck">
+                <property name="checked">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
           </layout>
+          <property name="initiallyExpanded" stdset="0">
+            <bool>true</bool>
+          </property>
         </widget>
       </item>
       <item>
         <widget class="QLabel" name="validationLabel">
-          <property name="text"><string>Ready — preview mode (backend kernel not connected)</string></property>
-          <property name="wordWrap"><bool>true</bool></property>
-          <property name="styleSheet"><string>color:#9aa8b8;font:9px "Segoe UI";padding:3px 10px 4px 10px;background:rgba(36,41,49,170);border-top:1px solid rgba(70,78,92,150);</string></property>
+          <property name="text">
+            <string>Ready — preview mode (backend kernel not connected)</string>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+          <property name="styleSheet">
+            <string>color:#9aa8b8;font:9px "Segoe UI";padding:3px 10px 4px 10px;background:rgba(36,41,49,170);border-top:1px solid rgba(70,78,92,150);</string>
+          </property>
         </widget>
       </item>
     </layout>
+    <property name="paletteWidth" stdset="0">
+      <number>268</number>
+    </property>
+    <widget class="QWidget" name="footerActions">
+      <property name="visible">
+        <bool>false</bool>
+      </property>
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>268</width>
+          <height>40</height>
+        </rect>
+      </property>
+      <layout class="QHBoxLayout" name="footerActionsLayout">
+        <property name="leftMargin">
+          <number>0</number>
+        </property>
+        <property name="topMargin">
+          <number>0</number>
+        </property>
+        <property name="rightMargin">
+          <number>0</number>
+        </property>
+        <property name="bottomMargin">
+          <number>0</number>
+        </property>
+        <property name="spacing">
+          <number>6</number>
+        </property>
+        <item>
+          <widget class="QPushButton" name="resetBtn">
+            <property name="text">
+              <string>Reset</string>
+            </property>
+            <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+          </widget>
+        </item>
+        <item>
+          <widget class="QPushButton" name="cancelBtn">
+            <property name="text">
+              <string>Cancel</string>
+            </property>
+            <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+          </widget>
+        </item>
+        <item>
+          <widget class="QPushButton" name="applyBtn">
+            <property name="text">
+              <string>Apply</string>
+            </property>
+            <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+          </widget>
+        </item>
+        <item>
+          <widget class="QPushButton" name="okBtn">
+            <property name="text">
+              <string>OK</string>
+            </property>
+            <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+            </property>
+          </widget>
+        </item>
+      </layout>
+    </widget>
   </widget>
-  <resources/>
-  <connections/>
+  <resources>
+    <include location="../../../resources/ui_art.qrc" />
+  </resources>
+  <connections />
 </ui>
