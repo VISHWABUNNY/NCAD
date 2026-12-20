@@ -21,7 +21,7 @@ public:
     [[nodiscard]] bool canRedo() const override;
 
     void switchDocument(const QString &documentIdOrName) override;
-    void createDocument() override;
+    void createDocument(const DocumentCreationOptions &options) override;
     void closeDocument(const QString &documentId) override;
     void saveDocument() override;
     void undo() override;

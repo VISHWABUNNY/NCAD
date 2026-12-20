@@ -23,11 +23,11 @@ HeaderController::HeaderController(QMainWindow *window,
     syncWindowTitle(m_documents->activeDocument());
     m_topBar->setUndoRedoEnabled(m_documents->canUndo(), m_documents->canRedo());
 
-    connect(m_topBar, &TopBarWidget::homeClicked, this, [this]() {
-        emit statusMessage(QStringLiteral("Home dashboard view (frontend placeholder)"));
-    });
+    connect(m_topBar, &TopBarWidget::homeClicked, this, &HeaderController::homeRequested);
     connect(m_topBar, &TopBarWidget::dataPanelToggled, this, &HeaderController::dataPanelVisibilityChanged);
-    connect(m_topBar, &TopBarWidget::newDocumentRequested, m_documents, &IDocumentService::createDocument);
+    connect(m_topBar, &TopBarWidget::newDocumentRequested, this, [this]() {
+        m_documents->createDocument({});
+    });
     connect(m_topBar, &TopBarWidget::openDocumentRequested, this, [this]() {
         emit statusMessage(QStringLiteral("Open document dialog (backend not connected)"));
     });

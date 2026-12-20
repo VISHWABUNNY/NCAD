@@ -3,6 +3,9 @@
 
 #include "ui/icons/BottomBarIcons.h"
 
+#include <QPainter>
+#include <QStyle>
+
 namespace ncad {
 
 TimelineWidget::TimelineWidget(QWidget *parent)
@@ -11,6 +14,7 @@ TimelineWidget::TimelineWidget(QWidget *parent)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
+    setMouseTracking(true);
 
     const QSize iconSz(13, 13);
     ui->firstButton->setIcon(bottom_icons::stepFirst());
@@ -38,6 +42,28 @@ TimelineWidget::TimelineWidget(QWidget *parent)
 
 TimelineWidget::~TimelineWidget() = default;
 
+void TimelineWidget::setCollapsed(bool collapsed)
+{
+    if (m_collapsed == collapsed) {
+        return;
+    }
+
+    m_collapsed = collapsed;
+    ui->firstButton->setVisible(!collapsed);
+    ui->previousButton->setVisible(!collapsed);
+    ui->playButton->setVisible(!collapsed);
+    ui->nextButton->setVisible(!collapsed);
+    ui->lastButton->setVisible(!collapsed);
+    ui->trackContainer->setVisible(!collapsed);
+    ui->settingsButton->setVisible(!collapsed);
+    setFixedHeight(collapsed ? 4 : 28);
+    setProperty("collapsed", collapsed);
+    style()->unpolish(this);
+    style()->polish(this);
+    update();
+    emit collapsedChanged(collapsed);
+}
+
 void TimelineWidget::setStep(int step, int stepCount)
 {
     ui->trackContainer->setRange(step, stepCount);
@@ -47,6 +73,20 @@ void TimelineWidget::setPlaying(bool playing)
 {
     ui->playButton->setIcon(playing ? bottom_icons::pause() : bottom_icons::play());
     ui->playButton->setToolTip(playing ? QStringLiteral("Pause") : QStringLiteral("Play"));
+}
+
+void TimelineWidget::paintEvent(QPaintEvent *event)
+{
+    QFrame::paintEvent(event);
+    if (!m_collapsed) {
+        return;
+    }
+
+    QPainter painter(this);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(QColor(144, 156, 174, 190));
+    painter.drawRoundedRect(QRectF((width() - 48) / 2.0, 0.5, 48, 3), 1.5, 1.5);
 }
 
 } // namespace ncad

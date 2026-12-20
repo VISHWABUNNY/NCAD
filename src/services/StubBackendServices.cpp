@@ -10,7 +10,8 @@ StubDocumentService::StubDocumentService(QObject *parent)
     : IDocumentService(parent)
 {
     m_documents = {
-        {QStringLiteral("doc-drive-v3"), QStringLiteral("Drive Assembly v3"), QStringLiteral("mm"), false}
+        {QStringLiteral("doc-drive-v3"), QStringLiteral("Drive Assembly v3"), QStringLiteral("mm"), false,
+         QStringLiteral("Assembly Design")}
     };
 }
 
@@ -48,17 +49,18 @@ void StubDocumentService::switchDocument(const QString &documentIdOrName)
     }
 }
 
-void StubDocumentService::createDocument()
+void StubDocumentService::createDocument(const DocumentCreationOptions &options)
 {
     const QString id = QStringLiteral("doc-untitled-%1").arg(m_untitledCounter);
     const QString name = QStringLiteral("Untitled %1").arg(m_untitledCounter);
     ++m_untitledCounter;
 
-    m_documents.append({id, name, QStringLiteral("mm"), false});
+    m_documents.append({id, name, options.units, false, options.designType});
     m_activeIndex = m_documents.size() - 1;
     emit documentsChanged(m_documents);
     emit activeDocumentChanged(m_documents[m_activeIndex]);
-    emit statusMessage(QStringLiteral("Opened %1 (frontend preview)").arg(name));
+    emit statusMessage(QStringLiteral("Opened %1 (%2, %3) (frontend preview)")
+                           .arg(name, options.designType, options.units));
 }
 
 void StubDocumentService::closeDocument(const QString &documentId)
@@ -81,7 +83,7 @@ void StubDocumentService::closeDocument(const QString &documentId)
         const QString id = QStringLiteral("doc-untitled-%1").arg(m_untitledCounter);
         const QString name = QStringLiteral("Untitled %1").arg(m_untitledCounter);
         ++m_untitledCounter;
-        m_documents.append({id, name, QStringLiteral("mm"), false});
+        m_documents.append({id, name, QStringLiteral("mm"), false, QStringLiteral("Part Design")});
         m_activeIndex = 0;
     } else if (m_activeIndex >= m_documents.size()) {
         m_activeIndex = m_documents.size() - 1;

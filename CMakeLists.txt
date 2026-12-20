@@ -24,6 +24,10 @@ qt_add_executable(NCAD
     src/ui/SplashScreen.h
     src/ui/SplashScreen.cpp
     src/ui/SplashScreen.ui
+    src/ui/home/HomeDashboardWidget.h
+    src/ui/home/HomeDashboardWidget.cpp
+    src/ui/home/NewDesignDialog.h
+    src/ui/home/NewDesignDialog.cpp
     src/ui/ViewportCanvasWidget.h
     src/ui/ViewportCanvasWidget.cpp
     src/ui/viewport/ViewCubeWidget.h

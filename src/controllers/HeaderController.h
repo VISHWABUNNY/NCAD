@@ -22,6 +22,7 @@ public:
 
 signals:
     void statusMessage(const QString &message);
+    void homeRequested();
     void dataPanelVisibilityChanged(bool visible);
     void preferencesRequested();
 

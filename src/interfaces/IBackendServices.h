@@ -21,7 +21,7 @@ public:
     [[nodiscard]] virtual bool canRedo() const = 0;
 
     virtual void switchDocument(const QString &documentIdOrName) = 0;
-    virtual void createDocument() = 0;
+    virtual void createDocument(const DocumentCreationOptions &options) = 0;
     virtual void closeDocument(const QString &documentId) = 0;
     virtual void saveDocument() = 0;
     virtual void undo() = 0;

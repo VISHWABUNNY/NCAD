@@ -24,35 +24,36 @@
     </property>
     <property name="styleSheet">
       <string>
-#ViewportNavBar {
+QFrame {
     background: rgba(45, 50, 60, 236);
     border: 1px solid rgba(78, 86, 102, 225);
-    border-radius: 3px;
+    border-radius: 7px;
 }
-#ViewportNavBar QToolButton {
+QToolButton {
     background: transparent;
     border: 1px solid transparent;
     border-radius: 2px;
     padding: 2px 4px;
 }
-#ViewportNavBar QToolButton:hover {
+QToolButton:hover {
     background: rgba(255, 255, 255, 22);
 }
-#ViewportNavBar QToolButton:checked {
-    background: rgba(68, 108, 140, 145);
-    border-color: rgba(112, 168, 212, 190);
+QToolButton:checked {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 2px solid rgba(112, 168, 212, 190);
 }
-#ViewportNavBar QToolButton::menu-button {
+QToolButton::menu-button {
     width: 11px;
     border: none;
     background: transparent;
 }
-#ViewportNavBar QToolButton::menu-button:hover {
+QToolButton::menu-button:hover {
     background: rgba(255, 255, 255, 18);
     border-top-right-radius: 2px;
     border-bottom-right-radius: 2px;
 }
-#ViewportNavBar QToolButton::menu-indicator {
+QToolButton::menu-indicator {
     image: url(:/brand/chevron_down.png);
     width: 8px;
     height: 8px;
@@ -60,7 +61,7 @@
     subcontrol-position: center right;
     right: 2px;
 }
-#ViewportNavBar QToolButton::menu-arrow {
+QToolButton::menu-arrow {
     image: url(:/brand/chevron_down.png);
     width: 8px;
     height: 8px;

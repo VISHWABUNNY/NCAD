@@ -3,6 +3,7 @@
 #include "interfaces/IBackendServices.h"
 #include "ui/ViewportCanvasWidget.h"
 #include "ui/bottombar/CommentsBarWidget.h"
+#include "ui/bottombar/TimelineWidget.h"
 #include "ui/bottombar/ViewportNavBar.h"
 #include "ui/contextmenu/ContextMenuFactory.h"
 #include "ui/palette/CommandPalettePopup.h"
@@ -263,6 +264,9 @@ void ViewportController::setupBottomOverlays()
 
     m_navBar = m_ui->navBar;
     m_navBar->setActiveToolId(m_commands->activeToolId());
+    connect(m_ui->timeline, &TimelineWidget::collapsedChanged, this, [this](bool) {
+        layoutBottomOverlays();
+    });
     connect(m_navBar, &ViewportNavBar::toolSelected, m_commands, &ICommandService::setActiveTool);
     connect(m_navBar, &ViewportNavBar::fitRequested, m_viewport, &IViewportService::fitToView);
     connect(m_navBar, &ViewportNavBar::lookAtRequested, this, [this]() {
@@ -277,13 +281,22 @@ void ViewportController::layoutBottomOverlays()
 {
     const int w = m_ui->viewportHost->width();
     const int h = m_ui->viewportHost->height();
+    const int timelineHeight = m_ui->timeline->height();
+    const int timelineInset = 8;
+
+    m_ui->viewportOverlayLayout->setContentsMargins(8, 8, 10, timelineHeight + timelineInset + 8);
+    m_ui->timeline->setGeometry(timelineInset,
+                                qMax(0, m_canvas->height() - timelineHeight - timelineInset),
+                                qMax(0, m_canvas->width() - timelineInset * 2), timelineHeight);
+    m_ui->timeline->raise();
 
     if (m_commentsBar) {
-        m_commentsBar->move(8, qMax(8, h - m_commentsBar->height() - 8));
+        m_commentsBar->move(8, qMax(8, h - timelineHeight - timelineInset - m_commentsBar->height() - 8));
         m_commentsBar->raise();
     }
     if (m_navBar) {
-        m_navBar->move(qMax(8, (w - m_navBar->width()) / 2), qMax(8, h - m_navBar->height() - 6));
+        m_navBar->move(qMax(8, (w - m_navBar->width()) / 2),
+                       qMax(8, h - timelineHeight - timelineInset - m_navBar->height() - 6));
         m_navBar->raise();
     }
 }

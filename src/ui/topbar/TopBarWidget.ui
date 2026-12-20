@@ -24,12 +24,12 @@
     </property>
     <property name="styleSheet">
       <string>
-#TopBarWidget {
+#topBar {
     background: #1b1d21;
     border: 1px solid #2e3138;
     border-radius: 7px;
 }
-#TopBarWidget QToolButton {
+#topBar QToolButton {
     background: transparent;
     border: none;
     border-radius: 4px;
@@ -37,21 +37,21 @@
     color: #c8c8d0;
     font: 11px "Segoe UI";
 }
-#TopBarWidget QToolButton:hover {
+#topBar QToolButton:hover {
     background: #2c2f36;
     color: #ffffff;
 }
-#TopBarWidget QToolButton:pressed {
+#topBar QToolButton:pressed {
     background: #363a43;
 }
-#TopBarWidget QToolButton:checked {
+#topBar QToolButton:checked {
     background: #2f333c;
     color: #ffffff;
 }
-#TopBarWidget QToolButton:disabled {
+#topBar QToolButton:disabled {
     color: #565860;
 }
-#TopBarWidget QToolButton::menu-indicator {
+#topBar QToolButton::menu-indicator {
     image: url(:/brand/chevron_down.png);
     width: 8px;
     height: 8px;
@@ -59,12 +59,12 @@
     subcontrol-position: center right;
     right: 3px;
 }
-#TopBarWidget QToolButton::menu-button {
+#topBar QToolButton::menu-button {
     width: 10px;
     border: none;
     background: transparent;
 }
-#TopBarWidget QToolButton::menu-arrow {
+#topBar QToolButton::menu-arrow {
     image: url(:/brand/chevron_down.png);
     width: 8px;
     height: 8px;
@@ -111,15 +111,15 @@ QWidget[class="docTab"][active="true"] {
     font: 600 11px "Segoe UI";
     color: #d4d6de;
 }
-#TopBarWidget #jobsButton::menu-indicator,
-#TopBarWidget #notificationsButton::menu-indicator,
-#TopBarWidget #avatarButton::menu-indicator {
+#topBar #jobsButton::menu-indicator,
+#topBar #notificationsButton::menu-indicator,
+#topBar #avatarButton::menu-indicator {
     image: none;
     width: 0px;
     height: 0px;
     border: none;
 }
-#TopBarWidget #avatarButton {
+#topBar #avatarButton {
     background-color: #6b2fb3;
     color: #ffffff;
     border: none;
@@ -128,10 +128,10 @@ QWidget[class="docTab"][active="true"] {
     padding: 0px;
     margin: 0px;
 }
-#TopBarWidget #avatarButton:hover {
+#topBar #avatarButton:hover {
     background-color: #7c3ec6;
 }
-#TopBarWidget #avatarButton:pressed {
+#topBar #avatarButton:pressed {
     background-color: #5b2699;
 }
 #logoMark {

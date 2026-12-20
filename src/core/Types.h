@@ -129,6 +129,12 @@ struct DocumentInfo {
     QString name;
     QString units = QStringLiteral("mm");
     bool dirty = false;
+    QString designType = QStringLiteral("Part Design");
+};
+
+struct DocumentCreationOptions {
+    QString designType = QStringLiteral("Part Design");
+    QString units = QStringLiteral("mm");
 };
 
 } // namespace ncad
