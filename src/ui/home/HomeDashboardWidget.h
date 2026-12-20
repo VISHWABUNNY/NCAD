@@ -28,6 +28,7 @@ signals:
     void newDesignRequested();
     void newAssemblyRequested();
     void openDesignRequested();
+    void importDesignRequested();
     void refreshRequested();
     void documentRequested(const QString &documentId);
 

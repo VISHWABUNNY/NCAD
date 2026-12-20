@@ -151,6 +151,14 @@ void BrowserWidget::setBodies(const QStringList &bodyNames, const QString &selec
     rebuildRows();
 }
 
+void BrowserWidget::setBodyVisibilities(const QHash<QString, bool> &visibilities)
+{
+    m_bodyVisibilities=visibilities;
+    m_componentVisible=false;
+    for(bool visible:visibilities)if(visible)m_componentVisible=true;
+    rebuildRows();
+}
+
 void BrowserWidget::setSelectedBody(const QString &bodyName)
 {
     if (m_selectedBody == bodyName) {
@@ -372,8 +380,7 @@ void BrowserWidget::rebuildRows()
         false,
         [this]() { toggleExpanded(QStringLiteral("component")); },
         [this]() {
-            m_componentVisible = !m_componentVisible;
-            rebuildRows();
+            emit allBodiesVisibilityToggled(!m_componentVisible);
         },
         [this]() { toggleExpanded(QStringLiteral("component")); },
         nullptr,
@@ -384,11 +391,11 @@ void BrowserWidget::rebuildRows()
             addRow({
                 32, false, body == m_selectedBody,
                 false, false,
-                true, m_componentVisible,
+                true, m_bodyVisibilities.value(body, true),
                 browser_icons::bodyCube(),
                 body,
                 false, nullptr,
-                [this, body]() { emit statusHint(QStringLiteral("Toggle visibility: %1 (stub)").arg(body)); },
+                [this, body]() { emit bodyVisibilityToggled(body, !m_bodyVisibilities.value(body, true)); },
                 [this, body]() { emit bodySelected(body); },
                 nullptr,
                 [this, body](const QPoint &gp) {

@@ -130,8 +130,14 @@ struct DocumentInfo {
     QString units = QStringLiteral("mm");
     bool dirty = false;
     QString designType = QStringLiteral("Part Design");
+    QString filePath;  // native project destination, not the source interchange file
 
     bool operator==(const DocumentInfo &other) const = default;
+};
+
+struct FileResult {
+    bool ok = false;
+    QString error;
 };
 
 struct DocumentCreationOptions {

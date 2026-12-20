@@ -11,6 +11,7 @@
 #include "ui/home/NewDesignDialog.h"
 
 #include <QStackedWidget>
+#include <QCloseEvent>
 #include <type_traits>
 
 MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
@@ -104,9 +105,9 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
                 }
             });
     connect(homePage, &ncad::HomeDashboardWidget::refreshRequested, this, updateHomeDocuments);
-    connect(homePage, &ncad::HomeDashboardWidget::openDesignRequested, this, [homePage]() {
-        homePage->setStatusMessage(QStringLiteral("Open Design will be available when the CAD file backend is connected."));
-    });
+    connect(homePage, &ncad::HomeDashboardWidget::openDesignRequested, m_headerController, &ncad::HeaderController::openDesign);
+    connect(homePage, &ncad::HomeDashboardWidget::importDesignRequested, m_headerController, &ncad::HeaderController::importDesign);
+    connect(m_headerController, &ncad::HeaderController::fileDocumentReady, this, [showWorkspace]() { showWorkspace(); });
 
     // Preferences and command search are currently viewport overlays.
     // Make the workspace visible before opening them instead of mounting
@@ -159,3 +160,12 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
 }
 
 MainWindow::~MainWindow() = default;
+
+void MainWindow::closeEvent(QCloseEvent *event)
+{
+    if (m_headerController && !m_headerController->confirmCloseAll()) {
+        event->ignore();
+        return;
+    }
+    QMainWindow::closeEvent(event);
+}

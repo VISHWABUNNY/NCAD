@@ -54,6 +54,7 @@ HomeDashboardWidget::HomeDashboardWidget(QWidget *parent)
     connect(form.workspaceAction, &QPushButton::clicked, this, &HomeDashboardWidget::newDesignRequested);
     connect(form.assemblyAction, &QPushButton::clicked, this, &HomeDashboardWidget::newAssemblyRequested);
     connect(form.openAction, &QPushButton::clicked, this, &HomeDashboardWidget::openDesignRequested);
+    connect(form.uploadAction, &QPushButton::clicked, this, &HomeDashboardWidget::importDesignRequested);
     connect(form.projectsButton, &QPushButton::clicked, this, [this]() {
         setStatusMessage(QStringLiteral("Project storage is not connected in this preview."));
     });
@@ -122,7 +123,7 @@ void HomeDashboardWidget::setRecentDocuments(const QVector<DocumentInfo> &docume
         nameItem->setData(Qt::UserRole, document.id);
         m_recentTable->setItem(row, 0, nameItem);
         m_recentTable->setItem(row, 1, new QTableWidgetItem(document.designType));
-        m_recentTable->setItem(row, 2, new QTableWidgetItem(QStringLiteral("Current session")));
+        m_recentTable->setItem(row, 2, new QTableWidgetItem(document.filePath.isEmpty() ? QStringLiteral("Unsaved project") : document.filePath));
         m_recentTable->setItem(row, 3, new QTableWidgetItem(document.units));
         m_recentTable->setItem(row, 4, new QTableWidgetItem(status));
 
@@ -131,7 +132,7 @@ void HomeDashboardWidget::setRecentDocuments(const QVector<DocumentInfo> &docume
         gridItem->setData(Qt::UserRole + 1,
                           QStringLiteral("%1 %2 %3 %4 %5")
                               .arg(document.name, document.designType, document.units,
-                                   QStringLiteral("Current session"), status));
+                                   document.filePath.isEmpty() ? QStringLiteral("Unsaved project") : document.filePath, status));
         gridItem->setData(Qt::UserRole + 2, status);
         gridItem->setToolTip(QStringLiteral("%1\n%2 | %3").arg(document.name, document.designType, document.units));
         m_recentGrid->addItem(gridItem);

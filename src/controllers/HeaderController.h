@@ -21,6 +21,9 @@ public:
                      QObject *parent = nullptr);
 
     void setHomeActive(bool active);
+    void openDesign();
+    void importDesign();
+    bool confirmCloseAll();
 
 signals:
     void statusMessage(const QString &message);
@@ -29,9 +32,14 @@ signals:
     void documentRequested(const QString &documentId);
     void dataPanelVisibilityChanged(bool visible);
     void preferencesRequested();
+    void fileDocumentReady();
 
 private:
     void showAboutDialog();
+    bool saveActive(bool choosePath);
+    void exportActive();
+    bool confirmCloseDocument(const QString &id);
+    void showFileError(const QString &message);
     void syncDocuments();
     void syncWindowTitle(const DocumentInfo &doc);
 

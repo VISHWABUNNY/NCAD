@@ -751,13 +751,13 @@ QLabel#exploreDescription0, QLabel#exploreDescription1, QLabel#exploreDescriptio
                             <item>
                               <widget class="QPushButton" name="uploadAction">
                                 <property name="text">
-                                  <string>Upload</string>
+                                  <string>Import</string>
                                 </property>
                                 <property name="enabled">
-                                  <bool>false</bool>
+                                  <bool>true</bool>
                                 </property>
                                 <property name="toolTip">
-                                  <string>File storage is not connected in this preview.</string>
+                                  <string>Import CAD geometry into the current design.</string>
                                 </property>
                               </widget>
                             </item>

@@ -5,6 +5,7 @@
 
 #include <QMainWindow>
 #include <memory>
+class QCloseEvent;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -30,6 +31,9 @@ class MainWindow : public QMainWindow {
 public:
     explicit MainWindow(const ncad::BackendServices &services, QWidget *parent = nullptr);
     ~MainWindow() override;
+
+protected:
+    void closeEvent(QCloseEvent *event) override;
 
 private:
     std::unique_ptr<Ui::NCAD> ui;

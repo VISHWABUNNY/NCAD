@@ -3,8 +3,13 @@
 
 #include "interfaces/IBackendServices.h"
 #include "ui/topbar/TopBarWidget.h"
+#include "backend/occt/CadExchange.h"
 
 #include <QDialog>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QMessageBox>
+#include <QDir>
 #include <QMainWindow>
 #include <QPixmap>
 
@@ -26,22 +31,15 @@ HeaderController::HeaderController(QMainWindow *window,
     connect(m_topBar, &TopBarWidget::homeClicked, this, &HeaderController::homeRequested);
     connect(m_topBar, &TopBarWidget::dataPanelToggled, this, &HeaderController::dataPanelVisibilityChanged);
     connect(m_topBar, &TopBarWidget::newDocumentRequested, this, &HeaderController::newDesignRequested);
-    connect(m_topBar, &TopBarWidget::openDocumentRequested, this, [this]() {
-        emit statusMessage(QStringLiteral("Open Design will be available when the CAD file backend is connected."));
-    });
-    connect(m_topBar, &TopBarWidget::saveRequested, this, [this]() {
-        if (!m_documents->activeDocument().id.isEmpty()) {
-            m_documents->saveDocument();
-        }
-    });
-    connect(m_topBar, &TopBarWidget::saveAsRequested, this, [this]() {
-        emit statusMessage(QStringLiteral("Save As requested (backend not connected)"));
-    });
-    connect(m_topBar, &TopBarWidget::exportRequested, this, [this]() {
-        emit statusMessage(QStringLiteral("Export requested (backend not connected)"));
-    });
+    connect(m_topBar, &TopBarWidget::openDocumentRequested, this, &HeaderController::openDesign);
+    connect(m_topBar, &TopBarWidget::importDocumentRequested, this, &HeaderController::importDesign);
+    connect(m_topBar, &TopBarWidget::saveRequested, this, [this]() { saveActive(false); });
+    connect(m_topBar, &TopBarWidget::saveAsRequested, this, [this]() { saveActive(true); });
+    connect(m_topBar, &TopBarWidget::exportRequested, this, &HeaderController::exportActive);
     connect(m_topBar, &TopBarWidget::documentActivated, this, &HeaderController::documentRequested);
-    connect(m_topBar, &TopBarWidget::closeDocumentRequested, m_documents, &IDocumentService::closeDocument);
+    connect(m_topBar, &TopBarWidget::closeDocumentRequested, this, [this](const QString &id) {
+        if (confirmCloseDocument(id)) m_documents->closeDocument(id);
+    });
     connect(m_topBar, &TopBarWidget::undoRequested, m_documents, &IDocumentService::undo);
     connect(m_topBar, &TopBarWidget::redoRequested, m_documents, &IDocumentService::redo);
     connect(m_topBar, &TopBarWidget::syncClicked, this, [this]() {
@@ -69,6 +67,85 @@ HeaderController::HeaderController(QMainWindow *window,
         syncWindowTitle(doc);
     });
     connect(m_documents, &IDocumentService::undoRedoStateChanged, m_topBar, &TopBarWidget::setUndoRedoEnabled);
+}
+
+void HeaderController::showFileError(const QString &message)
+{
+    emit statusMessage(message);
+    QMessageBox::warning(m_window, QStringLiteral("NCAD file operation"), message);
+}
+void HeaderController::openDesign()
+{
+    const QString path = QFileDialog::getOpenFileName(m_window, QStringLiteral("Open CAD design"), {}, cad::inputFilter());
+    if (path.isEmpty()) return;
+    const auto result = m_documents->openFile(path);
+    if (!result.ok) showFileError(result.error);
+    else emit fileDocumentReady();
+}
+void HeaderController::importDesign()
+{
+    QString filters=cad::inputFilter();
+    filters.replace(QStringLiteral("*.ncad "), QString());
+    filters.replace(QStringLiteral("NCAD project (*.ncad);;"), QString());
+    const QString path=QFileDialog::getOpenFileName(m_window,QStringLiteral("Import CAD geometry"),{},filters);
+    if(path.isEmpty()) return;
+    const auto result=m_documents->importFile(path);
+    if(!result.ok) showFileError(result.error);
+    else emit fileDocumentReady();
+}
+bool HeaderController::saveActive(bool choosePath)
+{
+    const auto doc=m_documents->activeDocument();
+    if(doc.id.isEmpty()) return false;
+    QString path=doc.filePath;
+    if(choosePath||path.isEmpty()) {
+        const QString suggested=path.isEmpty()?QDir::home().filePath(doc.name+QStringLiteral(".ncad")):path;
+        path=QFileDialog::getSaveFileName(m_window,QStringLiteral("Save NCAD project"),suggested,cad::nativeFilter(),nullptr,QFileDialog::DontConfirmOverwrite);
+        if(path.isEmpty()) return false;
+        if(QFileInfo(path).suffix().isEmpty()) path+=QStringLiteral(".ncad");
+        if(QFileInfo::exists(path)&&QMessageBox::question(m_window,QStringLiteral("Replace project"),
+              QStringLiteral("Replace the existing file?\n%1").arg(path),QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes) return false;
+    }
+    const auto result=m_documents->saveAs(path);
+    if(!result.ok) showFileError(result.error);
+    return result.ok;
+}
+void HeaderController::exportActive()
+{
+    const auto doc=m_documents->activeDocument(); if(doc.id.isEmpty()) return;
+    QString selected;
+    const QString suggested=doc.filePath.isEmpty()?QDir::home().filePath(doc.name):QFileInfo(doc.filePath).absolutePath()+QStringLiteral("/")+doc.name;
+    QString path=QFileDialog::getSaveFileName(m_window,QStringLiteral("Export CAD geometry"),suggested,cad::outputFilter(),&selected,QFileDialog::DontConfirmOverwrite);
+    if(path.isEmpty()) return;
+    if(QFileInfo(path).suffix().isEmpty()) path+=QStringLiteral(".")+cad::extensionForFilter(selected);
+    if(QFileInfo::exists(path)&&QMessageBox::question(m_window,QStringLiteral("Replace export"),
+        QStringLiteral("Replace the existing file?\n%1").arg(path),QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes) return;
+    if(QFileInfo(path).suffix().compare(QStringLiteral("dxf"),Qt::CaseInsensitive)==0 &&
+       QMessageBox::question(m_window,QStringLiteral("DXF wireframe export"),
+         QStringLiteral("DXF export writes edges and points, not solids or feature history. Curves are approximated by line segments. Continue?"),
+         QMessageBox::Yes|QMessageBox::No,QMessageBox::No)!=QMessageBox::Yes) return;
+    const auto result=m_documents->exportFile(path);
+    if(!result.ok) showFileError(result.error);
+}
+bool HeaderController::confirmCloseDocument(const QString &id)
+{
+    for(const auto &doc:m_documents->openDocuments()) if(doc.id==id&&doc.dirty) {
+        const auto choice=QMessageBox::warning(m_window,QStringLiteral("Unsaved design"),
+            QStringLiteral("Save changes to %1?").arg(doc.name),QMessageBox::Save|QMessageBox::Discard|QMessageBox::Cancel,QMessageBox::Save);
+        if(choice==QMessageBox::Cancel) return false;
+        if(choice==QMessageBox::Discard) return true;
+        const QString previous=m_documents->activeDocument().id;
+        m_documents->switchDocument(id);
+        const bool saved=saveActive(false);
+        if(previous!=id&&!previous.isEmpty())m_documents->switchDocument(previous);
+        return saved;
+    }
+    return true;
+}
+bool HeaderController::confirmCloseAll()
+{
+    for(const auto &doc:m_documents->openDocuments()) if(!confirmCloseDocument(doc.id)) return false;
+    return true;
 }
 
 void HeaderController::setHomeActive(bool active)

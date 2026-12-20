@@ -25,6 +25,10 @@ PropertiesController::PropertiesController(PropertiesWidget *properties, ISceneS
     connect(m_properties, &PropertiesWidget::planeVisibilityChanged, m_scene, &ISceneService::setPlaneVisibility);
     connect(m_properties, &PropertiesWidget::planeFromFaceRequested, m_scene, &ISceneService::requestPlaneFromFace);
 
+    connect(m_scene, &ISceneService::sceneChanged, this, [this]() {
+        m_properties->setBodyNames(m_scene->bodyNames());
+        m_properties->setBodyState(m_scene->bodyState(m_scene->selectedBodyName()));
+    });
     connect(m_scene, &ISceneService::selectedBodyChanged, this, [this](const QString &name) {
         m_properties->setBodyState(m_scene->bodyState(name));
     });

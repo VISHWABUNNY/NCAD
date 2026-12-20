@@ -177,33 +177,18 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
                             </rect>
                           </property>
                         </widget>
-                        <widget class="ncad::ViewCubeWidget" name="viewCube" native="true">
-                          <property name="geometry">
-                            <rect>
-                              <x>1212</x>
-                              <y>6</y>
-                              <width>128</width>
-                              <height>124</height>
-                            </rect>
+                        <widget class="QToolButton" name="viewHomeButton">
+                          <property name="geometry"><rect><x>1188</x><y>12</y><width>26</width><height>26</height></rect></property>
+                          <property name="minimumSize"><size><width>26</width><height>26</height></size></property>
+                          <property name="maximumSize"><size><width>26</width><height>26</height></size></property>
+                          <property name="toolTip"><string>Isometric home view and fit</string></property>
+                          <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                          <property name="icon">
+                            <iconset resource="resources/menu_icons.qrc"><normaloff>:/menu-icons/home.png</normaloff></iconset>
                           </property>
-                          <property name="minimumSize">
-                            <size>
-                              <width>128</width>
-                              <height>124</height>
-                            </size>
-                          </property>
-                          <property name="maximumSize">
-                            <size>
-                              <width>128</width>
-                              <height>124</height>
-                            </size>
-                          </property>
-                          <property name="cursor">
-                            <cursorShape>PointingHandCursor</cursorShape>
-                          </property>
-                          <property name="toolTip">
-                            <string>Click a face or drag to orbit · House for Iso</string>
-                          </property>
+                          <property name="iconSize"><size><width>16</width><height>16</height></size></property>
+                          <property name="autoRaise"><bool>true</bool></property>
+                          <property name="styleSheet"><string>QToolButton {background: #292d35; border: 1px solid #414854; border-radius: 3px;} QToolButton:hover {background: #4a7296;}</string></property>
                         </widget>
                         <widget class="ncad::PropertiesWidget" name="properties">
                           <property name="geometry">
@@ -368,11 +353,6 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
       <header>ui/browser/BrowserWidget.h</header>
     </customwidget>
     <customwidget>
-      <class>ncad::ViewCubeWidget</class>
-      <extends>QWidget</extends>
-      <header>ui/viewport/ViewCubeWidget.h</header>
-    </customwidget>
-    <customwidget>
       <class>ncad::PropertiesWidget</class>
       <extends>QFrame</extends>
       <header>ui/properties/PropertiesWidget.h</header>
@@ -393,6 +373,6 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
       <header>ui/bottombar/TimelineWidget.h</header>
     </customwidget>
   </customwidgets>
-  <resources />
+  <resources><include location="resources/menu_icons.qrc"/></resources>
   <connections />
 </ui>

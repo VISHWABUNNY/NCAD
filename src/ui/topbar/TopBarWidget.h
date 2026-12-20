@@ -38,6 +38,7 @@ signals:
     void dataPanelToggled(bool visible);
     void newDocumentRequested();
     void openDocumentRequested();
+    void importDocumentRequested();
     void saveRequested();
     void saveAsRequested();
     void exportRequested();

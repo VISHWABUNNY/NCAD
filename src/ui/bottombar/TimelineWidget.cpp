@@ -54,6 +54,11 @@ void TimelineWidget::setCollapsed(bool collapsed)
 void TimelineWidget::setStep(int step, int stepCount)
 {
     ui->trackContainer->setRange(step, stepCount);
+    ui->firstButton->setEnabled(step>0);
+    ui->previousButton->setEnabled(step>0);
+    ui->playButton->setEnabled(stepCount>0);
+    ui->nextButton->setEnabled(step<stepCount);
+    ui->lastButton->setEnabled(step<stepCount);
 }
 
 void TimelineWidget::setPlaying(bool playing)

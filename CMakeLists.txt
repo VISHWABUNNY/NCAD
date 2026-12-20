@@ -6,6 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTORCC ON)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+# OCCT 7.8/7.9 development SDK, built for the same compiler/architecture as Qt.
+find_package(VTK CONFIG QUIET)
+find_package(OpenCASCADE REQUIRED CONFIG COMPONENTS
+    FoundationClasses ModelingData ModelingAlgorithms Visualization ApplicationFramework DataExchange)
+if("${OpenCASCADE_MAJOR_VERSION}.${OpenCASCADE_MINOR_VERSION}" VERSION_LESS "7.8")
+    message(FATAL_ERROR "NCAD requires OpenCascade 7.8 or newer.")
+endif()
 
 qt_standard_project_setup()
 
@@ -21,6 +28,10 @@ qt_add_executable(NCAD
 
     src/services/StubBackendServices.h
     src/services/StubBackendServices.cpp
+    src/backend/occt/CadExchange.h
+    src/backend/occt/CadExchange.cpp
+    src/backend/occt/OcctBackend.h
+    src/backend/occt/OcctBackend.cpp
 
     src/ui/SplashScreen.h
     src/ui/SplashScreen.cpp
@@ -34,8 +45,6 @@ qt_add_executable(NCAD
     src/ui/home/NewDesignDialog.ui
     src/ui/ViewportCanvasWidget.h
     src/ui/ViewportCanvasWidget.cpp
-    src/ui/viewport/ViewCubeWidget.h
-    src/ui/viewport/ViewCubeWidget.cpp
 
     src/ui/icons/TopBarIcons.h
     src/ui/icons/TopBarIcons.cpp
@@ -152,12 +161,21 @@ target_include_directories(NCAD
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_CURRENT_SOURCE_DIR}/src
+        ${OpenCASCADE_INCLUDE_DIR}
 )
+
+target_link_directories(NCAD PRIVATE ${OpenCASCADE_LIBRARY_DIR})
 
 target_link_libraries(NCAD
     PRIVATE
         Qt::Core
         Qt::Widgets
+        ${OpenCASCADE_FoundationClasses_LIBRARIES}
+        ${OpenCASCADE_ModelingData_LIBRARIES}
+        ${OpenCASCADE_ModelingAlgorithms_LIBRARIES}
+        ${OpenCASCADE_Visualization_LIBRARIES}
+        ${OpenCASCADE_ApplicationFramework_LIBRARIES}
+        ${OpenCASCADE_DataExchange_LIBRARIES}
 )
 
 install(TARGETS NCAD
@@ -172,3 +190,30 @@ qt_generate_deploy_app_script(
     NO_UNSUPPORTED_PLATFORM_ERROR
 )
 install(SCRIPT ${deploy_script})
+
+# Native translator and project-format smoke tests; no graphics context required.
+include(CTest)
+if(BUILD_TESTING)
+    qt_add_executable(NCAD_CadTests
+        tests/occt_roundtrip.cpp
+        src/core/Types.h
+        src/interfaces/IBackendServices.h
+        src/services/StubBackendServices.h
+        src/services/StubBackendServices.cpp
+        src/backend/occt/CadExchange.h
+        src/backend/occt/CadExchange.cpp
+        src/backend/occt/OcctBackend.h
+        src/backend/occt/OcctBackend.cpp
+    )
+    target_include_directories(NCAD_CadTests PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src ${OpenCASCADE_INCLUDE_DIR})
+    target_link_directories(NCAD_CadTests PRIVATE ${OpenCASCADE_LIBRARY_DIR})
+    target_link_libraries(NCAD_CadTests PRIVATE Qt::Core
+        ${OpenCASCADE_FoundationClasses_LIBRARIES}
+        ${OpenCASCADE_ModelingData_LIBRARIES}
+        ${OpenCASCADE_ModelingAlgorithms_LIBRARIES}
+        ${OpenCASCADE_Visualization_LIBRARIES}
+        ${OpenCASCADE_ApplicationFramework_LIBRARIES}
+        ${OpenCASCADE_DataExchange_LIBRARIES})
+    add_test(NAME NCAD_CadRoundTrip COMMAND NCAD_CadTests)
+endif()

@@ -10,14 +10,16 @@
 #include "ui/properties/PropertiesWidget.h"
 #include "ui/ribbon/Section3Catalog.h"
 #include "ui/ribbon/RibbonWidget.h"
-#include "ui/viewport/ViewCubeWidget.h"
+#include "backend/occt/OcctBackend.h"
 #include "ui_mainwindow.h"
 
 #include <QEvent>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QMessageBox>
 #include <QPushButton>
 #include <QTimer>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 namespace ncad {
@@ -69,6 +71,11 @@ ViewportController::ViewportController(Ui::NCAD *ui,
     setupViewCube();
     setupPropertiesOverlay();
     setupBottomOverlays();
+    connect(m_scene, &ISceneService::sceneChanged, this, &ViewportController::refreshScene);
+    connect(m_scene, &ISceneService::selectedBodyChanged, m_canvas, &ViewportCanvasWidget::setSelectedBody);
+    connect(m_canvas, &ViewportCanvasWidget::bodyPicked, m_scene, &ISceneService::selectBody);
+    connect(m_viewport, &IViewportService::fitRequested, m_canvas, &ViewportCanvasWidget::fitAll);
+    refreshScene();
 
     connect(m_viewport, &IViewportService::viewPresetChanged, this, &ViewportController::syncViewPreset);
     connect(m_viewport, &IViewportService::cursorCoordsChanged, this, &ViewportController::updateCoordsReadout);
@@ -198,7 +205,6 @@ void ViewportController::showContextMenu(const ContextMenuRequest &request)
         }
         if (cmdId == QStringLiteral("constrained_orbit")) {
             m_commands->setActiveTool(QStringLiteral("orbit"));
-            m_commands->executeCommand(label);
             return;
         }
         if (cmdId.startsWith(QStringLiteral("workspace_"))) {
@@ -221,6 +227,25 @@ void ViewportController::showContextMenu(const ContextMenuRequest &request)
             m_commands->executeCommand(label);
             return;
         }
+        if (cmdId == QStringLiteral("show_all") || cmdId == QStringLiteral("unisolate")) {
+            m_scene->setAllBodiesVisible(true); return;
+        }
+        if (cmdId == QStringLiteral("isolate")) {
+            m_scene->isolateBody(m_scene->selectedBodyName()); return;
+        }
+        if (cmdId == QStringLiteral("hide_show") && req.target == ContextTarget::Body) {
+            const QString name=req.entityName;
+            m_scene->setBodyVisibility(name,!m_scene->bodyState(name).visible); return;
+        }
+        if ((cmdId == QStringLiteral("remove") || cmdId == QStringLiteral("delete")) &&
+            (req.target == ContextTarget::EmptyViewport || req.target == ContextTarget::Body || req.target == ContextTarget::Face)) {
+            const QString name= req.entityName.isEmpty() ? m_scene->selectedBodyName() : req.entityName;
+            if (!name.isEmpty() && m_scene->bodyNames().contains(name) &&
+                QMessageBox::question(m_ui->viewportHost,QStringLiteral("Remove body"),
+                    QStringLiteral("Remove the entire body %1 from this document?").arg(name),
+                    QMessageBox::Yes|QMessageBox::No,QMessageBox::No)==QMessageBox::Yes) m_scene->removeBody(name);
+            return;
+        }
         if (cmdId == QStringLiteral("repeat_last")) {
             if (!m_lastCommandLabel.isEmpty()) {
                 m_commands->executeCommand(m_lastCommandLabel);
@@ -237,6 +262,7 @@ void ViewportController::showContextMenu(const ContextMenuRequest &request)
         }
         if (cmdId == QStringLiteral("home_view")) {
             m_viewport->setViewPreset(ViewPreset::Iso);
+            m_viewport->fitToView();
             showStatusHint(QStringLiteral("Home View (Iso)"));
             return;
         }
@@ -285,19 +311,20 @@ void ViewportController::setupCanvasAndStatusRow()
     m_ui->viewportHost->installEventFilter(this);
 
     connect(m_canvas, &ViewportCanvasWidget::cursorPositionChanged, this, &ViewportController::updateCoordsReadout);
-    connect(m_canvas, &ViewportCanvasWidget::contextMenuRequested, this, [this](const QPoint &globalPos) {
-        showContextMenu({ContextTarget::EmptyViewport, QString(), -1, globalPos, true});
+    connect(m_canvas, &ViewportCanvasWidget::contextMenuRequested, this,
+            [this](const QPoint &globalPos, ContextTarget target, const QString &name) {
+        showContextMenu({target, name, -1, globalPos, true});
     });
-
+    connect(m_canvas, &ViewportCanvasWidget::viewportError, this, &ViewportController::showStatusHint);
     m_statusHint = m_ui->statusHint;
 }
 
 void ViewportController::setupViewCube()
 {
-    m_viewCube = m_ui->viewCube;
-    m_viewCube->setViewPreset(m_viewport->viewPreset(), false);
-    connect(m_viewCube, &ViewCubeWidget::viewPresetSelected,
-            m_viewport, &IViewportService::setViewPreset);
+    connect(m_ui->viewHomeButton, &QToolButton::clicked, this, [this]() {
+        m_viewport->setViewPreset(ViewPreset::Iso);
+        m_viewport->fitToView();
+    });
 }
 
 void ViewportController::setupPropertiesOverlay()
@@ -338,9 +365,22 @@ void ViewportController::setupBottomOverlays()
     connect(m_navBar, &ViewportNavBar::toolSelected, m_commands, &ICommandService::setActiveTool);
     connect(m_navBar, &ViewportNavBar::fitRequested, m_viewport, &IViewportService::fitToView);
     connect(m_navBar, &ViewportNavBar::lookAtRequested, this, [this]() {
-        showStatusHint(QStringLiteral("Look At requested (frontend preview)"));
+        showStatusHint(QStringLiteral("Look At selected face is not implemented yet."));
     });
-    connect(m_navBar, &ViewportNavBar::commandTriggered, m_commands, &ICommandService::executeCommand);
+    connect(m_navBar, &ViewportNavBar::commandTriggered, this, [this](const QString &label) {
+        const QString key = label.toLower();
+        if (key == QStringLiteral("orbit") || key == QStringLiteral("free orbit") || key == QStringLiteral("constrained orbit")) m_commands->setActiveTool(QStringLiteral("orbit"));
+        else if (key == QStringLiteral("zoom")) m_commands->setActiveTool(QStringLiteral("zoom"));
+        else if (key == QStringLiteral("hidden line")) showStatusHint(QStringLiteral("Hidden-line rendering is not implemented yet."));
+        else if (key == QStringLiteral("orthographic")) m_canvas->setProjection(ProjectionMode::Orthographic);
+        else if (key == QStringLiteral("perspective")) m_canvas->setProjection(ProjectionMode::Perspective);
+        else if (key == QStringLiteral("shaded")) m_canvas->setDisplayStyle(DisplayStyle::Shaded);
+        else if (key == QStringLiteral("shaded with visible edges") || key == QStringLiteral("shaded with edges"))
+            m_canvas->setDisplayStyle(DisplayStyle::ShadedWithEdges);
+        else if (key == QStringLiteral("wireframe")) m_canvas->setDisplayStyle(DisplayStyle::Wireframe);
+        else if (key == QStringLiteral("transparent")) m_canvas->setDisplayStyle(DisplayStyle::Transparent);
+        else m_commands->executeCommand(label);
+    });
 
     layoutBottomOverlays();
 }
@@ -372,14 +412,9 @@ void ViewportController::layoutBottomOverlays()
 void ViewportController::layoutRightOverlays()
 {
     const int w = m_ui->viewportHost->width();
-    const int cubeTopY = 6;
-    int propsTopY = 12;
-
-    if (m_viewCube) {
-        m_viewCube->move(qMax(10, w - m_viewCube->width() - 8), cubeTopY);
-        m_viewCube->raise();
-        propsTopY = cubeTopY + m_viewCube->height() + 8;
-    }
+    m_ui->viewHomeButton->move(qMax(10, w - 159), 12);
+    m_ui->viewHomeButton->raise();
+    const int propsTopY = 160; // clearance for the native OCCT view cube
 
     const bool propsShown = m_properties && !m_properties->isHidden();
     if (propsShown) {
@@ -425,12 +460,23 @@ void ViewportController::mountActivePopup(CommandPalettePopup *popup)
 
 void ViewportController::syncViewPreset(ViewPreset preset)
 {
-    if (m_viewCube) {
-        m_viewCube->setViewPreset(preset, true);
-    }
     if (m_canvas) {
         m_canvas->setViewPreset(preset);
     }
+}
+
+void ViewportController::refreshScene()
+{
+    if (!m_canvas) return;
+    auto *scene = qobject_cast<OcctSceneService *>(m_scene);
+    if (!scene) return;
+    const auto bodies = scene->bodies();
+    const QString id = m_documents ? m_documents->activeDocument().id : QString();
+    const bool fit = id != m_sceneDocumentId || bodies.size() > m_sceneBodyCount;
+    m_sceneDocumentId = id;
+    m_sceneBodyCount = bodies.size();
+    m_canvas->setBodies(bodies, fit);
+    m_canvas->setSelectedBody(scene->selectedBodyName());
 }
 
 void ViewportController::updateCoordsReadout(const Vec3 &coords)

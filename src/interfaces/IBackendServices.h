@@ -24,6 +24,10 @@ public:
     virtual void createDocument(const DocumentCreationOptions &options) = 0;
     virtual void closeDocument(const QString &documentId) = 0;
     virtual void saveDocument() = 0;
+    virtual FileResult openFile(const QString &) { return {false, QStringLiteral("File service unavailable.")}; }
+    virtual FileResult importFile(const QString &) { return {false, QStringLiteral("File service unavailable.")}; }
+    virtual FileResult saveAs(const QString &) { return {false, QStringLiteral("File service unavailable.")}; }
+    virtual FileResult exportFile(const QString &) { return {false, QStringLiteral("File service unavailable.")}; }
     virtual void undo() = 0;
     virtual void redo() = 0;
 
@@ -47,12 +51,17 @@ public:
     [[nodiscard]] virtual PlaneVisibility planeVisibility() const = 0;
 
     virtual void selectBody(const QString &name) = 0;
+    virtual void setBodyVisibility(const QString &, bool) {}
+    virtual void setAllBodiesVisible(bool) {}
+    virtual void isolateBody(const QString &) {}
+    virtual void removeBody(const QString &) {}
     virtual void setBodyMaterial(const QString &name, const QString &material) = 0;
     virtual void setBodyTransform(const QString &name, const Transform &transform) = 0;
     virtual void setPlaneVisibility(const PlaneVisibility &visibility) = 0;
     virtual void requestPlaneFromFace() = 0;
 
 signals:
+    void sceneChanged();
     void selectedBodyChanged(const QString &name);
     void bodyStateChanged(const ncad::BodyState &state);
     void planeVisibilityChanged(const ncad::PlaneVisibility &visibility);
@@ -90,6 +99,7 @@ public:
     virtual void fitToView() = 0;
 
 signals:
+    void fitRequested();
     void viewPresetChanged(ncad::ViewPreset preset);
     void cursorCoordsChanged(const ncad::Vec3 &coords);
     void statusMessage(const QString &message);

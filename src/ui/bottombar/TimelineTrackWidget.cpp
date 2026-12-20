@@ -14,7 +14,7 @@ TimelineTrackWidget::TimelineTrackWidget(QWidget *parent)
 
 void TimelineTrackWidget::setRange(int step, int count)
 {
-    m_count = qMax(1, count);
+    m_count = qMax(0, count);
     m_step = qBound(0, step, m_count);
     update();
 }
@@ -26,7 +26,7 @@ void TimelineTrackWidget::paintEvent(QPaintEvent * /*event*/)
 
     const int pad = 10;
     const qreal usableW = qMax(1, width() - pad * 2);
-    const qreal ratio = static_cast<qreal>(m_step) / static_cast<qreal>(m_count);
+    const qreal ratio = m_count > 0 ? static_cast<qreal>(m_step) / static_cast<qreal>(m_count) : 0.0;
     const qreal markerX = pad + ratio * usableW;
 
     p.setPen(QPen(QColor(255, 255, 255, 16), 1.0));
@@ -51,6 +51,7 @@ void TimelineTrackWidget::paintEvent(QPaintEvent * /*event*/)
 
 void TimelineTrackWidget::mousePressEvent(QMouseEvent *event)
 {
+    if (m_count == 0) { QWidget::mousePressEvent(event); return; }
     if (event->button() == Qt::LeftButton) {
         m_dragging = true;
         updateFromX(event->position().x());

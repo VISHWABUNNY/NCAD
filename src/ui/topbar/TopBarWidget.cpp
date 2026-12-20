@@ -115,6 +115,9 @@ void TopBarWidget::buildMenus()
     m_closeActiveAction = ui->actionClose;
     connect(ui->actionNewDesign, &QAction::triggered, this, &TopBarWidget::newDocumentRequested);
     connect(ui->actionOpen, &QAction::triggered, this, &TopBarWidget::openDocumentRequested);
+    connect(ui->actionImport, &QAction::triggered, this, &TopBarWidget::importDocumentRequested);
+    // Make form-authored window shortcuts available when the menu is closed.
+    for (QAction *action : {ui->actionNewDesign, ui->actionOpen, ui->actionImport, ui->actionSave, ui->actionSaveAs}) addAction(action);
     connect(m_saveAction, &QAction::triggered, this, &TopBarWidget::saveRequested);
     connect(m_saveAsAction, &QAction::triggered, this, &TopBarWidget::saveAsRequested);
     connect(m_exportAction, &QAction::triggered, this, &TopBarWidget::exportRequested);

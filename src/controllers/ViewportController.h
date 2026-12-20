@@ -22,7 +22,6 @@ class IDocumentService;
 class ISceneService;
 class IViewportService;
 class PropertiesWidget;
-class ViewCubeWidget;
 class ViewportCanvasWidget;
 class ViewportNavBar;
 
@@ -52,6 +51,7 @@ protected:
 private:
     void setupCanvasAndStatusRow();
     void setupViewCube();
+    void refreshScene();
     void setupPropertiesOverlay();
     void setupBottomOverlays();
     void layoutRightOverlays();
@@ -65,7 +65,8 @@ private:
     IDocumentService *m_documents = nullptr;
     ISceneService *m_scene = nullptr;
     ICommandService *m_commands = nullptr;
-    ViewCubeWidget *m_viewCube = nullptr;
+    QString m_sceneDocumentId;
+    qsizetype m_sceneBodyCount = 0;
     PropertiesWidget *m_properties = nullptr;
     QPushButton *m_propertiesRestoreBtn = nullptr;
     CommandPalettePopup *m_activePopup = nullptr;

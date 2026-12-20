@@ -22,6 +22,8 @@ BrowserController::BrowserController(BrowserWidget *browser,
     m_browser->setPlaneVisibility(m_scene->planeVisibility());
 
     connect(m_browser, &BrowserWidget::bodySelected, m_scene, &ISceneService::selectBody);
+    connect(m_browser, &BrowserWidget::bodyVisibilityToggled, m_scene, &ISceneService::setBodyVisibility);
+    connect(m_browser, &BrowserWidget::allBodiesVisibilityToggled, m_scene, &ISceneService::setAllBodiesVisible);
     connect(m_browser, &BrowserWidget::viewPresetRequested, m_viewport, &IViewportService::setViewPreset);
     connect(m_browser, &BrowserWidget::planeVisibilityToggled, this, &BrowserController::togglePlaneByName);
     connect(m_browser, &BrowserWidget::originFolderVisibilityToggled, this, &BrowserController::setAllOriginPlanes);
@@ -29,6 +31,12 @@ BrowserController::BrowserController(BrowserWidget *browser,
 
     connect(m_documents, &IDocumentService::activeDocumentChanged, this, [this](const DocumentInfo &active) {
         m_browser->setDocumentName(active.name, active.units);
+    });
+    connect(m_scene, &ISceneService::sceneChanged, this, [this]() {
+        m_browser->setBodies(m_scene->bodyNames(), m_scene->selectedBodyName());
+        QHash<QString,bool> visibility;
+        for(const QString &name:m_scene->bodyNames())visibility.insert(name,m_scene->bodyState(name).visible);
+        m_browser->setBodyVisibilities(visibility);
     });
     connect(m_scene, &ISceneService::selectedBodyChanged, m_browser, &BrowserWidget::setSelectedBody);
     connect(m_scene, &ISceneService::planeVisibilityChanged, m_browser, &BrowserWidget::setPlaneVisibility);

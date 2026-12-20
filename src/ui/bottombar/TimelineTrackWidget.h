@@ -27,7 +27,7 @@ private:
     void updateFromX(qreal x);
 
     int m_step = 0;
-    int m_count = 100;
+    int m_count = 0;
     bool m_dragging = false;
 };
 

@@ -1,5 +1,5 @@
 #include "mainwindow.h"
-#include "services/StubBackendServices.h"
+#include "backend/occt/OcctBackend.h"
 #include "ui/SplashScreen.h"
 
 #include <QApplication>
@@ -11,9 +11,7 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
     app.setWindowIcon(QIcon(QStringLiteral(":/brand/ncad_icon.png")));
 
-    // Single composition root: swap StubBackendHost with real CAD backend
-    // service implementations here when the backend is ready.
-    ncad::StubBackendHost backend;
+    ncad::OcctBackendHost backend;
     MainWindow window(backend.services());
 
     auto *splash = new ncad::SplashScreen();
@@ -47,7 +45,7 @@ int main(int argc, char *argv[])
         } else if (step == 18) {
             splash->setProgress(p, QStringLiteral("Preparing viewport host…"));
         } else {
-            splash->setProgress(p, QStringLiteral("Initializing frontend workspace…"));
+            splash->setProgress(p, QStringLiteral("Initializing NCAD workspace…"));
         }
         if (step >= 26) {
             finishSplash();

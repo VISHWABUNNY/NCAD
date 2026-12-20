@@ -5,6 +5,7 @@
 #include <QSet>
 #include <QStringList>
 #include <QWidget>
+#include <QHash>
 #include <memory>
 
 QT_BEGIN_NAMESPACE
@@ -26,12 +27,15 @@ public:
 
     void setDocumentName(const QString &name, const QString &units);
     void setBodies(const QStringList &bodyNames, const QString &selectedBody);
+    void setBodyVisibilities(const QHash<QString, bool> &visibilities);
     void setSelectedBody(const QString &bodyName);
     void setPlaneVisibility(const PlaneVisibility &planes);
 
 signals:
     void hideRequested();
     void bodySelected(const QString &bodyName);
+    void bodyVisibilityToggled(const QString &bodyName, bool visible);
+    void allBodiesVisibilityToggled(bool visible);
     void viewPresetRequested(ncad::ViewPreset preset);
     void planeVisibilityToggled(const QString &planeName);
     void originFolderVisibilityToggled(bool visible);
@@ -47,6 +51,7 @@ private:
     QString m_documentName = QStringLiteral("Drive Assembly v3");
     QString m_units = QStringLiteral("mm");
     QStringList m_bodyNames;
+    QHash<QString, bool> m_bodyVisibilities;
     QString m_selectedBody;
     PlaneVisibility m_planes;
 
