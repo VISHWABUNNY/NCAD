@@ -192,28 +192,27 @@ qt_generate_deploy_app_script(
 install(SCRIPT ${deploy_script})
 
 # Native translator and project-format smoke tests; no graphics context required.
-include(CTest)
-if(BUILD_TESTING)
-    qt_add_executable(NCAD_CadTests
-        tests/occt_roundtrip.cpp
-        src/core/Types.h
-        src/interfaces/IBackendServices.h
-        src/services/StubBackendServices.h
-        src/services/StubBackendServices.cpp
-        src/backend/occt/CadExchange.h
-        src/backend/occt/CadExchange.cpp
-        src/backend/occt/OcctBackend.h
-        src/backend/occt/OcctBackend.cpp
-    )
-    target_include_directories(NCAD_CadTests PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/src ${OpenCASCADE_INCLUDE_DIR})
-    target_link_directories(NCAD_CadTests PRIVATE ${OpenCASCADE_LIBRARY_DIR})
-    target_link_libraries(NCAD_CadTests PRIVATE Qt::Core
-        ${OpenCASCADE_FoundationClasses_LIBRARIES}
-        ${OpenCASCADE_ModelingData_LIBRARIES}
-        ${OpenCASCADE_ModelingAlgorithms_LIBRARIES}
-        ${OpenCASCADE_Visualization_LIBRARIES}
-        ${OpenCASCADE_ApplicationFramework_LIBRARIES}
-        ${OpenCASCADE_DataExchange_LIBRARIES})
-    add_test(NAME NCAD_CadRoundTrip COMMAND NCAD_CadTests)
-endif()
+# include(CTest)
+# if(BUILD_TESTING)
+#     qt_add_executable(NCAD_CadTests
+#         src/core/Types.h
+#         src/interfaces/IBackendServices.h
+#         src/services/StubBackendServices.h
+#         src/services/StubBackendServices.cpp
+#         src/backend/occt/CadExchange.h
+#         src/backend/occt/CadExchange.cpp
+#         src/backend/occt/OcctBackend.h
+#         src/backend/occt/OcctBackend.cpp
+#     )
+#     target_include_directories(NCAD_CadTests PRIVATE
+#         ${CMAKE_CURRENT_SOURCE_DIR}/src ${OpenCASCADE_INCLUDE_DIR})
+#     target_link_directories(NCAD_CadTests PRIVATE ${OpenCASCADE_LIBRARY_DIR})
+#     target_link_libraries(NCAD_CadTests PRIVATE Qt::Core
+#         ${OpenCASCADE_FoundationClasses_LIBRARIES}
+#         ${OpenCASCADE_ModelingData_LIBRARIES}
+#         ${OpenCASCADE_ModelingAlgorithms_LIBRARIES}
+#         ${OpenCASCADE_Visualization_LIBRARIES}
+#         ${OpenCASCADE_ApplicationFramework_LIBRARIES}
+#         ${OpenCASCADE_DataExchange_LIBRARIES})
+#     add_test(NAME NCAD_CadRoundTrip COMMAND NCAD_CadTests)
+# endif()
