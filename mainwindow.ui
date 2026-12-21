@@ -140,7 +140,7 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
                       <number>0</number>
                     </property>
                     <item>
-                      <widget class="QWidget" name="viewportHost" native="true">
+                      <widget class="QWidget" name="viewportHost">
                         <property name="minimumSize">
                           <size>
                             <width>420</width>
@@ -167,7 +167,7 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
                             </property>
                           </widget>
                         </widget>
-                        <widget class="ncad::BrowserWidget" name="browser" native="true">
+                        <widget class="ncad::BrowserWidget" name="browser">
                           <property name="geometry">
                             <rect>
                               <x>10</x>

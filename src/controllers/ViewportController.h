@@ -75,6 +75,7 @@ private:
     ViewportCanvasWidget *m_canvas = nullptr;
     QLabel *m_statusHint = nullptr;
     QTimer *m_statusTimer = nullptr;
+    QTimer *m_viewportLayoutTimer = nullptr;
     QString m_lastCommandLabel;
 };
 

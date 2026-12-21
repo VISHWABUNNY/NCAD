@@ -28,6 +28,7 @@
 #include <QMouseEvent>
 #include <QResizeEvent>
 #include <QShowEvent>
+#include <QTimer>
 #include <QWheelEvent>
 #include <cmath>
 #include <exception>
@@ -170,7 +171,9 @@ void ViewportCanvasWidget::initialize()
 }
 void ViewportCanvasWidget::showEvent(QShowEvent *event)
 {
-    QWidget::showEvent(event); initialize();
+    QWidget::showEvent(event);
+    initialize();
+    QTimer::singleShot(0, this, &ViewportCanvasWidget::synchronizeWindowSize);
 }
 void ViewportCanvasWidget::paintEvent(QPaintEvent *) { initialize(); if(!m_viewer->view.IsNull()) flush(); }
 void ViewportCanvasWidget::resizeEvent(QResizeEvent *event)
@@ -179,6 +182,23 @@ void ViewportCanvasWidget::resizeEvent(QResizeEvent *event)
     if(v.view.IsNull()) return;
     v.window->SetSize(qMax(1,qRound(width()*devicePixelRatioF())),qMax(1,qRound(height()*devicePixelRatioF())));
     v.view->MustBeResized(); v.view->Redraw();
+}
+void ViewportCanvasWidget::synchronizeWindowSize()
+{
+    if (!isVisible()) {
+        return;
+    }
+
+    initialize();
+    auto &v = *m_viewer;
+    if (v.view.IsNull()) {
+        return;
+    }
+
+    v.window->SetSize(qMax(1, qRound(width() * devicePixelRatioF())),
+                      qMax(1, qRound(height() * devicePixelRatioF())));
+    v.view->MustBeResized();
+    v.view->Redraw();
 }
 void ViewportCanvasWidget::flush()
 {

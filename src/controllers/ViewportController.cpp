@@ -299,6 +299,7 @@ bool ViewportController::eventFilter(QObject *watched, QEvent *event)
         }
         layoutRightOverlays();
         layoutBottomOverlays();
+        m_viewportLayoutTimer->start(0);
     }
     return QObject::eventFilter(watched, event);
 }
@@ -308,6 +309,14 @@ void ViewportController::setupCanvasAndStatusRow()
     m_canvas = m_ui->canvas;
     m_canvas->setGeometry(m_ui->viewportHost->rect());
     m_canvas->lower();
+    m_viewportLayoutTimer = new QTimer(this);
+    m_viewportLayoutTimer->setSingleShot(true);
+    connect(m_viewportLayoutTimer, &QTimer::timeout, this, [this]() {
+        m_canvas->setGeometry(m_ui->viewportHost->rect());
+        m_canvas->synchronizeWindowSize();
+        layoutRightOverlays();
+        layoutBottomOverlays();
+    });
     m_ui->viewportHost->installEventFilter(this);
 
     connect(m_canvas, &ViewportCanvasWidget::cursorPositionChanged, this, &ViewportController::updateCoordsReadout);

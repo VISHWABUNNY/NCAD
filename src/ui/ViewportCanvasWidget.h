@@ -16,6 +16,7 @@ public:
     void setActiveToolLabel(const QString &label);
     void setBodies(const QVector<CadBody> &bodies, bool fit = false);
     void setSelectedBody(const QString &name);
+    void synchronizeWindowSize();
     void fitAll();
     void setDisplayStyle(DisplayStyle style);
     void setProjection(ProjectionMode mode);
