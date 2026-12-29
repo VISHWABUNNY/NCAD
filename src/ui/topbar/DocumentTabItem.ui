@@ -18,10 +18,11 @@
     </property>
     <property name="maximumSize">
       <size>
-        <width>16777215</width>
+        <width>220</width>
         <height>22</height>
       </size>
     </property>
+    <property name="focusPolicy"><enum>Qt::StrongFocus</enum></property>
     <property name="cursor">
       <cursorShape>PointingHandCursor</cursorShape>
     </property>
@@ -75,6 +76,7 @@
       </item>
       <item>
         <widget class="QLabel" name="docTabTitle">
+          <property name="textFormat"><enum>Qt::PlainText</enum></property>
           <property name="active" stdset="0">
             <bool>false</bool>
           </property>

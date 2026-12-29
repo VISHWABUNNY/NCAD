@@ -16,6 +16,7 @@ public:
                              const QString &initialDesignType = QStringLiteral("Part Design"));
 
     [[nodiscard]] DocumentCreationOptions documentOptions() const;
+    void setDefaultUnits(const QString &units);
 
 private:
     void setSelectedDesign(const QString &designType, const QString &description);

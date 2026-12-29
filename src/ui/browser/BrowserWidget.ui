@@ -10,18 +10,24 @@
         <height>320</height>
       </rect>
     </property>
+    <property name="minimumSize">
+      <size><width>256</width><height>0</height></size>
+    </property>
+    <property name="maximumSize">
+      <size><width>256</width><height>16777215</height></size>
+    </property>
     <property name="styleSheet">
       <string>
 #BrowserWidget {
     background: transparent;
 }
 #browserHeader {
-    background: rgba(45, 50, 60, 232);
-    border: 1px solid rgba(74, 82, 98, 220);
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 3px;
 }
 #browserHeaderTitle {
-    color: #dfe3eb;
+    color: #D2D0D1;
     font: 600 10px "Segoe UI";
     letter-spacing: 0.6px;
     padding: 0px;
@@ -33,36 +39,37 @@
     padding: 2px;
 }
 #browserHeader QToolButton:hover {
-    background: rgba(255, 255, 255, 24);
+    background: rgba(210, 208, 209, 30);
 }
-#rowsHost {
-    background: transparent;
+#rowsScroll, #rowsHost {
+    background: #020300;
+    border: none;
 }
 QWidget[class="browserRow"] {
-    background: rgba(54, 60, 72, 218);
-    border: 1px solid rgba(68, 76, 92, 165);
+    background: rgba(210, 208, 209, 16);
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 2px;
 }
 QWidget[class="browserRow"]:hover {
-    background: rgba(68, 76, 92, 238);
-    border-color: rgba(94, 106, 126, 200);
+    background: rgba(210, 208, 209, 30);
+    border-color: rgba(210, 208, 209, 130);
 }
 QWidget[class="browserRow"][rootRow="true"] {
-    background: rgba(34, 38, 46, 238);
-    border: 1px solid rgba(62, 69, 82, 180);
+    background: rgba(210, 208, 209, 22);
+    border: 1px solid rgba(210, 208, 209, 190);
 }
 QWidget[class="browserRow"][selected="true"] {
-    background: rgba(54, 78, 102, 238);
-    border: 1px solid rgba(92, 142, 186, 220);
+    background: rgba(210, 208, 209, 52);
+    border: 1px solid rgba(210, 208, 209, 190);
 }
 QLabel[class="browserRowLabel"] {
-    color: #d6dbe5;
+    color: #D2D0D1;
     font: 11px "Segoe UI";
     background: transparent;
     padding: 0px 4px 0px 2px;
 }
 QLabel[class="browserRowLabel"][rootRow="true"] {
-    color: #f3f5f8;
+    color: #D2D0D1;
     font: 700 11px "Segoe UI";
 }
 QToolButton[class="browserRowBtn"] {
@@ -72,16 +79,16 @@ QToolButton[class="browserRowBtn"] {
     padding: 0px;
 }
 QToolButton[class="browserRowBtn"]:hover {
-    background: rgba(255, 255, 255, 24);
+    background: rgba(210, 208, 209, 30);
 }
 #radioPill {
-    background: rgba(54, 60, 72, 228);
-    border: 1px solid rgba(72, 80, 96, 180);
+    background: rgba(210, 208, 209, 16);
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 2px;
     padding: 2px;
 }
 #radioPill:hover {
-    background: rgba(70, 78, 94, 240);
+    background: rgba(210, 208, 209, 30);
 }
 </string>
     </property>
@@ -217,39 +224,47 @@ QToolButton[class="browserRowBtn"]:hover {
         </widget>
       </item>
       <item>
-        <widget class="QWidget" name="rowsHost" native="true">
-          <layout class="QVBoxLayout" name="rowsLayout">
-            <property name="leftMargin">
-              <number>0</number>
-            </property>
-            <property name="rightMargin">
-              <number>0</number>
-            </property>
-            <property name="topMargin">
-              <number>0</number>
-            </property>
-            <property name="bottomMargin">
-              <number>0</number>
-            </property>
-            <property name="spacing">
-              <number>3</number>
-            </property>
-          </layout>
+        <widget class="QScrollArea" name="rowsScroll">
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Ignored">
+              <horstretch>0</horstretch>
+              <verstretch>1</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="horizontalScrollBarPolicy">
+            <enum>Qt::ScrollBarAlwaysOff</enum>
+          </property>
+          <property name="verticalScrollBarPolicy">
+            <enum>Qt::ScrollBarAsNeeded</enum>
+          </property>
+          <property name="widgetResizable">
+            <bool>true</bool>
+          </property>
+          <widget class="QWidget" name="rowsHost">
+            <layout class="QVBoxLayout" name="rowsLayout">
+              <property name="leftMargin">
+                <number>0</number>
+              </property>
+              <property name="rightMargin">
+                <number>0</number>
+              </property>
+              <property name="topMargin">
+                <number>0</number>
+              </property>
+              <property name="bottomMargin">
+                <number>0</number>
+              </property>
+              <property name="spacing">
+                <number>3</number>
+              </property>
+            </layout>
+          </widget>
         </widget>
       </item>
-      <item>
-        <spacer name="browserBottomSpacer">
-          <property name="orientation">
-            <enum>Qt::Vertical</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-            <size>
-              <width>1</width>
-              <height>1</height>
-            </size>
-          </property>
-        </spacer>
-      </item>
+
     </layout>
   </widget>
   <resources>

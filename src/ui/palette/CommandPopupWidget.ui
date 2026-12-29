@@ -35,7 +35,7 @@
             <bool>true</bool>
           </property>
           <property name="styleSheet">
-            <string>color:#8c95a6;font:9px "Segoe UI";padding:3px 10px 2px 10px;background:rgba(36,41,49,180);border-bottom:1px solid rgba(70,78,92,160);</string>
+            <string>color:rgba(210, 208, 209, 190);font:9px "Segoe UI";padding:3px 10px 2px 10px;background:#020300;border-bottom:1px solid rgba(210, 208, 209, 65);</string>
           </property>
         </widget>
       </item>
@@ -48,7 +48,7 @@
             <bool>true</bool>
           </property>
           <property name="styleSheet">
-            <string>color:#e8c16c;font:9px "Segoe UI";padding:3px 10px;background:rgba(82,64,28,150);border-bottom:1px solid rgba(138,108,46,160);</string>
+            <string>color:#D2D0D1;font:9px "Segoe UI";padding:3px 10px;background:rgba(210, 208, 209, 38);border-bottom:1px solid rgba(210, 208, 209, 65);</string>
           </property>
         </widget>
       </item>
@@ -113,7 +113,7 @@
                   <string>Active: Drive Assembly v3</string>
                 </property>
                 <property name="styleSheet">
-                  <string>color:#9aa3b2;font:10px "Segoe UI";</string>
+                  <string>color:rgba(210, 208, 209, 190);font:10px "Segoe UI";</string>
                 </property>
               </widget>
             </item>
@@ -457,7 +457,7 @@
             <bool>true</bool>
           </property>
           <property name="styleSheet">
-            <string>color:#9aa8b8;font:9px "Segoe UI";padding:3px 10px 4px 10px;background:rgba(36,41,49,170);border-top:1px solid rgba(70,78,92,150);</string>
+            <string>color:rgba(210, 208, 209, 190);font:9px "Segoe UI";padding:3px 10px 4px 10px;background:#020300;border-top:1px solid rgba(210, 208, 209, 65);</string>
           </property>
         </widget>
       </item>

@@ -41,6 +41,12 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
     m_headerController = new ncad::HeaderController(this, ui->topBar, services.document, this);
     connect(m_headerController, &ncad::HeaderController::dataPanelVisibilityChanged,
             ui->browser, &QWidget::setVisible);
+    const auto applyBrowserPreference = [this](bool visible) {
+        ui->browser->setVisible(visible);
+        ui->topBar->setDataPanelChecked(visible);
+    };
+    connect(m_headerController, &ncad::HeaderController::preferencesApplied, this, applyBrowserPreference);
+    applyBrowserPreference(m_headerController->preferences().browserVisible);
     connect(ui->browser, &ncad::BrowserWidget::hideRequested, this, [this]() {
         ui->browser->setVisible(false);
         ui->topBar->setDataPanelChecked(false);
@@ -49,6 +55,11 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
     m_browserController = new ncad::BrowserController(ui->browser, services.document, services.scene, services.viewport, this);
     m_propertiesController = new ncad::PropertiesController(ui->properties, services.scene, this);
     m_viewportController = new ncad::ViewportController(ui.get(), services.viewport, services.document, services.scene, services.commands, ui->properties, this);
+    connect(ui->topBar, &ncad::TopBarWidget::cancelCommandRequested,
+            m_viewportController, &ncad::ViewportController::cancelActiveCommand);
+    connect(m_viewportController, &ncad::ViewportController::commandCancellationAvailable,
+            ui->topBar, &ncad::TopBarWidget::setCommandCancellationAvailable);
+    ui->topBar->setCommandCancellationAvailable(m_viewportController->canCancelActiveCommand());
     m_timelineController = new ncad::TimelineController(ui->timeline, services.timeline, this);
     ui->browser->raise();
     ui->properties->raise();
@@ -87,6 +98,7 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
 
     const auto launchNewDesign = [this, showWorkspace, documents = services.document](const QString &initialDesignType) {
         ncad::NewDesignDialog dialog(this, initialDesignType);
+        dialog.setDefaultUnits(m_headerController->preferences().defaultUnits);
         if (dialog.exec() == QDialog::Accepted) {
             documents->createDocument(dialog.documentOptions());
             showWorkspace();
@@ -109,19 +121,6 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
     connect(homePage, &ncad::HomeDashboardWidget::importDesignRequested, m_headerController, &ncad::HeaderController::importDesign);
     connect(m_headerController, &ncad::HeaderController::fileDocumentReady, this, [showWorkspace]() { showWorkspace(); });
 
-    // Preferences and command search are currently viewport overlays.
-    // Make the workspace visible before opening them instead of mounting
-    // invisible popups behind the Home dashboard.
-    connect(m_headerController, &ncad::HeaderController::preferencesRequested, this, [this, showWorkspace]() {
-        if (showWorkspace()) {
-            m_viewportController->showPreferencesPopup();
-        }
-    });
-    connect(ui->topBar, &ncad::TopBarWidget::accountActionTriggered, this, [this, showWorkspace](const QString &label) {
-        if (label == QStringLiteral("Command Search") && showWorkspace()) {
-            m_viewportController->showCommandSearchPopup();
-        }
-    });
     connect(ui->browser, &ncad::BrowserWidget::contextMenuRequested, this,
             [this](ncad::ContextTarget target, const QString &entityName, const QPoint &globalPos) {
                 m_viewportController->showContextMenu({target, entityName, -1, globalPos});

@@ -46,14 +46,37 @@ void FloatingPalette::setMinimized(bool minimized)
         return;
     }
     m_minimized = minimized;
-    ui->paletteBody->setVisible(!m_minimized);
+    ui->paletteScroll->setVisible(!m_minimized);
     const bool hasFooter = (ui->paletteFooterLayout->count() > 1);
     ui->paletteDivider->setVisible(!m_minimized && hasFooter);
     ui->paletteFooter->setVisible(!m_minimized && hasFooter);
     ui->paletteMinBtn->setIcon(m_minimized ? browser_icons::plus() : browser_icons::minus());
-    layout()->activate();
-    resize(width(), sizeHint().height());
+    refreshPreferredSize();
     emit minimizedChanged(m_minimized);
+}
+
+void FloatingPalette::setAvailableHeight(int height)
+{
+    setMaximumHeight(qMax(24, height));
+    refreshPreferredSize();
+}
+
+void FloatingPalette::refreshPreferredSize()
+{
+    // Scroll the body when the viewport is short; keep the header and
+    // any command footer accessible at all times.
+    ui->paletteBodyLayout->activate();
+    int fullHeight = 24;
+    if (!ui->paletteScroll->isHidden())
+        fullHeight += ui->paletteBodyLayout->sizeHint().height();
+    if (!ui->paletteDivider->isHidden())
+        fullHeight += qMax(1, ui->paletteDivider->sizeHint().height());
+    if (!ui->paletteFooter->isHidden())
+        fullHeight += ui->paletteFooterLayout->sizeHint().height();
+    const auto margins = layout()->contentsMargins();
+    fullHeight += margins.top() + margins.bottom();
+    resize(width(), qMin(maximumHeight(), qMax(24, fullHeight)));
+    layout()->activate();
 }
 
 void FloatingPalette::setBodyWidget(QWidget *widget)
@@ -68,6 +91,7 @@ void FloatingPalette::setBodyWidget(QWidget *widget)
     if (title.isValid()) setTitle(title.toString());
     widget->setParent(ui->paletteBody);
     ui->paletteBodyLayout->addWidget(widget);
+    widget->show();
     if (QWidget *footer = widget->findChild<QWidget *>(QStringLiteral("footerActions"), Qt::FindDirectChildrenOnly)) {
         if (QLayout *source = footer->layout()) {
             while (QLayoutItem *item = source->takeAt(0)) {
@@ -83,8 +107,7 @@ void FloatingPalette::setBodyWidget(QWidget *widget)
     const bool hasFooter = ui->paletteFooterLayout->count() > 1;
     ui->paletteDivider->setVisible(!m_minimized && hasFooter);
     ui->paletteFooter->setVisible(!m_minimized && hasFooter);
-    layout()->activate();
-    adjustSize();
+    refreshPreferredSize();
 }
 
 void FloatingPalette::bindCollapsibleSection(QAbstractButton *headerButton, QWidget *contentWidget)
@@ -95,15 +118,13 @@ void FloatingPalette::bindCollapsibleSection(QAbstractButton *headerButton, QWid
     contentWidget->setVisible(contentWidget->property("initiallyExpanded").toBool());
     // The old footer builder adjusted the palette after all fields were created.
     // Do the same when the form-backed sections have been initialized.
-    layout()->activate();
-    adjustSize();
+    refreshPreferredSize();
 
     connect(headerButton, &QAbstractButton::clicked, this, [this, headerButton, contentWidget]() {
-        const bool next = !contentWidget->isVisible();
+        const bool next = contentWidget->isHidden();
         contentWidget->setVisible(next);
         headerButton->setIcon(next ? browser_icons::chevronDown() : browser_icons::chevronRight());
-        layout()->activate();
-        resize(width(), sizeHint().height());
+        refreshPreferredSize();
     });
 }
 

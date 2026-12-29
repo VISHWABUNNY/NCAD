@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>HeaderSettingsDialog</class>
+  <widget class="QDialog" name="HeaderSettingsDialog">
+
+
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>500</width>
+        <height>340</height>
+      </rect>
+    </property>
+
+
+    <property name="windowTitle">
+      <string>NCAD Settings</string>
+    </property>
+    <property name="styleSheet">
+      <string>
+QDialog { background: #020300; color: #D2D0D1; }
+QLabel, QCheckBox, QTabWidget { color: #D2D0D1; }
+QLineEdit, QComboBox, QListWidget, QPlainTextEdit {
+    color: #D2D0D1; background: #020300;
+    border: 1px solid rgba(210,208,209,100); border-radius: 5px; padding: 6px;
+    selection-background-color: #D2D0D1; selection-color: #020300;
+}
+QPushButton { background: #020300; color: #D2D0D1; border: 1px solid rgba(210,208,209,140); border-radius: 5px; padding: 7px 13px; }
+QPushButton:hover, QTabBar::tab:selected { background: #D2D0D1; color: #020300; }
+QPushButton:disabled { color: rgba(210,208,209,90); }
+QTabWidget::pane { border: 1px solid rgba(210,208,209,100); }
+QTabBar::tab { background: #020300; color: #D2D0D1; padding: 6px 12px; border: 1px solid rgba(210,208,209,100); }
+</string>
+    </property>
+
+
+    <layout class="QVBoxLayout" name="rootLayout">
+      <item>
+        <widget class="QTabWidget" name="tabs">
+          <widget class="QWidget" name="profileTab">
+            <attribute name="title">
+              <string>Local profile</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="profileLayout">
+              <item>
+                <widget class="QLabel" name="profileNote">
+                  <property name="text">
+                    <string>This profile is stored on this device. No online account is required.</string>
+                  </property>
+                  <property name="wordWrap">
+                    <bool>true</bool>
+                  </property>
+                  <property name="textFormat">
+                    <enum>Qt::PlainText</enum>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="nameLabel">
+                  <property name="text">
+                    <string>Display name</string>
+                  </property>
+                  <property name="textFormat">
+                    <enum>Qt::PlainText</enum>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLineEdit" name="nameEdit">
+                  <property name="placeholderText">
+                    <string>Name</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="profileMode">
+                  <property name="text">
+                    <string>Account type: Local / offline</string>
+                  </property>
+                  <property name="textFormat">
+                    <enum>Qt::PlainText</enum>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+          <widget class="QWidget" name="preferencesTab">
+            <attribute name="title">
+              <string>Preferences</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="preferencesLayout">
+              <item>
+                <widget class="QLabel" name="unitsLabel">
+                  <property name="text">
+                    <string>Default units for new designs</string>
+                  </property>
+                  <property name="textFormat">
+                    <enum>Qt::PlainText</enum>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QComboBox" name="unitsCombo">
+                  <item>
+                    <property name="text">
+                      <string>mm</string>
+                    </property>
+                  </item>
+                  <item>
+                    <property name="text">
+                      <string>cm</string>
+                    </property>
+                  </item>
+                  <item>
+                    <property name="text">
+                      <string>m</string>
+                    </property>
+                  </item>
+                  <item>
+                    <property name="text">
+                      <string>in</string>
+                    </property>
+                  </item>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="backupFolderLabel">
+                  <property name="text">
+                    <string>Local backup folder</string>
+                  </property>
+                  <property name="textFormat">
+                    <enum>Qt::PlainText</enum>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <layout class="QHBoxLayout" name="folderRow">
+                  <item>
+                    <widget class="QLineEdit" name="backupFolderEdit">
+                      <property name="placeholderText">
+                        <string>Backup folder</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="browseButton">
+                      <property name="text">
+                        <string>Browse…</string>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <widget class="QCheckBox" name="browserCheck">
+                  <property name="text">
+                    <string>Show design browser when entering workspace</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="backupNote">
+                  <property name="text">
+                    <string>Backups preserve all currently open designs, including unsaved geometry, in a separate batch folder.</string>
+                  </property>
+                  <property name="wordWrap">
+                    <bool>true</bool>
+                  </property>
+                  <property name="textFormat">
+                    <enum>Qt::PlainText</enum>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </widget>
+      </item>
+      <item>
+        <widget class="QDialogButtonBox" name="buttonBox">
+          <property name="standardButtons">
+            <set>QDialogButtonBox::Save|QDialogButtonBox::Cancel</set>
+          </property>
+        </widget>
+      </item>
+    </layout>
+
+
+  </widget>
+  <resources/>
+  <connections/>
+</ui>

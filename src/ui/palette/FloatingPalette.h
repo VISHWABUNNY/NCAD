@@ -29,6 +29,8 @@ public:
     void setMinimized(bool minimized);
     [[nodiscard]] bool isMinimized() const { return m_minimized; }
 
+    void setAvailableHeight(int height);
+    void refreshPreferredSize();
     void setBodyWidget(QWidget *widget);
     void bindCollapsibleSection(QAbstractButton *headerButton, QWidget *contentWidget);
 

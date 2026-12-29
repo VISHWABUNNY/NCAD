@@ -25,8 +25,8 @@
     <property name="styleSheet">
       <string>
 #topBar {
-    background: #1b1d21;
-    border: 1px solid #2e3138;
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 7px;
 }
 #topBar QToolButton {
@@ -34,22 +34,22 @@
     border: none;
     border-radius: 4px;
     padding: 2px;
-    color: #c8c8d0;
+    color: #D2D0D1;
     font: 11px "Segoe UI";
 }
 #topBar QToolButton:hover {
-    background: #2c2f36;
-    color: #ffffff;
+    background: rgba(210, 208, 209, 30);
+    color: #D2D0D1;
 }
 #topBar QToolButton:pressed {
-    background: #363a43;
+    background: rgba(210, 208, 209, 40);
 }
 #topBar QToolButton:checked {
-    background: #2f333c;
-    color: #ffffff;
+    background: rgba(210, 208, 209, 52);
+    color: #D2D0D1;
 }
 #topBar QToolButton:disabled {
-    color: #565860;
+    color: rgba(210, 208, 209, 110);
 }
 #topBar QToolButton::menu-indicator {
     image: url(:/brand/chevron_down.png);
@@ -70,31 +70,30 @@
     height: 8px;
 }
 #topBarDividerLeft, #topBarDividerRight {
-    background: #32353d;
-    max-width: 1px;
-    min-width: 1px;
-    margin-top: 6px;
-    margin-bottom: 6px;
+    background: rgba(210, 208, 209, 55);
+    border: none;
+    border-radius: 0px;
+    margin: 0px;
 }
 QWidget[class="docTab"] {
-    background: #15171a;
-    border: 1px solid #292c33;
+    background: rgba(210, 208, 209, 16);
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 5px;
 }
 QWidget[class="docTab"]:hover {
-    background: #22252c;
+    background: rgba(210, 208, 209, 30);
 }
 QWidget[class="docTab"][active="true"] {
-    background: #2b2f38;
-    border: 1px solid #3c414d;
+    background: rgba(210, 208, 209, 52);
+    border: 1px solid rgba(210, 208, 209, 190);
 }
 #docTabTitle {
-    color: #9da1ad;
+    color: rgba(210, 208, 209, 205);
     font: 11px "Segoe UI";
     padding: 0px 2px;
 }
 #docTabTitle[active="true"] {
-    color: #f0f1f4;
+    color: #D2D0D1;
     font: 600 11px "Segoe UI";
 }
 #docTabClose {
@@ -104,12 +103,12 @@ QWidget[class="docTab"][active="true"] {
     padding: 1px;
 }
 #docTabClose:hover {
-    background: #3d424e;
+    background: rgba(210, 208, 209, 30);
 }
 #jobsButton {
-    padding: 1px 5px;
+    padding: 2px;
     font: 600 11px "Segoe UI";
-    color: #d4d6de;
+    color: #D2D0D1;
 }
 #topBar #jobsButton::menu-indicator,
 #topBar #notificationsButton::menu-indicator,
@@ -120,19 +119,19 @@ QWidget[class="docTab"][active="true"] {
     border: none;
 }
 #topBar #avatarButton {
-    background-color: #6b2fb3;
-    color: #ffffff;
+    background-color: #D2D0D1;
+    color: #020300;
     border: none;
-    border-radius: 11px;
+    border-radius: 12px;
     font: 700 9px "Segoe UI";
     padding: 0px;
     margin: 0px;
 }
 #topBar #avatarButton:hover {
-    background-color: #7c3ec6;
+    background-color: rgba(210, 208, 209, 220);
 }
 #topBar #avatarButton:pressed {
-    background-color: #5b2699;
+    background-color: rgba(210, 208, 209, 180);
 }
 #logoMark {
     background: transparent;
@@ -379,8 +378,20 @@ QWidget[class="docTab"][active="true"] {
           </property>
         </widget>
       </item>
-      <item>
+      <item alignment="Qt::AlignVCenter">
         <widget class="QFrame" name="topBarDividerLeft">
+          <property name="maximumSize">
+            <size>
+              <width>1</width>
+              <height>16</height>
+            </size>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>1</width>
+              <height>16</height>
+            </size>
+          </property>
           <property name="frameShape">
             <enum>QFrame::NoFrame</enum>
           </property>
@@ -409,296 +420,277 @@ QWidget[class="docTab"][active="true"] {
         </widget>
       </item>
       <item>
-        <widget class="QToolButton" name="newTabButton">
-          <property name="iconSize">
-            <size>
-              <width>13</width>
-              <height>13</height>
-            </size>
+        <layout class="QHBoxLayout" name="rightControlsLayout">
+          <property name="leftMargin">
+            <number>0</number>
           </property>
-          <property name="minimumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
+          <property name="topMargin">
+            <number>0</number>
           </property>
-          <property name="maximumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
+          <property name="rightMargin">
+            <number>0</number>
           </property>
-          <property name="toolTip">
-            <string>New Design</string>
+          <property name="bottomMargin">
+            <number>0</number>
           </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/top_plus.png</normaloff>
-              <activeoff>:/ui-art/top_plus_hover.png</activeoff>
-              <normalon>:/ui-art/top_plus_hover.png</normalon>
-              <disabledoff>:/ui-art/top_plus_disabled.png</disabledoff>
-            </iconset>
+          <property name="spacing">
+            <number>4</number>
           </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QFrame" name="topBarDividerRight">
-          <property name="frameShape">
-            <enum>QFrame::NoFrame</enum>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="syncButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="toolTip">
-            <string>Updates / Sync Status</string>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/top_syncStatus.png</normaloff>
-              <activeoff>:/ui-art/top_syncStatus_hover.png</activeoff>
-              <normalon>:/ui-art/top_syncStatus_hover.png</normalon>
-              <disabledoff>:/ui-art/top_syncStatus_disabled.png</disabledoff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="extensionsButton">
-          <property name="iconSize">
-            <size>
-              <width>14</width>
-              <height>14</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="toolTip">
-            <string>Extensions</string>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/top_extensions.png</normaloff>
-              <activeoff>:/ui-art/top_extensions_hover.png</activeoff>
-              <normalon>:/ui-art/top_extensions_hover.png</normalon>
-              <disabledoff>:/ui-art/top_extensions_disabled.png</disabledoff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="pluginsButton">
-          <property name="iconSize">
-            <size>
-              <width>14</width>
-              <height>14</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="toolTip">
-            <string>Add-Ins &amp; Integrations</string>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/top_plugins.png</normaloff>
-              <activeoff>:/ui-art/top_plugins_hover.png</activeoff>
-              <normalon>:/ui-art/top_plugins_hover.png</normalon>
-              <disabledoff>:/ui-art/top_plugins_disabled.png</disabledoff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="jobsButton">
-          <property name="iconSize">
-            <size>
-              <width>13</width>
-              <height>13</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>36</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>44</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="text">
-            <string />
-          </property>
-          <property name="toolButtonStyle">
-            <enum>Qt::ToolButtonTextBesideIcon</enum>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::InstantPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Job Status</string>
-          </property>
-          <property name="styleSheet">
-            <string>QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/top_jobClock.png</normaloff>
-              <activeoff>:/ui-art/top_jobClock_hover.png</activeoff>
-              <normalon>:/ui-art/top_jobClock_hover.png</normalon>
-              <disabledoff>:/ui-art/top_jobClock_disabled.png</disabledoff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="notificationsButton">
-          <property name="iconSize">
-            <size>
-              <width>14</width>
-              <height>14</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::InstantPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Notifications</string>
-          </property>
-          <property name="styleSheet">
-            <string>QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/top_bell.png</normaloff>
-              <activeoff>:/ui-art/top_bell_hover.png</activeoff>
-              <normalon>:/ui-art/top_bell_hover.png</normalon>
-              <disabledoff>:/ui-art/top_bell_disabled.png</disabledoff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="helpButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="toolTip">
-            <string>Help &amp; About NCAD</string>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/top_helpCircle.png</normaloff>
-              <activeoff>:/ui-art/top_helpCircle_hover.png</activeoff>
-              <normalon>:/ui-art/top_helpCircle_hover.png</normalon>
-              <disabledoff>:/ui-art/top_helpCircle_disabled.png</disabledoff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="avatarButton">
-          <property name="minimumSize">
-            <size>
-              <width>22</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>22</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="text">
-            <string>VT</string>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::InstantPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Account</string>
-          </property>
-          <property name="styleSheet">
-            <string>QToolButton { background: #6b2fb3; color: #ffffff; border: none; border-radius: 11px; font: 700 9px "Segoe UI"; padding: 0px; } QToolButton:hover { background: #7c3ec6; } QToolButton:pressed { background: #5b2699; } QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
-          </property>
-        </widget>
+          <item alignment="Qt::AlignVCenter">
+            <widget class="QToolButton" name="newTabButton">
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="toolTip">
+                <string>New Design</string>
+              </property>
+              <property name="icon">
+                <iconset resource="../../../resources/ui_art.qrc">
+                  <normaloff>:/ui-art/top_plus.png</normaloff>
+                  <activeoff>:/ui-art/top_plus_hover.png</activeoff>
+                  <normalon>:/ui-art/top_plus_hover.png</normalon>
+                  <disabledoff>:/ui-art/top_plus_disabled.png</disabledoff>
+                </iconset>
+              </property>
+            </widget>
+          </item>
+          <item alignment="Qt::AlignVCenter">
+            <widget class="QFrame" name="topBarDividerRight">
+              <property name="maximumSize">
+                <size>
+                  <width>1</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>1</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="frameShape">
+                <enum>QFrame::NoFrame</enum>
+              </property>
+            </widget>
+          </item>
+          <item alignment="Qt::AlignVCenter">
+            <widget class="QToolButton" name="syncButton">
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="toolTip">
+                <string>Local document backup</string>
+              </property>
+              <property name="icon">
+                <iconset resource="../../../resources/ui_art.qrc">
+                  <normaloff>:/ui-art/top_syncStatus.png</normaloff>
+                  <activeoff>:/ui-art/top_syncStatus_hover.png</activeoff>
+                  <normalon>:/ui-art/top_syncStatus_hover.png</normalon>
+                  <disabledoff>:/ui-art/top_syncStatus_disabled.png</disabledoff>
+                </iconset>
+              </property>
+            </widget>
+          </item>
+          <item alignment="Qt::AlignVCenter">
+            <widget class="QToolButton" name="jobsButton">
+              <property name="sizePolicy">
+                <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                </sizepolicy>
+              </property>
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>96</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="text">
+                <string />
+              </property>
+              <property name="toolButtonStyle">
+                <enum>Qt::ToolButtonTextBesideIcon</enum>
+              </property>
+              <property name="popupMode">
+                <enum>QToolButton::InstantPopup</enum>
+              </property>
+              <property name="toolTip">
+                <string>File Activity / Job Status</string>
+              </property>
+              <property name="styleSheet">
+                <string>QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
+              </property>
+              <property name="icon">
+                <iconset resource="../../../resources/ui_art.qrc">
+                  <normaloff>:/ui-art/top_jobClock.png</normaloff>
+                  <activeoff>:/ui-art/top_jobClock_hover.png</activeoff>
+                  <normalon>:/ui-art/top_jobClock_hover.png</normalon>
+                  <disabledoff>:/ui-art/top_jobClock_disabled.png</disabledoff>
+                </iconset>
+              </property>
+            </widget>
+          </item>
+          <item alignment="Qt::AlignVCenter">
+            <widget class="QToolButton" name="notificationsButton">
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="popupMode">
+                <enum>QToolButton::InstantPopup</enum>
+              </property>
+              <property name="toolTip">
+                <string>Notifications</string>
+              </property>
+              <property name="styleSheet">
+                <string>QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
+              </property>
+              <property name="icon">
+                <iconset resource="../../../resources/ui_art.qrc">
+                  <normaloff>:/ui-art/top_bell.png</normaloff>
+                  <activeoff>:/ui-art/top_bell_hover.png</activeoff>
+                  <normalon>:/ui-art/top_bell_hover.png</normalon>
+                  <disabledoff>:/ui-art/top_bell_disabled.png</disabledoff>
+                </iconset>
+              </property>
+            </widget>
+          </item>
+          <item alignment="Qt::AlignVCenter">
+            <widget class="QToolButton" name="helpButton">
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>26</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="toolTip">
+                <string>Help &amp; About NCAD</string>
+              </property>
+              <property name="icon">
+                <iconset resource="../../../resources/ui_art.qrc">
+                  <normaloff>:/ui-art/top_helpCircle.png</normaloff>
+                  <activeoff>:/ui-art/top_helpCircle_hover.png</activeoff>
+                  <normalon>:/ui-art/top_helpCircle_hover.png</normalon>
+                  <disabledoff>:/ui-art/top_helpCircle_disabled.png</disabledoff>
+                </iconset>
+              </property>
+            </widget>
+          </item>
+          <item alignment="Qt::AlignVCenter">
+            <widget class="QToolButton" name="avatarButton">
+              <property name="minimumSize">
+                <size>
+                  <width>24</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>24</width>
+                  <height>24</height>
+                </size>
+              </property>
+              <property name="text">
+                <string>VT</string>
+              </property>
+              <property name="popupMode">
+                <enum>QToolButton::InstantPopup</enum>
+              </property>
+              <property name="toolTip">
+                <string>Account</string>
+              </property>
+              <property name="styleSheet">
+                <string>QToolButton { background: #D2D0D1; color: #020300; border: none; border-radius: 12px; font: 700 9px "Segoe UI"; padding: 0px; } QToolButton:hover { background: rgba(210, 208, 209, 220); } QToolButton:pressed { background: rgba(210, 208, 209, 180); } QToolButton::menu-indicator { image: none; width: 0px; height: 0px; }</string>
+              </property>
+            </widget>
+          </item>
+        </layout>
       </item>
     </layout>
     <widget class="QMenu" name="fileMenu">
+      <property name="toolTipsVisible"><bool>true</bool></property>
       <property name="title">
         <string>File</string>
       </property>
+      <widget class="QMenu" name="recentMenu">
+        <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/open.png</normaloff></iconset></property>
+        <property name="title"><string>Open Recent</string></property>
+        <property name="toolTipsVisible"><bool>true</bool></property>
+        <addaction name="actionRecentEmpty" />
+        <addaction name="separator" />
+        <addaction name="actionClearRecent" />
+      </widget>
       <addaction name="actionNewDesign" />
       <addaction name="actionOpen" />
+      <addaction name="recentMenu" />
       <addaction name="actionImport" />
       <addaction name="separator" />
       <addaction name="actionSave" />
@@ -731,12 +723,17 @@ QWidget[class="docTab"][active="true"] {
         <string>Jobs</string>
       </property>
       <addaction name="actionJobsEmpty" />
+      <addaction name="separator" />
+      <addaction name="actionActivity" />
     </widget>
     <widget class="QMenu" name="notificationsMenu">
       <property name="title">
         <string>Notifications</string>
       </property>
       <addaction name="actionNotificationsEmpty" />
+      <addaction name="separator" />
+      <addaction name="actionNotificationHistory" />
+      <addaction name="actionClearNotifications" />
     </widget>
     <widget class="QMenu" name="accountMenu">
       <property name="title">
@@ -822,6 +819,7 @@ QWidget[class="docTab"][active="true"] {
       <property name="iconVisibleInMenu">
         <bool>true</bool>
       </property>
+      <property name="shortcut"><string>Ctrl+Shift+E</string></property>
     </action>
     <action name="actionRepeat">
       <property name="icon">
@@ -835,6 +833,8 @@ QWidget[class="docTab"][active="true"] {
       <property name="iconVisibleInMenu">
         <bool>true</bool>
       </property>
+      <property name="enabled"><bool>false</bool></property>
+      <property name="toolTip"><string>Requires the modeling command backend.</string></property>
     </action>
     <action name="actionSearch">
       <property name="icon">
@@ -848,6 +848,7 @@ QWidget[class="docTab"][active="true"] {
       <property name="iconVisibleInMenu">
         <bool>true</bool>
       </property>
+      <property name="shortcut"><string>Ctrl+K</string></property>
     </action>
     <action name="actionCancel">
       <property name="icon">
@@ -861,6 +862,8 @@ QWidget[class="docTab"][active="true"] {
       <property name="iconVisibleInMenu">
         <bool>true</bool>
       </property>
+      <property name="enabled"><bool>false</bool></property>
+      <property name="toolTip"><string>Cancel the current command preview or active tool.</string></property>
     </action>
     <action name="actionFinish">
       <property name="icon">
@@ -874,6 +877,8 @@ QWidget[class="docTab"][active="true"] {
       <property name="iconVisibleInMenu">
         <bool>true</bool>
       </property>
+      <property name="enabled"><bool>false</bool></property>
+      <property name="toolTip"><string>Requires the modeling command backend.</string></property>
     </action>
     <action name="actionRecompute">
       <property name="icon">
@@ -882,7 +887,7 @@ QWidget[class="docTab"][active="true"] {
         </iconset>
       </property>
       <property name="text">
-        <string>Recompute Design</string>
+        <string>Recompute Geometry</string>
       </property>
       <property name="iconVisibleInMenu">
         <bool>true</bool>
@@ -900,6 +905,8 @@ QWidget[class="docTab"][active="true"] {
       <property name="iconVisibleInMenu">
         <bool>true</bool>
       </property>
+      <property name="enabled"><bool>false</bool></property>
+      <property name="toolTip"><string>Requires the modeling command backend.</string></property>
     </action>
     <action name="actionClose">
       <property name="icon">
@@ -913,6 +920,7 @@ QWidget[class="docTab"][active="true"] {
       <property name="iconVisibleInMenu">
         <bool>true</bool>
       </property>
+      <property name="shortcut"><string>Ctrl+W</string></property>
     </action>
     <action name="actionUndoEmpty">
       <property name="icon">
@@ -921,7 +929,7 @@ QWidget[class="docTab"][active="true"] {
         </iconset>
       </property>
       <property name="text">
-        <string>No history yet (backend stub)</string>
+        <string>No undo history</string>
       </property>
       <property name="iconVisibleInMenu">
         <bool>true</bool>
@@ -937,7 +945,7 @@ QWidget[class="docTab"][active="true"] {
         </iconset>
       </property>
       <property name="text">
-        <string>Nothing to redo (backend stub)</string>
+        <string>No redo history</string>
       </property>
       <property name="iconVisibleInMenu">
         <bool>true</bool>
@@ -953,7 +961,7 @@ QWidget[class="docTab"][active="true"] {
         </iconset>
       </property>
       <property name="text">
-        <string>No background jobs (backend not connected)</string>
+        <string>No recent file operations</string>
       </property>
       <property name="iconVisibleInMenu">
         <bool>true</bool>
@@ -998,7 +1006,7 @@ QWidget[class="docTab"][active="true"] {
         </iconset>
       </property>
       <property name="text">
-        <string>Account Profile</string>
+        <string>Local Profile</string>
       </property>
       <property name="iconVisibleInMenu">
         <bool>true</bool>
@@ -1016,6 +1024,55 @@ QWidget[class="docTab"][active="true"] {
       <property name="iconVisibleInMenu">
         <bool>true</bool>
       </property>
+    </action>
+    <action name="actionUndo">
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/undo.png</normaloff></iconset></property>
+      <property name="text"><string>Undo</string></property>
+      <property name="shortcut"><string>Ctrl+Z</string></property>
+    </action>
+    <action name="actionRedo">
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/redo.png</normaloff></iconset></property>
+      <property name="text"><string>Redo</string></property>
+      <property name="shortcut"><string>Ctrl+Y</string></property>
+    </action>
+    <action name="actionRecentEmpty">
+      <property name="text"><string>No recent files</string></property>
+      <property name="enabled"><bool>false</bool></property>
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/open.png</normaloff></iconset></property>
+    </action>
+    <action name="actionClearRecent">
+      <property name="text"><string>Clear Recent Files</string></property>
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/delete.png</normaloff></iconset></property>
+    </action>
+    <action name="actionActivity">
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/clock.png</normaloff></iconset></property>
+      <property name="text"><string>View Activity</string></property>
+    </action>
+    <action name="actionNotificationHistory">
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/bell.png</normaloff></iconset></property>
+      <property name="text"><string>View Notifications</string></property>
+    </action>
+    <action name="actionClearNotifications">
+      <property name="text"><string>Clear Notifications</string></property>
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/delete.png</normaloff></iconset></property>
+    </action>
+    <action name="actionHome">
+      <property name="text"><string>Home</string></property>
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/home.png</normaloff></iconset></property>
+    </action>
+    <action name="actionBackup">
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/sync.png</normaloff></iconset></property>
+      <property name="text"><string>Local Backup</string></property>
+      <property name="shortcut"><string>Ctrl+Shift+B</string></property>
+    </action>
+    <action name="actionHelp">
+      <property name="text"><string>Help / About NCAD</string></property>
+      <property name="shortcut"><string>F1</string></property>
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/generic_tool.png</normaloff></iconset></property>
+    </action>
+    <action name="actionDataPanel">
+      <property name="text"><string>Toggle Design Browser</string></property>
+      <property name="icon"><iconset resource="../../../resources/menu_icons.qrc"><normaloff>:/menu-icons/groups.png</normaloff></iconset></property>
     </action>
   </widget>
   <customwidgets>

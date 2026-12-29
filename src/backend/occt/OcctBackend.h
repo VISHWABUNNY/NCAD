@@ -15,12 +15,19 @@ struct CadState {
     QVector<CadBody> bodies;
     QString selectedBody;
     PlaneVisibility planes;
+    qint64 revision = 0;
+};
+struct CadHistoryEntry {
+    CadState state;
+    QString label;
 };
 struct CadDocument {
     DocumentInfo info;
     CadState scene;
-    QVector<CadState> undo;
-    QVector<CadState> redo;
+    QVector<CadHistoryEntry> undo;
+    QVector<CadHistoryEntry> redo;
+    qint64 savedRevision = -1;
+    qint64 nextRevision = 1;
 };
 
 class OcctDocumentService final : public IDocumentService {
@@ -39,11 +46,15 @@ public:
     FileResult importFile(const QString &path) override;
     FileResult saveAs(const QString &path) override;
     FileResult exportFile(const QString &path) override;
+    QStringList undoHistory() const override;
+    QStringList redoHistory() const override;
+    FileResult backupDocument(const QString &id, const QString &path) override;
+    FileResult recompute() override;
     void undo() override;
     void redo() override;
     CadDocument *active();
     const CadDocument *active() const;
-    void checkpoint();
+    void checkpoint(const QString &label);
     void changed(bool markDirty = true);
 signals:
     void sceneUpdated();

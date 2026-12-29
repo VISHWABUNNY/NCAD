@@ -82,7 +82,7 @@
                   </size>
                 </property>
                 <property name="styleSheet">
-                  <string>QPushButton { background: rgba(58,65,78,220); border: 1px solid rgba(92,102,120,210); border-radius: 2px; color: #e4e7ee; font: 10px "Segoe UI"; padding: 1px 8px; } QPushButton:hover { background: rgba(74,82,98,240); }</string>
+                  <string>QPushButton { background: rgba(210, 208, 209, 16); border: 1px solid rgba(210, 208, 209, 65); border-radius: 2px; color: #D2D0D1; font: 10px "Segoe UI"; padding: 1px 8px; } QPushButton:hover { background: rgba(210, 208, 209, 30); }</string>
                 </property>
               </widget>
             </item>
@@ -111,7 +111,7 @@
                   </size>
                 </property>
                 <property name="styleSheet">
-                  <string>QPushButton { background: rgba(58,65,78,220); border: 1px solid rgba(92,102,120,210); border-radius: 2px; color: #e4e7ee; font: 10px "Segoe UI"; padding: 1px 8px; } QPushButton:hover { background: rgba(74,82,98,240); }</string>
+                  <string>QPushButton { background: rgba(210, 208, 209, 16); border: 1px solid rgba(210, 208, 209, 65); border-radius: 2px; color: #D2D0D1; font: 10px "Segoe UI"; padding: 1px 8px; } QPushButton:hover { background: rgba(210, 208, 209, 30); }</string>
                 </property>
               </widget>
             </item>

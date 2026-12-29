@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "backend/occt/OcctBackend.h"
 #include "ui/SplashScreen.h"
+#include "ui/ThemePalette.h"
 
 #include <QApplication>
 #include <QIcon>
@@ -8,7 +9,11 @@
 
 int main(int argc, char *argv[])
 {
+    // Keep Qt file dialogs in the application palette, not the OS accent theme.
+    QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QApplication app(argc, argv);
+    app.setStyle(QStringLiteral("Fusion"));
+    app.setPalette(ncad::theme::applicationPalette());
     app.setWindowIcon(QIcon(QStringLiteral(":/brand/ncad_icon.png")));
 
     ncad::OcctBackendHost backend;

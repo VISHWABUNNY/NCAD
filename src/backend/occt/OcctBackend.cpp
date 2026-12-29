@@ -217,7 +217,7 @@ FileResult OcctDocumentService::openFile(const QString &path)
     CadDocument doc=fresh({}, QFileInfo(full).completeBaseName());
     if (native) {
         const auto result=readNative(full,doc); if(!result.ok) return result;
-        doc.info.filePath=full; doc.info.dirty=false;
+        doc.info.filePath=full; doc.info.dirty=false; doc.savedRevision=doc.scene.revision;
     } else {
         TopoDS_Shape shape; const auto result=cad::readShape(full,shape); if(!result.ok) return result;
         addShape(doc, QFileInfo(full).completeBaseName(), shape);
@@ -234,7 +234,7 @@ FileResult OcctDocumentService::importFile(const QString &path)
         CadDocument doc=fresh({},QFileInfo(path).completeBaseName()); addShape(doc,doc.info.name,shape);
         m_documents.append(doc); m_active=m_documents.size()-1; notify(true);
     } else {
-        checkpoint(); addShape(*active(),QFileInfo(path).completeBaseName(),shape); changed();
+        checkpoint(QStringLiteral("Import %1").arg(QFileInfo(path).fileName())); addShape(*active(),QFileInfo(path).completeBaseName(),shape); changed();
     }
     emit statusMessage(QStringLiteral("Imported %1").arg(QFileInfo(path).fileName())); return ok();
 }
@@ -248,6 +248,7 @@ FileResult OcctDocumentService::saveAs(const QString &path)
         return fail(QStringLiteral("This project is already open in another tab."));
     auto result=writeNative(full,*active()); if(!result.ok) return result;
     active()->info.filePath=full; active()->info.name=QFileInfo(full).completeBaseName(); active()->info.dirty=false;
+    active()->savedRevision=active()->scene.revision;
     notify(true); emit statusMessage(QStringLiteral("Saved %1").arg(full)); return ok();
 }
 void OcctDocumentService::saveDocument()
@@ -262,25 +263,88 @@ FileResult OcctDocumentService::exportFile(const QString &path)
     if(result.ok) emit statusMessage(QStringLiteral("Exported %1").arg(path));
     return result;
 }
-void OcctDocumentService::checkpoint()
+QStringList OcctDocumentService::undoHistory() const
 {
-    if(!active()) return;
-    auto &d=*active(); d.undo.append(d.scene); if(d.undo.size()>50) d.undo.removeFirst(); d.redo.clear();
+    QStringList labels;
+    if (const auto *doc = active())
+        for (auto it = doc->undo.crbegin(); it != doc->undo.crend(); ++it) labels.append(it->label);
+    return labels;
+}
+QStringList OcctDocumentService::redoHistory() const
+{
+    QStringList labels;
+    if (const auto *doc = active())
+        for (auto it = doc->redo.crbegin(); it != doc->redo.crend(); ++it) labels.append(it->label);
+    return labels;
+}
+FileResult OcctDocumentService::backupDocument(const QString &id, const QString &path)
+{
+    const QString full = canonicalPath(path);
+    if (QFileInfo(full).suffix().compare(QStringLiteral("ncad"), Qt::CaseInsensitive) != 0 ||
+        QFileInfo::exists(full))
+        return fail(QStringLiteral("A backup requires a new .ncad destination."));
+    for (const auto &doc : m_documents)
+        if (!doc.info.filePath.isEmpty() &&
+            doc.info.filePath.compare(full, Qt::CaseInsensitive) == 0)
+            return fail(QStringLiteral("Backup cannot overwrite an open project."));
+    for (const auto &doc : m_documents)
+        if (doc.info.id == id) return writeNative(full, doc);
+    return fail(QStringLiteral("The document is no longer open."));
+}
+FileResult OcctDocumentService::recompute()
+{
+    auto *doc = active();
+    if (!doc) return fail(QStringLiteral("No active document."));
+    // Rebuild the stored transforms atomically. Parametric feature recompute is not yet implemented.
+    auto candidate = doc->scene;
+    try {
+        for (auto &body : candidate.bodies) {
+            if (!cad::hasGeometry(body.original) || !validTransform(body.state.transform))
+                return fail(QStringLiteral("Invalid source geometry: %1").arg(body.state.name));
+            body.shape = transformed(body.original, body.state.transform);
+            if (!cad::hasGeometry(body.shape))
+                return fail(QStringLiteral("Recompute failed: %1").arg(body.state.name));
+        }
+    } catch (const Standard_Failure &e) { return fail(QString::fromUtf8(e.GetMessageString())); }
+    doc->scene = candidate;
+    changed(false);
+    return ok();
+}
+void OcctDocumentService::checkpoint(const QString &label)
+{
+    if (!active()) return;
+    auto &d = *active();
+    d.undo.append({d.scene, label});
+    if (d.undo.size() > 50) d.undo.removeFirst();
+    d.redo.clear();
 }
 void OcctDocumentService::changed(bool markDirty)
 {
-    if(active() && markDirty) active()->info.dirty=true;
+    if (auto *doc = active()) {
+        if (markDirty) doc->scene.revision = doc->nextRevision++;
+        doc->info.dirty = doc->scene.revision != doc->savedRevision;
+    }
     notify(true);
 }
 void OcctDocumentService::undo()
 {
-    if(!canUndo()) return;
-    auto &d=*active(); d.redo.append(d.scene); d.scene=d.undo.takeLast(); changed();
+    if (!canUndo()) return;
+    auto &d = *active();
+    auto entry = d.undo.takeLast();
+    d.redo.append({d.scene, entry.label});
+    d.scene = entry.state;
+    changed(false);
+    emit statusMessage(QStringLiteral("Undid %1").arg(entry.label));
 }
 void OcctDocumentService::redo()
 {
-    if(!canRedo()) return;
-    auto &d=*active(); d.undo.append(d.scene); d.scene=d.redo.takeLast(); changed();
+    if (!canRedo()) return;
+    auto &d = *active();
+    auto entry = d.redo.takeLast();
+    d.undo.append({d.scene, entry.label});
+    d.scene = entry.state;
+    changed(false);
+    emit statusMessage(QStringLiteral("Redid %1").arg(entry.label));
 }
 
 OcctSceneService::OcctSceneService(OcctDocumentService *documents,QObject *parent)
@@ -305,24 +369,24 @@ void OcctSceneService::selectBody(const QString &name)
 void OcctSceneService::setBodyVisibility(const QString &name,bool visible)
 {
     auto *body=findBody(name); if(!body||body->state.visible==visible) return;
-    m_documents->checkpoint(); body=findBody(name); body->state.visible=visible; m_documents->changed();
+    m_documents->checkpoint(QStringLiteral("Change visibility: %1").arg(name)); body=findBody(name); body->state.visible=visible; m_documents->changed();
 }
 void OcctSceneService::setAllBodiesVisible(bool visible)
 {
     auto *doc=m_documents->active(); if(!doc) return;
     bool change=false; for(const auto &b:doc->scene.bodies) if(b.state.visible!=visible) change=true;
     if(!change)return;
-    m_documents->checkpoint(); for(auto &b:doc->scene.bodies)b.state.visible=visible; m_documents->changed();
+    m_documents->checkpoint(QStringLiteral("Change all body visibility")); for(auto &b:doc->scene.bodies)b.state.visible=visible; m_documents->changed();
 }
 void OcctSceneService::isolateBody(const QString &name)
 {
     auto *doc=m_documents->active(); if(!doc||!findBody(name))return;
-    m_documents->checkpoint(); for(auto &b:doc->scene.bodies)b.state.visible=b.state.name==name; m_documents->changed();
+    m_documents->checkpoint(QStringLiteral("Isolate %1").arg(name)); for(auto &b:doc->scene.bodies)b.state.visible=b.state.name==name; m_documents->changed();
 }
 void OcctSceneService::removeBody(const QString &name)
 {
     auto *doc=m_documents->active(); if(!doc||!findBody(name)) return;
-    m_documents->checkpoint();
+    m_documents->checkpoint(QStringLiteral("Remove %1").arg(name));
     for(int i=0;i<doc->scene.bodies.size();++i) if(doc->scene.bodies[i].state.name==name){doc->scene.bodies.removeAt(i);break;}
     if(doc->scene.selectedBody==name)doc->scene.selectedBody.clear();
     m_documents->changed();
@@ -330,7 +394,7 @@ void OcctSceneService::removeBody(const QString &name)
 void OcctSceneService::setBodyMaterial(const QString &name,const QString &material)
 {
     auto *body=findBody(name); if(!body||body->state.material==material) return;
-    m_documents->checkpoint(); body=findBody(name); body->state.material=material; m_documents->changed();
+    m_documents->checkpoint(QStringLiteral("Change material: %1").arg(name)); body=findBody(name); body->state.material=material; m_documents->changed();
 }
 void OcctSceneService::setBodyTransform(const QString &name,const Transform &t)
 {
@@ -342,12 +406,13 @@ void OcctSceneService::setBodyTransform(const QString &name,const Transform &t)
     try {
         const TopoDS_Shape next=transformed(body->original,t);
         if(!cad::hasGeometry(next)) { emit statusMessage(QStringLiteral("Transformation failed.")); emit bodyStateChanged(body->state); return; }
-        m_documents->checkpoint(); body=findBody(name); body->state.transform=t; body->shape=next; m_documents->changed();
+        m_documents->checkpoint(QStringLiteral("Transform %1").arg(name)); body=findBody(name); body->state.transform=t; body->shape=next; m_documents->changed();
     } catch(const Standard_Failure &e) { emit statusMessage(QString::fromUtf8(e.GetMessageString())); emit bodyStateChanged(body->state); }
 }
 void OcctSceneService::setPlaneVisibility(const PlaneVisibility &v)
 {
     auto *doc=m_documents->active(); if(!doc||doc->scene.planes==v) return;
+    m_documents->checkpoint(QStringLiteral("Change origin plane visibility"));
     doc->scene.planes=v; m_documents->changed();
 }
 void OcctSceneService::requestPlaneFromFace() { emit statusMessage(QStringLiteral("Plane from face is not implemented yet.")); }

@@ -25,24 +25,24 @@
     <property name="styleSheet">
       <string>
 #ribbon {
-    background: #272b33;
-    border: 1px solid #353a44;
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 9px;
 }
 #workspaceButton {
-    background: #2f343e;
-    border: 1px solid #454b57;
+    background: rgba(210, 208, 209, 16);
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 6px;
-    color: #eef0f4;
+    color: #D2D0D1;
     font: 600 11px "Segoe UI";
     padding: 0px 18px 0px 8px;
 }
 #workspaceButton:hover {
-    background: #373d48;
-    border-color: #565d6b;
+    background: rgba(210, 208, 209, 30);
+    border-color: rgba(210, 208, 209, 130);
 }
 #workspaceButton:pressed {
-    background: #2c3038;
+    background: rgba(210, 208, 209, 40);
 }
 #workspaceButton::menu-indicator {
     image: url(:/brand/chevron_down.png);
@@ -57,45 +57,46 @@
     border: none;
     border-bottom: 2px solid transparent;
     border-radius: 0px;
-    color: #b4b9c4;
+    color: #D2D0D1;
     font: 600 10px "Segoe UI";
     padding: 4px 10px 3px 10px;
     min-height: 16px;
 }
 #tabsContainer QPushButton:hover {
-    color: #f0f2f6;
-    background: #30353f;
+    color: #D2D0D1;
+    background: rgba(210, 208, 209, 30);
 }
 #tabsContainer QPushButton:checked {
-    color: #ffffff;
-    border-bottom: 2px solid #f4f5f7;
+    color: #D2D0D1;
+    border-bottom: 2px solid #D2D0D1;
     background: transparent;
 }
 #tabsContainer QPushButton[contextual="true"] {
-    color: #7db4e0;
+    color: #D2D0D1;
+    font-style: italic;
 }
 #tabsContainer QPushButton[contextual="true"]:checked {
-    color: #b4dcff;
-    border-bottom: 2px solid #6ea8d8;
+    color: #D2D0D1;
+    border-bottom: 2px solid #D2D0D1;
 }
 #toolbarCustomizeButton {
     background: transparent;
     border: none;
     border-radius: 3px;
-    color: #9da4b2;
+    color: rgba(210, 208, 209, 205);
     font: 600 11px "Segoe UI";
     padding: 0px 6px;
 }
 #toolbarCustomizeButton:hover {
-    background: #353a45;
-    color: #f2f3f6;
+    background: rgba(210, 208, 209, 30);
+    color: #D2D0D1;
 }
 #toolbarCustomizeButton::menu-indicator {
     image: none;
     width: 0px;
 }
 #tabsDivider {
-    background: #383e49;
+    background: rgba(210, 208, 209, 55);
     min-height: 1px;
     max-height: 1px;
 }
@@ -106,28 +107,28 @@ QToolButton[class="ribbonTool"] {
     padding: 2px;
 }
 QToolButton[class="ribbonTool"]:hover {
-    background: #353a45;
-    border-color: #464d5b;
+    background: rgba(210, 208, 209, 30);
+    border-color: rgba(210, 208, 209, 130);
 }
 QToolButton[class="ribbonTool"]:pressed {
-    background: #2f343e;
+    background: rgba(210, 208, 209, 40);
 }
 QToolButton[class="ribbonTool"]:checked,
 QToolButton[class="ribbonTool"][highlighted="true"] {
-    background: #2f4556;
-    border: 1px solid #4e738c;
+    background: rgba(210, 208, 209, 52);
+    border: 1px solid rgba(210, 208, 209, 190);
 }
 QToolButton[class="ribbonGroupLabel"] {
     background: transparent;
     border: none;
     border-radius: 3px;
-    color: #b5bac6;
+    color: rgba(210, 208, 209, 205);
     font: 600 9px "Segoe UI";
     padding: 1px 10px 1px 4px;
 }
 QToolButton[class="ribbonGroupLabel"]:hover {
-    background: #353a45;
-    color: #f2f3f6;
+    background: rgba(210, 208, 209, 30);
+    color: #D2D0D1;
 }
 QToolButton[class="ribbonGroupLabel"]::menu-indicator {
     image: url(:/brand/chevron_down.png);
@@ -138,7 +139,7 @@ QToolButton[class="ribbonGroupLabel"]::menu-indicator {
     right: 2px;
 }
 QFrame[class="ribbonSep"] {
-    background: #3a404c;
+    background: rgba(210, 208, 209, 55);
     min-width: 1px;
     max-width: 1px;
     margin-top: 4px;

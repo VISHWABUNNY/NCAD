@@ -88,6 +88,7 @@ ViewportController::ViewportController(Ui::NCAD *ui,
         if (m_navBar) {
             m_navBar->setActiveToolId(toolId);
         }
+        emit commandCancellationAvailable(canCancelActiveCommand());
     });
     connect(m_commands, &ICommandService::commandExecuted, this, [this](const QString &cmdId, const QString &) {
         const QString display = toolDisplayName(cmdId);
@@ -166,6 +167,22 @@ void ViewportController::showCommandSearchPopup()
     mountActivePopup(popup);
 }
 
+bool ViewportController::canCancelActiveCommand() const
+{
+    const auto tool = m_commands->activeToolId();
+    return (m_activePopup && !m_activePopup->isHidden()) ||
+           (!tool.isEmpty() && tool != QStringLiteral("select"));
+}
+
+void ViewportController::cancelActiveCommand()
+{
+    const bool sketch = m_activePopup && m_activePopup->isSketchPalette();
+    if (m_activePopup && !m_activePopup->isHidden()) m_activePopup->cancelFromContext();
+    if (sketch) m_ui->ribbon->setContextualMode(ContextualMode::None);
+    m_commands->setActiveTool(QStringLiteral("select"));
+    emit commandCancellationAvailable(canCancelActiveCommand());
+}
+
 void ViewportController::showContextMenu(const ContextMenuRequest &request)
 {
     const bool hasPopup = m_activePopup && !m_activePopup->isHidden();
@@ -187,16 +204,17 @@ void ViewportController::showContextMenu(const ContextMenuRequest &request)
             if (m_documents && cmdId == QStringLiteral("redo") && m_documents->canRedo()) m_documents->redo();
             return;
         }
-        if (cmdId == QStringLiteral("accept_command") || cmdId == QStringLiteral("finish_sketch") ||
-            cmdId == QStringLiteral("cancel_command")) {
-            const bool cancel = cmdId == QStringLiteral("cancel_command");
+        if (cmdId == QStringLiteral("cancel_command")) {
+            cancelActiveCommand();
+            return;
+        }
+        if (cmdId == QStringLiteral("accept_command") || cmdId == QStringLiteral("finish_sketch")) {
             const bool isSketch = m_activePopup && m_activePopup->isSketchPalette();
             if (m_activePopup && !m_activePopup->isHidden()) {
-                if (cancel) m_activePopup->cancelFromContext();
-                else m_activePopup->acceptFromContext();
+                m_activePopup->acceptFromContext();
             }
             if (isSketch) m_ui->ribbon->setContextualMode(ContextualMode::None);
-            if (cancel || isSketch) m_commands->setActiveTool(QStringLiteral("select"));
+            if (isSketch) m_commands->setActiveTool(QStringLiteral("select"));
             return;
         }
         if (cmdId == QStringLiteral("pan") || cmdId == QStringLiteral("zoom")) {
@@ -370,6 +388,7 @@ void ViewportController::setupBottomOverlays()
     m_navBar->setActiveToolId(m_commands->activeToolId());
     connect(m_ui->timeline, &TimelineWidget::collapsedChanged, this, [this](bool) {
         layoutBottomOverlays();
+        layoutRightOverlays();
     });
     connect(m_navBar, &ViewportNavBar::toolSelected, m_commands, &ICommandService::setActiveTool);
     connect(m_navBar, &ViewportNavBar::fitRequested, m_viewport, &IViewportService::fitToView);
@@ -403,8 +422,8 @@ void ViewportController::layoutBottomOverlays()
 
     m_ui->viewportOverlayLayout->setContentsMargins(8, 8, 10, timelineHeight + timelineInset + 8);
     m_ui->timeline->setGeometry(timelineInset,
-                                qMax(0, m_canvas->height() - timelineHeight - timelineInset),
-                                qMax(0, m_canvas->width() - timelineInset * 2), timelineHeight);
+                                qMax(0, h - timelineHeight - timelineInset),
+                                qMax(0, w - timelineInset * 2), timelineHeight);
     m_ui->timeline->raise();
 
     if (m_commentsBar) {
@@ -423,12 +442,18 @@ void ViewportController::layoutRightOverlays()
     const int w = m_ui->viewportHost->width();
     m_ui->viewHomeButton->move(qMax(10, w - 159), 12);
     m_ui->viewHomeButton->raise();
-    const int propsTopY = 160; // clearance for the native OCCT view cube
+    const int bottomControls = qMax(m_ui->commentsBar->height(), m_ui->navBar->height());
+    const int bottomLimit = qMax(32, m_ui->viewportHost->height()
+                                  - m_ui->timeline->height() - bottomControls - 24);
+    // Reserve the ViewCube clearance on normal windows. On a short window,
+    // raise the palette enough to keep a usable scrollable body.
+    const int propsTopY = qMin(160, qMax(10, bottomLimit - 140));
+    const int availableHeight = qMax(24, bottomLimit - propsTopY);
+    m_ui->browser->setAvailableHeight(qMax(24, bottomLimit - 10));
 
     const bool propsShown = m_properties && !m_properties->isHidden();
     if (propsShown) {
-        m_properties->layout()->activate();
-        m_properties->adjustSize();
+        m_properties->setAvailableHeight(availableHeight);
         m_properties->move(qMax(10, w - m_properties->width() - 10), propsTopY);
         m_properties->raise();
     }
@@ -438,6 +463,7 @@ void ViewportController::layoutRightOverlays()
         m_propertiesRestoreBtn->raise();
     }
     if (m_activePopup && !m_activePopup->isHidden()) {
+        m_activePopup->setAvailableHeight(availableHeight);
         const int offsetX = propsShown ? (m_properties->width() + 20) : 10;
         m_activePopup->move(qMax(10, w - m_activePopup->width() - offsetX), propsTopY);
         m_activePopup->raise();
@@ -457,6 +483,7 @@ void ViewportController::mountActivePopup(CommandPalettePopup *popup)
     connect(popup, &QObject::destroyed, this, [this, popup]() {
         if (m_activePopup == popup) {
             m_activePopup = nullptr;
+            emit commandCancellationAvailable(canCancelActiveCommand());
         }
     });
     connect(popup, &CommandPalettePopup::actionAccepted, this, [this](const QString &summary) {
@@ -465,6 +492,7 @@ void ViewportController::mountActivePopup(CommandPalettePopup *popup)
 
     popup->show();
     layoutRightOverlays();
+    emit commandCancellationAvailable(canCancelActiveCommand());
 }
 
 void ViewportController::syncViewPreset(ViewPreset preset)

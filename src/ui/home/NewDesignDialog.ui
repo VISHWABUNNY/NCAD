@@ -25,66 +25,66 @@
     <property name="styleSheet">
       <string>
 QDialog#newDesignDialog {
-    background: #414d61;
-    border: 1px solid #6a778b;
-    color: #eef2f7;
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
+    color: #D2D0D1;
     font: 12px "Segoe UI";
 }
 QWidget#dialogHeader {
-    background: #3a4659;
-    border-bottom: 1px solid #59677b;
+    background: #020300;
+    border-bottom: 1px solid rgba(210, 208, 209, 65);
 }
 QLabel#dialogTitle {
-    color: #f5f6f9;
+    color: #D2D0D1;
     font: 600 16px "Segoe UI";
 }
 QToolButton#dialogClose {
     background: transparent;
     border: none;
-    color: #c5ceda;
+    color: #D2D0D1;
     font: 18px "Segoe UI";
     min-width: 24px;
     min-height: 24px;
 }
 QToolButton#dialogClose:hover {
-    background: #536075;
-    color: #ffffff;
+    background: rgba(210, 208, 209, 30);
+    color: #D2D0D1;
 }
 QToolButton#partCard, QToolButton#assemblyCard, QToolButton#hybridCard, QToolButton#drawingCard, QToolButton#electronicsCard, QToolButton#libraryCard {
-    background: #3d485b;
-    border: 1px solid #303a4a;
-    color: #f0f3f8;
+    background: rgba(210, 208, 209, 16);
+    border: 1px solid rgba(210, 208, 209, 65);
+    color: #D2D0D1;
     font: 12px "Segoe UI";
     padding: 8px;
     text-align: left;
 }
 QToolButton#partCard:hover, QToolButton#assemblyCard:hover, QToolButton#hybridCard:hover, QToolButton#drawingCard:hover, QToolButton#electronicsCard:hover, QToolButton#libraryCard:hover {
-    background: #46556b;
-    border-color: #66778f;
+    background: rgba(210, 208, 209, 30);
+    border-color: rgba(210, 208, 209, 130);
 }
 QToolButton#partCard:checked, QToolButton#assemblyCard:checked, QToolButton#hybridCard:checked, QToolButton#drawingCard:checked, QToolButton#electronicsCard:checked, QToolButton#libraryCard:checked {
-    background: #3e5b73;
-    border: 2px solid #35b5dd;
+    background: rgba(210, 208, 209, 52);
+    border: 2px solid #D2D0D1;
 }
 QFrame#designDetails {
-    background: #3b4658;
-    border-left: 1px solid #59677b;
+    background: rgba(210, 208, 209, 16);
+    border-left: 1px solid rgba(210, 208, 209, 65);
 }
 QLabel#designDetailTitle {
-    color: #f4f6fa;
+    color: #D2D0D1;
     font: 600 13px "Segoe UI";
 }
 QLabel#designDescription {
-    color: #e0e6ef;
+    color: rgba(210, 208, 209, 205);
 }
 QLabel#unitLabel {
-    color: #edf1f7;
+    color: #D2D0D1;
 }
 QComboBox#unitCombo {
-    background: #303a4a;
-    border: 1px solid #56647a;
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 2px;
-    color: #f0f3f8;
+    color: #D2D0D1;
     padding: 5px 8px;
     min-width: 190px;
 }
@@ -93,33 +93,33 @@ QComboBox#unitCombo::drop-down {
     width: 22px;
 }
 QLabel#backendNote {
-    color: #b6c1d0;
+    color: rgba(210, 208, 209, 205);
     font: 10px "Segoe UI";
 }
 QWidget#dialogFooter {
-    background: #3a4659;
-    border-top: 1px solid #59677b;
+    background: #020300;
+    border-top: 1px solid rgba(210, 208, 209, 65);
 }
 QPushButton#cancelButton {
     background: transparent;
-    border: 1px solid #8e9bad;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 2px;
-    color: #f0f3f8;
+    color: #D2D0D1;
     padding: 6px 15px;
 }
 QPushButton#cancelButton:hover {
-    background: #4a566a;
+    background: rgba(210, 208, 209, 30);
 }
 QPushButton#createButton {
-    background: #149bc6;
-    border: 1px solid #1aaed8;
+    background: #D2D0D1;
+    border: 1px solid #D2D0D1;
     border-radius: 2px;
-    color: #ffffff;
+    color: #020300;
     font-weight: 600;
     padding: 6px 16px;
 }
 QPushButton#createButton:hover {
-    background: #1aaed8;
+    background: rgba(210, 208, 209, 220);
 }
 </string>
     </property>

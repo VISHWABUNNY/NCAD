@@ -113,7 +113,7 @@ CommandPalettePopup *CommandPalettePopup::createSketchPalette(QWidget *parent)
         palette->close();
     });
 
-    palette->adjustSize();
+    palette->refreshPreferredSize();
     return palette;
 }
 
@@ -251,7 +251,7 @@ CommandPalettePopup *CommandPalettePopup::createCommandPopup(const QString &comm
         palette->close();
     });
 
-    palette->adjustSize();
+    palette->refreshPreferredSize();
     return palette;
 }
 
@@ -272,7 +272,7 @@ CommandPalettePopup *CommandPalettePopup::createPreferencesPalette(QWidget *pare
         palette->close();
     });
 
-    palette->adjustSize();
+    palette->refreshPreferredSize();
     return palette;
 }
 
@@ -323,7 +323,7 @@ CommandPalettePopup *CommandPalettePopup::createCommandSearchPalette(const QStri
         palette->close();
     });
 
-    palette->adjustSize();
+    palette->refreshPreferredSize();
     input->setFocus();
     return palette;
 }

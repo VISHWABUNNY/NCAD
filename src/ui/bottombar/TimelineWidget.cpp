@@ -1,4 +1,5 @@
 #include "ui/bottombar/TimelineWidget.h"
+#include "ui/ThemePalette.h"
 #include "ui_TimelineWidget.h"
 
 #include "ui/icons/BottomBarIcons.h"
@@ -77,7 +78,7 @@ void TimelineWidget::paintEvent(QPaintEvent *event)
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing, true);
     painter.setPen(Qt::NoPen);
-    painter.setBrush(QColor(144, 156, 174, 190));
+    painter.setBrush(theme::foreground(190));
     painter.drawRoundedRect(QRectF((width() - 48) / 2.0, 0.5, 48, 3), 1.5, 1.5);
 }
 

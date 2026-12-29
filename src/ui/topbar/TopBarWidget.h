@@ -3,6 +3,8 @@
 #include "core/Types.h"
 
 #include <QVector>
+#include <QList>
+#include <QStringList>
 #include <QWidget>
 #include <memory>
 
@@ -32,6 +34,13 @@ public:
     void setUndoRedoEnabled(bool canUndo, bool canRedo);
     void setDataPanelChecked(bool visible);
     void setJobCount(int count);
+    void setHistory(const QStringList &undo, const QStringList &redo);
+    void setRecentFiles(const QStringList &paths);
+    void setActivity(const QStringList &entries);
+    void setNotifications(const QStringList &entries);
+    void setProfileName(const QString &displayName);
+    void setCommandCancellationAvailable(bool available);
+    QList<QAction *> commandActions() const;
 
 signals:
     void homeClicked();
@@ -47,15 +56,22 @@ signals:
     void undoRequested();
     void redoRequested();
     void syncClicked();
-    void extensionsClicked();
-    void pluginsClicked();
     void settingsRequested();
     void helpRequested();
     void accountActionTriggered(const QString &actionLabel);
+    void historyRequested(bool redo, int steps);
+    void recentFileRequested(const QString &path);
+    void clearRecentRequested();
+    void viewActivityRequested();
+    void viewNotificationsRequested();
+    void clearNotificationsRequested();
+    void recomputeRequested();
+    void cancelCommandRequested();
 
 private:
     void applyScaledLogo();
     void buildMenus();
+    void updateAvailability();
 
     std::unique_ptr<Ui::TopBarWidget> ui;
     DocumentTabBar *m_tabBar = nullptr;
@@ -66,6 +82,10 @@ private:
     QVector<DocumentInfo> m_documents;
     QString m_activeDocId;
     bool m_homeActive = false;
+    bool m_canUndo = false;
+    bool m_canRedo = false;
+    bool m_canCancelCommand = false;
+    QList<QAction *> m_undoRows, m_redoRows, m_recentRows, m_activityRows, m_notificationRows;
 };
 
 } // namespace ncad

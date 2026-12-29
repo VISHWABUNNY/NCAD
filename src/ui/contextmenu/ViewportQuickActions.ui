@@ -4,25 +4,25 @@
   <widget name="ViewportQuickActions" class="QWidget">
     <property name="styleSheet">
       <string>QWidget#ViewportQuickActions {
-    background: #292f39;
-    border: 1px solid #485362;
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 5px;
 }
 QToolButton {
     font: 11px "Segoe UI";
-    color: #dfe3ec;
-    border: 1px solid #46505e;
-    background: #353d49;
+    color: #D2D0D1;
+    border: 1px solid rgba(210, 208, 209, 65);
+    background: rgba(210, 208, 209, 16);
     border-radius: 3px;
     padding: 4px 5px;
 }
 QToolButton:hover, QToolButton:focus {
-    color: #ffffff;
-    background: #4a7296;
-    border-color: #6594b7;
+    color: #D2D0D1;
+    background: rgba(210, 208, 209, 30);
+    border-color: rgba(210, 208, 209, 130);
 }
-QToolButton:pressed { background: #395c7b; }
-QToolButton:disabled { color: #7d8594; background: #303641; border-color: #3a4350; }
+QToolButton:pressed { background: rgba(210, 208, 209, 40); }
+QToolButton:disabled { color: rgba(210, 208, 209, 110); background: rgba(210, 208, 209, 12); border-color: rgba(210, 208, 209, 35); }
 QToolButton#repeatButton { text-align: left; }
 </string>
     </property>

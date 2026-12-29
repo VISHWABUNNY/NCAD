@@ -25,8 +25,8 @@
     <property name="styleSheet">
       <string>
 QFrame {
-    background: rgba(45, 50, 60, 236);
-    border: 1px solid rgba(78, 86, 102, 225);
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 7px;
 }
 QFrame[collapsed="true"] {
@@ -40,10 +40,10 @@ QToolButton {
     padding: 3px;
 }
 QToolButton:hover {
-    background: rgba(255, 255, 255, 20);
+    background: rgba(210, 208, 209, 30);
 }
 QToolButton:pressed {
-    background: rgba(255, 255, 255, 32);
+    background: rgba(210, 208, 209, 40);
 }
 </string>
     </property>

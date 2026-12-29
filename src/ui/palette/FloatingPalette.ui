@@ -13,18 +13,22 @@
     <property name="styleSheet">
       <string>
 #FloatingPalette, QFrame[paletteFrame="true"] {
-    background: rgba(50, 56, 67, 236);
-    border: 1px solid rgba(78, 86, 102, 225);
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 3px;
 }
+#paletteScroll, #paletteBody {
+    background: #020300;
+    border: none;
+}
 #paletteHeader {
-    background: rgba(44, 49, 58, 244);
-    border-bottom: 1px solid rgba(70, 78, 92, 210);
+    background: #020300;
+    border-bottom: 1px solid rgba(210, 208, 209, 65);
     border-top-left-radius: 2px;
     border-top-right-radius: 2px;
 }
 #paletteTitle {
-    color: #dfe3eb;
+    color: #D2D0D1;
     font: 600 10px "Segoe UI";
     letter-spacing: 0.5px;
     background: transparent;
@@ -37,10 +41,10 @@
     padding: 2px;
 }
 #paletteMinBtn:hover, #paletteDockBtn:hover {
-    background: rgba(255, 255, 255, 24);
+    background: rgba(210, 208, 209, 30);
 }
 #paletteDivider, QFrame[paletteDivider="true"] {
-    background: rgba(74, 82, 98, 200);
+    background: rgba(210, 208, 209, 55);
     min-height: 1px;
     max-height: 1px;
     margin: 2px 6px;
@@ -48,7 +52,7 @@
 QPushButton[paletteSectionHeader="true"] {
     background: transparent;
     border: none;
-    color: #d6dbe5;
+    color: #D2D0D1;
     font: 600 11px "Segoe UI";
     text-align: left;
     padding: 1px 8px;
@@ -56,10 +60,10 @@ QPushButton[paletteSectionHeader="true"] {
     max-height: 20px;
 }
 QPushButton[paletteSectionHeader="true"]:hover {
-    color: #ffffff;
+    color: #D2D0D1;
 }
 #paletteBody QLabel {
-    color: #cfd4de;
+    color: #D2D0D1;
     font: 11px "Segoe UI";
     background: transparent;
     padding: 1px 0px;
@@ -67,10 +71,10 @@ QPushButton[paletteSectionHeader="true"]:hover {
 #paletteBody QComboBox,
 #paletteBody QDoubleSpinBox,
 #paletteBody QLineEdit {
-    background: rgba(31, 35, 42, 235);
-    border: 1px solid rgba(78, 86, 102, 210);
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 2px;
-    color: #eef1f6;
+    color: #D2D0D1;
     font: 11px "Segoe UI";
     padding: 2px 5px;
     min-height: 18px;
@@ -78,7 +82,7 @@ QPushButton[paletteSectionHeader="true"]:hover {
 #paletteBody QComboBox:focus,
 #paletteBody QDoubleSpinBox:focus,
 #paletteBody QLineEdit:focus {
-    border-color: #6ea8d8;
+    border-color: rgba(210, 208, 209, 130);
 }
 #paletteBody QComboBox {
     padding-right: 18px;
@@ -87,8 +91,8 @@ QPushButton[paletteSectionHeader="true"]:hover {
     subcontrol-origin: padding;
     subcontrol-position: top right;
     width: 16px;
-    border-left: 1px solid rgba(74, 82, 98, 160);
-    background: rgba(44, 50, 60, 210);
+    border-left: 1px solid rgba(210, 208, 209, 65);
+    background: rgba(210, 208, 209, 16);
     border-top-right-radius: 2px;
     border-bottom-right-radius: 2px;
 }
@@ -105,13 +109,13 @@ QPushButton[paletteSectionHeader="true"]:hover {
 #paletteBody QDoubleSpinBox::down-button {
     subcontrol-origin: border;
     width: 16px;
-    background: rgba(44, 50, 60, 235);
-    border-left: 1px solid rgba(74, 82, 98, 180);
+    background: rgba(210, 208, 209, 16);
+    border-left: 1px solid rgba(210, 208, 209, 65);
 }
 #paletteBody QDoubleSpinBox::up-button {
     subcontrol-position: top right;
     border-top-right-radius: 2px;
-    border-bottom: 1px solid rgba(74, 82, 98, 120);
+    border-bottom: 1px solid rgba(210, 208, 209, 65);
 }
 #paletteBody QDoubleSpinBox::down-button {
     subcontrol-position: bottom right;
@@ -119,7 +123,7 @@ QPushButton[paletteSectionHeader="true"]:hover {
 }
 #paletteBody QDoubleSpinBox::up-button:hover,
 #paletteBody QDoubleSpinBox::down-button:hover {
-    background: rgba(68, 76, 92, 245);
+    background: rgba(210, 208, 209, 30);
 }
 #paletteBody QDoubleSpinBox::up-arrow {
     image: url(:/brand/chevron_up.png);
@@ -141,11 +145,11 @@ QPushButton[paletteSectionHeader="true"]:hover {
     width: 13px;
     height: 13px;
     border-radius: 2px;
-    border: 1px solid rgba(112, 120, 136, 220);
-    background: rgba(38, 43, 52, 220);
+    border: 1px solid rgba(210, 208, 209, 65);
+    background: #020300;
 }
 #paletteBody QCheckBox::indicator:hover {
-    border-color: #dce0e8;
+    border-color: rgba(210, 208, 209, 130);
 }
 #paletteBody QCheckBox::indicator:checked {
     image: url(:/brand/checkbox_check.png);
@@ -153,22 +157,22 @@ QPushButton[paletteSectionHeader="true"]:hover {
     background: transparent;
 }
 #paletteFooter {
-    background: rgba(46, 51, 61, 240);
+    background: #020300;
     border-bottom-left-radius: 2px;
     border-bottom-right-radius: 2px;
 }
 #paletteFooter QPushButton {
-    background: rgba(58, 65, 78, 240);
-    border: 1px solid rgba(98, 108, 126, 220);
+    background: rgba(210, 208, 209, 16);
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 2px;
-    color: #e4e7ee;
+    color: #D2D0D1;
     font: 11px "Segoe UI";
     padding: 3px 10px;
     min-height: 18px;
 }
 #paletteFooter QPushButton:hover {
-    background: rgba(72, 80, 96, 245);
-    border-color: rgba(124, 136, 158, 235);
+    background: rgba(210, 208, 209, 30);
+    border-color: rgba(210, 208, 209, 130);
 }
 </string>
     </property>
@@ -310,24 +314,44 @@ QPushButton[paletteSectionHeader="true"]:hover {
         </widget>
       </item>
       <item>
-        <widget class="QWidget" name="paletteBody" native="true">
-          <layout class="QVBoxLayout" name="paletteBodyLayout">
-            <property name="leftMargin">
-              <number>0</number>
-            </property>
-            <property name="rightMargin">
-              <number>0</number>
-            </property>
-            <property name="topMargin">
-              <number>2</number>
-            </property>
-            <property name="bottomMargin">
-              <number>4</number>
-            </property>
-            <property name="spacing">
-              <number>0</number>
-            </property>
-          </layout>
+        <widget class="QScrollArea" name="paletteScroll">
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Ignored">
+              <horstretch>0</horstretch>
+              <verstretch>1</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="horizontalScrollBarPolicy">
+            <enum>Qt::ScrollBarAlwaysOff</enum>
+          </property>
+          <property name="verticalScrollBarPolicy">
+            <enum>Qt::ScrollBarAsNeeded</enum>
+          </property>
+          <property name="widgetResizable">
+            <bool>true</bool>
+          </property>
+          <widget class="QWidget" name="paletteBody">
+            <layout class="QVBoxLayout" name="paletteBodyLayout">
+              <property name="leftMargin">
+                <number>0</number>
+              </property>
+              <property name="rightMargin">
+                <number>0</number>
+              </property>
+              <property name="topMargin">
+                <number>2</number>
+              </property>
+              <property name="bottomMargin">
+                <number>4</number>
+              </property>
+              <property name="spacing">
+                <number>0</number>
+              </property>
+            </layout>
+          </widget>
         </widget>
       </item>
       <item>
@@ -378,6 +402,9 @@ QPushButton[paletteSectionHeader="true"]:hover {
         </widget>
       </item>
     </layout>
+    <property name="paletteFrame" stdset="0">
+      <bool>true</bool>
+    </property>
     <property name="paletteWidth" stdset="0">
       <number>236</number>
     </property>

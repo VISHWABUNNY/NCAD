@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>LocalBackupDialog</class>
+  <widget class="QDialog" name="LocalBackupDialog">
+
+
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>600</width>
+        <height>240</height>
+      </rect>
+    </property>
+
+
+    <property name="windowTitle">
+      <string>Local document backup</string>
+    </property>
+    <property name="styleSheet">
+      <string>
+QDialog { background: #020300; color: #D2D0D1; }
+QLabel, QCheckBox, QTabWidget { color: #D2D0D1; }
+QLineEdit, QComboBox, QListWidget, QPlainTextEdit {
+    color: #D2D0D1; background: #020300;
+    border: 1px solid rgba(210,208,209,100); border-radius: 5px; padding: 6px;
+    selection-background-color: #D2D0D1; selection-color: #020300;
+}
+QPushButton { background: #020300; color: #D2D0D1; border: 1px solid rgba(210,208,209,140); border-radius: 5px; padding: 7px 13px; }
+QPushButton:hover, QTabBar::tab:selected { background: #D2D0D1; color: #020300; }
+QPushButton:disabled { color: rgba(210,208,209,90); }
+QTabWidget::pane { border: 1px solid rgba(210,208,209,100); }
+QTabBar::tab { background: #020300; color: #D2D0D1; padding: 6px 12px; border: 1px solid rgba(210,208,209,100); }
+</string>
+    </property>
+
+
+    <layout class="QVBoxLayout" name="rootLayout">
+      <item>
+        <widget class="QLabel" name="descriptionLabel">
+          <property name="text">
+            <string>Create a separate versioned NCAD copy of every open document. Originals and unsaved markers are not changed.</string>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+          <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="folderLabel">
+          <property name="text">
+            <string>Backup folder</string>
+          </property>
+          <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLineEdit" name="folderEdit">
+          <property name="placeholderText">
+            <string>Backup folder</string>
+          </property>
+          <property name="readOnly">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="statusLabel">
+          <property name="text">
+            <string/>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+          <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="backupActions">
+          <item>
+            <widget class="QPushButton" name="backupButton">
+              <property name="text">
+                <string>Back up now</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="openFolderButton">
+              <property name="text">
+                <string>Open backup folder</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="settingsButton">
+              <property name="text">
+                <string>Preferences…</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="closeButton">
+              <property name="text">
+                <string>Close</string>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+    </layout>
+
+
+  </widget>
+  <resources/>
+  <connections/>
+</ui>

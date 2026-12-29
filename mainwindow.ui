@@ -15,39 +15,39 @@
     </property>
     <property name="styleSheet">
       <string>
-QWidget {background:transparent;color:#eeeeef;font:13px "Segoe UI";border:none}
-QMainWindow,#centralwidget {background:#15181d}
-.QFrame {background:#181819;border:1px solid #39393b;border-radius:13px}
+QWidget {background:transparent;color:#D2D0D1;font:13px "Segoe UI";border:none}
+QMainWindow,#centralwidget {background:#020300}
+.QFrame {background:#020300;border:1px solid rgba(210, 208, 209, 65);border-radius:13px}
 QPushButton {padding:5px 7px;border-radius:6px;min-height:18px}
-QPushButton:hover,QPushButton:pressed {background:#353537}
-QPushButton:checked {background:#303032;border-bottom:2px solid #fafafa}
+QPushButton:hover,QPushButton:pressed {background:rgba(210, 208, 209, 30)}
+QPushButton:checked {background:rgba(210, 208, 209, 52);border-bottom:2px solid #D2D0D1}
 QPushButton:focus,QLineEdit:focus,QComboBox:focus,QDoubleSpinBox:focus {outline:none}
-QPushButton:disabled {color:#5b5b60}
+QPushButton:disabled {color:rgba(210, 208, 209, 110)}
 QPushButton:disabled:hover {background:transparent}
-QLineEdit,QComboBox,QDoubleSpinBox {background:#101011;border:1px solid #383839;border-radius:6px;padding:5px}
-QLineEdit:focus,QComboBox:focus,QDoubleSpinBox:focus {border:1px solid #6b6b70}
-QComboBox QAbstractItemView {background:#222224;selection-background-color:#414143}
-QLabel {color:#c5c5c9;padding:2px}
+QLineEdit,QComboBox,QDoubleSpinBox {background:#020300;border:1px solid rgba(210, 208, 209, 65);border-radius:6px;padding:5px}
+QLineEdit:focus,QComboBox:focus,QDoubleSpinBox:focus {border:1px solid rgba(210, 208, 209, 130)}
+QComboBox QAbstractItemView {background:#020300;selection-background-color: rgba(210, 208, 209, 52); selection-color: #D2D0D1}
+QLabel {color:#D2D0D1;padding:2px}
 QScrollBar:vertical {background:transparent;width:7px;margin:2px 0}
-QScrollBar::handle:vertical {background:#38383b;border-radius:3px;min-height:24px}
-QScrollBar::handle:vertical:hover {background:#525256}
+QScrollBar::handle:vertical {background:rgba(210, 208, 209, 80);border-radius:3px;min-height:24px}
+QScrollBar::handle:vertical:hover {background:rgba(210, 208, 209, 125)}
 QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical,QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical {background:none;height:0}
 QScrollBar:horizontal {background:transparent;height:7px;margin:0 2px}
-QScrollBar::handle:horizontal {background:#38383b;border-radius:3px;min-width:24px}
-QScrollBar::handle:horizontal:hover {background:#525256}
+QScrollBar::handle:horizontal {background:rgba(210, 208, 209, 80);border-radius:3px;min-width:24px}
+QScrollBar::handle:horizontal:hover {background:rgba(210, 208, 209, 125)}
 QScrollBar::add-line:horizontal,QScrollBar::sub-line:horizontal,QScrollBar::add-page:horizontal,QScrollBar::sub-page:horizontal {background:none;width:0}
-QToolTip {background:#222225;color:#f0f0f2;border:1px solid #444448;border-radius:5px;padding:4px 7px}
-QCompleter QAbstractItemView,QListView {background:#1e1e20;border:1px solid #3c3c40;border-radius:6px;color:#eeeeef;selection-background-color:#38383e;outline:none}
-#propertiesRestoreBtn {background:rgba(45,50,60,232);border:1px solid rgba(74,82,98,220);border-radius:3px;color:#dfe3eb;font:600 10px "Segoe UI";padding:4px 10px}
-#propertiesRestoreBtn:hover {background:rgba(62,69,82,240)}
-QMenu {background:rgba(42,47,56,246);border:1px solid rgba(80,89,106,235);border-radius:4px;padding:4px;color:#dfe3ec;font:11px "Segoe UI"}
+QToolTip {background:#020300;color:#D2D0D1;border:1px solid rgba(210, 208, 209, 65);border-radius:5px;padding:4px 7px}
+QCompleter QAbstractItemView,QListView {background:#020300;border:1px solid rgba(210, 208, 209, 65);border-radius:6px;color:#D2D0D1;selection-background-color: rgba(210, 208, 209, 52); selection-color: #D2D0D1;outline:none}
+#propertiesRestoreBtn {background:rgba(210, 208, 209, 16);border:1px solid rgba(210, 208, 209, 65);border-radius:3px;color:#D2D0D1;font:600 10px "Segoe UI";padding:4px 10px}
+#propertiesRestoreBtn:hover {background:rgba(210, 208, 209, 30)}
+QMenu {background:#020300;border:1px solid rgba(210, 208, 209, 65);border-radius:4px;padding:4px;color:#D2D0D1;font:11px "Segoe UI"}
 QMenu::item {padding:5px 22px 5px 12px;border-radius:2px}
-QMenu::item:selected {background:rgba(74,114,150,220);color:#ffffff}
-QMenu::item:disabled {color:#7d8594;background:transparent}
-QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
-#statusHint {color:#8f8f96;font:11px "Segoe UI";padding:2px 6px}
-#coords {color:#a8a8b0;font:11px "Consolas","Segoe UI";padding:2px 6px}
-#viewportHost {background:qradialgradient(cx:0.5,cy:0.55,radius:0.56,fx:0.5,fy:0.55,stop:0 #19191b,stop:1 #0d0d0e)}
+QMenu::item:selected {background:rgba(210, 208, 209, 52);color:#D2D0D1}
+QMenu::item:disabled {color:rgba(210, 208, 209, 110);background:transparent}
+QMenu::separator {height:1px;background:rgba(210, 208, 209, 55);margin:3px 6px}
+#statusHint {color:rgba(210, 208, 209, 205);font:11px "Segoe UI";padding:2px 6px}
+#coords {color:rgba(210, 208, 209, 205);font:11px "Consolas","Segoe UI";padding:2px 6px}
+#viewportHost {background:#020300}
 </string>
     </property>
     <widget class="QWidget" name="centralwidget">
@@ -147,7 +147,7 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
                             <height>200</height>
                           </size>
                         </property>
-                        <widget class="ncad::ViewportCanvasWidget" name="canvas" native="true">
+                        <widget class="ncad::ViewportCanvasWidget" name="canvas">
                           <property name="geometry">
                             <rect>
                               <x>0</x>
@@ -156,16 +156,16 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
                               <height>620</height>
                             </rect>
                           </property>
-                          <widget class="ncad::TimelineWidget" name="timeline">
-                            <property name="geometry">
-                              <rect>
-                                <x>0</x>
-                                <y>592</y>
-                                <width>1348</width>
-                                <height>28</height>
-                              </rect>
-                            </property>
-                          </widget>
+                        </widget>
+                        <widget class="ncad::TimelineWidget" name="timeline">
+                          <property name="geometry">
+                            <rect>
+                              <x>0</x>
+                              <y>592</y>
+                              <width>1348</width>
+                              <height>28</height>
+                            </rect>
+                          </property>
                         </widget>
                         <widget class="ncad::BrowserWidget" name="browser">
                           <property name="geometry">
@@ -188,7 +188,7 @@ QMenu::separator {height:1px;background:rgba(78,86,102,195);margin:3px 6px}
                           </property>
                           <property name="iconSize"><size><width>16</width><height>16</height></size></property>
                           <property name="autoRaise"><bool>true</bool></property>
-                          <property name="styleSheet"><string>QToolButton {background: #292d35; border: 1px solid #414854; border-radius: 3px;} QToolButton:hover {background: #4a7296;}</string></property>
+                          <property name="styleSheet"><string>QToolButton {background: rgba(210, 208, 209, 16); border: 1px solid rgba(210, 208, 209, 65); border-radius: 3px;} QToolButton:hover {background: rgba(210, 208, 209, 30);}</string></property>
                         </widget>
                         <widget class="ncad::PropertiesWidget" name="properties">
                           <property name="geometry">

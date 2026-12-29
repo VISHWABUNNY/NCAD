@@ -1,12 +1,12 @@
 #pragma once
 
 #include "core/Types.h"
-#include <QWidget>
+#include <QOpenGLWidget>
 #include <memory>
 
 namespace ncad {
 struct CadBody;
-class ViewportCanvasWidget final : public QWidget {
+class ViewportCanvasWidget final : public QOpenGLWidget {
     Q_OBJECT
 public:
     explicit ViewportCanvasWidget(QWidget *parent = nullptr);
@@ -20,16 +20,15 @@ public:
     void fitAll();
     void setDisplayStyle(DisplayStyle style);
     void setProjection(ProjectionMode mode);
-    QPaintEngine *paintEngine() const override { return nullptr; }
 signals:
     void cursorPositionChanged(const ncad::Vec3 &coords);
     void contextMenuRequested(const QPoint &globalPos, ncad::ContextTarget target, const QString &name);
     void bodyPicked(const QString &name);
     void viewportError(const QString &message);
 protected:
-    void showEvent(QShowEvent *event) override;
-    void paintEvent(QPaintEvent *event) override;
-    void resizeEvent(QResizeEvent *event) override;
+    void initializeGL() override;
+    void paintGL() override;
+    void resizeGL(int width, int height) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
@@ -38,8 +37,9 @@ protected:
 private:
     struct Viewer;
     std::unique_ptr<Viewer> m_viewer;
-    void initialize();
-    void rebuildBodies(bool fit);
+    void releaseGl();
+    void finishPendingInput();
+    void rebuildBodies();
     void rebuildPlanes();
     void flush();
     void syncSelection();

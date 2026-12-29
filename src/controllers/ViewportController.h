@@ -41,8 +41,11 @@ public:
     void showCommandSearchPopup();
     void showPreferencesPopup();
     void showContextMenu(const ContextMenuRequest &request);
+    bool canCancelActiveCommand() const;
+    void cancelActiveCommand();
 
 signals:
+    void commandCancellationAvailable(bool available);
     void rollTimelineRequested(int step);
 
 protected:

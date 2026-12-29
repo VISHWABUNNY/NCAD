@@ -28,22 +28,52 @@
         <height>22</height>
       </size>
     </property>
-    <layout class="QHBoxLayout" name="tabsLayout">
-      <property name="leftMargin">
-        <number>0</number>
-      </property>
-      <property name="topMargin">
-        <number>0</number>
-      </property>
-      <property name="rightMargin">
-        <number>0</number>
-      </property>
-      <property name="bottomMargin">
-        <number>0</number>
-      </property>
-      <property name="spacing">
-        <number>4</number>
-      </property>
+    <layout class="QHBoxLayout" name="tabStripLayout">
+      <property name="leftMargin"><number>0</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="topMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <property name="spacing"><number>2</number></property>
+      <item>
+        <widget class="QToolButton" name="scrollLeft">
+          <property name="minimumSize"><size><width>20</width><height>22</height></size></property>
+          <property name="maximumSize"><size><width>20</width><height>22</height></size></property>
+          <property name="arrowType"><enum>Qt::LeftArrow</enum></property>
+          <property name="toolTip"><string>Scroll to previous documents</string></property>
+          <property name="visible"><bool>false</bool></property>
+          <property name="autoRepeat"><bool>true</bool></property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QScrollArea" name="tabsScroll">
+          <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+          <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+          <property name="verticalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+          <property name="widgetResizable"><bool>true</bool></property>
+          <property name="styleSheet"><string>QScrollArea#tabsScroll, QWidget#tabContents { background: transparent; border: none; }</string></property>
+          <widget class="QWidget" name="tabContents">
+            <property name="geometry"><rect><x>0</x><y>0</y><width>600</width><height>22</height></rect></property>
+            <layout class="QHBoxLayout" name="tabsLayout">
+              <property name="sizeConstraint"><enum>QLayout::SetMinimumSize</enum></property>
+              <property name="leftMargin"><number>0</number></property>
+              <property name="topMargin"><number>0</number></property>
+              <property name="rightMargin"><number>0</number></property>
+              <property name="bottomMargin"><number>0</number></property>
+              <property name="spacing"><number>4</number></property>
+            </layout>
+          </widget>
+        </widget>
+      </item>
+      <item>
+        <widget class="QToolButton" name="scrollRight">
+          <property name="minimumSize"><size><width>20</width><height>22</height></size></property>
+          <property name="maximumSize"><size><width>20</width><height>22</height></size></property>
+          <property name="arrowType"><enum>Qt::RightArrow</enum></property>
+          <property name="toolTip"><string>Scroll to next documents</string></property>
+          <property name="visible"><bool>false</bool></property>
+          <property name="autoRepeat"><bool>true</bool></property>
+        </widget>
+      </item>
     </layout>
   </widget>
   <resources/>

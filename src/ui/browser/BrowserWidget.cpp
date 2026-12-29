@@ -120,8 +120,7 @@ BrowserWidget::BrowserWidget(QWidget *parent)
     , ui(std::make_unique<Ui::BrowserWidget>())
 {
     ui->setupUi(this);
-    setAttribute(Qt::WA_TranslucentBackground, true);
-    setAttribute(Qt::WA_StyledBackground, false);
+    setAttribute(Qt::WA_StyledBackground, true);
 
     m_expandedNodes.insert(QStringLiteral("root"));
 
@@ -177,12 +176,27 @@ void BrowserWidget::setPlaneVisibility(const PlaneVisibility &planes)
     rebuildRows();
 }
 
+void BrowserWidget::setAvailableHeight(int height)
+{
+    setMaximumHeight(qMax(24, height));
+    refreshPreferredSize();
+}
+
+void BrowserWidget::refreshPreferredSize()
+{
+    ui->rowsLayout->activate();
+    const int preferred = 24 + (m_minimized ? 0 : ui->browserRootLayout->spacing()
+                                  + ui->rowsLayout->sizeHint().height());
+    resize(width(), qMin(preferred, maximumHeight()));
+    layout()->activate();
+}
+
 void BrowserWidget::toggleMinimized()
 {
     m_minimized = !m_minimized;
-    ui->rowsHost->setVisible(!m_minimized);
+    ui->rowsScroll->setVisible(!m_minimized);
     ui->minimizeButton->setIcon(m_minimized ? browser_icons::plus() : browser_icons::minus());
-    adjustSize();
+    refreshPreferredSize();
 }
 
 void BrowserWidget::toggleExpanded(const QString &nodeId)
@@ -200,6 +214,7 @@ void BrowserWidget::rebuildRows()
     QVBoxLayout *layout = ui->rowsLayout;
     while (QLayoutItem *item = layout->takeAt(0)) {
         if (QWidget *w = item->widget()) {
+            w->hide(); // prevent removed rows painting over their replacements
             w->deleteLater();
         }
         delete item;
@@ -229,7 +244,7 @@ void BrowserWidget::rebuildRows()
     });
 
     if (!rootExpanded) {
-        adjustSize();
+        refreshPreferredSize();
         return;
     }
 
@@ -406,7 +421,7 @@ void BrowserWidget::rebuildRows()
         }
     }
 
-    adjustSize();
+    refreshPreferredSize();
 }
 
 } // namespace ncad

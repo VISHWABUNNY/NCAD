@@ -25,6 +25,7 @@ public:
     explicit BrowserWidget(QWidget *parent = nullptr);
     ~BrowserWidget() override;
 
+    void setAvailableHeight(int height);
     void setDocumentName(const QString &name, const QString &units);
     void setBodies(const QStringList &bodyNames, const QString &selectedBody);
     void setBodyVisibilities(const QHash<QString, bool> &visibilities);
@@ -46,6 +47,7 @@ private:
     void toggleMinimized();
     void toggleExpanded(const QString &nodeId);
     void rebuildRows();
+    void refreshPreferredSize();
 
     std::unique_ptr<Ui::BrowserWidget> ui;
     QString m_documentName = QStringLiteral("Drive Assembly v3");

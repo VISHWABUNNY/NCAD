@@ -10,11 +10,11 @@
     <property name="windowTitle"><string>About NCAD</string></property>
     <property name="styleSheet">
       <string>
-QDialog { background: #141416; color: #eeeeef; }
-QLabel { background: transparent; color: #c8c8ce; font: 13px "Segoe UI"; }
-#aboutTitle { color: #ffffff; font: bold 15px "Segoe UI"; }
-QPushButton { background: #26262a; color: #eeeeef; border: 1px solid #44444a; border-radius: 6px; padding: 6px 18px; }
-QPushButton:hover { background: #34343a; }
+QDialog { background: #020300; color: #D2D0D1; }
+QLabel { background: transparent; color: #D2D0D1; font: 13px "Segoe UI"; }
+#aboutTitle { color: #D2D0D1; font: bold 15px "Segoe UI"; }
+QPushButton { background: rgba(210, 208, 209, 16); color: #D2D0D1; border: 1px solid rgba(210, 208, 209, 65); border-radius: 6px; padding: 6px 18px; }
+QPushButton:hover { background: rgba(210, 208, 209, 30); }
 </string>
     </property>
     <layout class="QVBoxLayout" name="aboutRootLayout">

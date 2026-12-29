@@ -43,6 +43,12 @@ NewDesignDialog::NewDesignDialog(QWidget *parent, const QString &initialDesignTy
     connect(form.createButton, &QPushButton::clicked, this, &QDialog::accept);
 }
 
+void NewDesignDialog::setDefaultUnits(const QString &units)
+{
+    const int index = m_unitsCombo->findData(units);
+    if (index >= 0) m_unitsCombo->setCurrentIndex(index);
+}
+
 DocumentCreationOptions NewDesignDialog::documentOptions() const
 {
     return {m_selectedDesignType, m_unitsCombo->currentData().toString()};

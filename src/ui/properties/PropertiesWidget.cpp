@@ -39,7 +39,7 @@ PropertiesWidget::PropertiesWidget(QWidget *parent)
         });
     }
 
-    adjustSize();
+    refreshPreferredSize();
 }
 
 PropertiesWidget::~PropertiesWidget() = default;

@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets OpenGLWidgets)
 # OCCT 7.8/7.9 development SDK, built for the same compiler/architecture as Qt.
 find_package(VTK CONFIG QUIET)
 find_package(OpenCASCADE REQUIRED CONFIG COMPONENTS
@@ -28,6 +28,8 @@ qt_add_executable(NCAD
 
     src/services/StubBackendServices.h
     src/services/StubBackendServices.cpp
+    src/services/LocalHeaderService.h
+    src/services/LocalHeaderService.cpp
     src/backend/occt/CadExchange.h
     src/backend/occt/CadExchange.cpp
     src/backend/occt/OcctBackend.h
@@ -44,7 +46,10 @@ qt_add_executable(NCAD
     src/ui/home/NewDesignDialog.cpp
     src/ui/home/NewDesignDialog.ui
     src/ui/ViewportCanvasWidget.h
+    src/ui/ThemePalette.h
     src/ui/ViewportCanvasWidget.cpp
+    src/ui/ViewportGlState.h
+    src/ui/ViewportGlState.cpp
 
     src/ui/icons/TopBarIcons.h
     src/ui/icons/TopBarIcons.cpp
@@ -103,6 +108,10 @@ qt_add_executable(NCAD
     src/ui/palette/CommandSearchPopupWidget.ui
 
     src/ui/dialogs/AboutDialog.ui
+    src/ui/dialogs/HeaderSettingsDialog.ui
+    src/ui/dialogs/HeaderCommandDialog.ui
+    src/ui/dialogs/HeaderTextDialog.ui
+    src/ui/dialogs/LocalBackupDialog.ui
 
     src/ui/properties/PropertiesWidget.h
     src/ui/properties/PropertiesWidget.cpp
@@ -170,6 +179,7 @@ target_link_libraries(NCAD
     PRIVATE
         Qt::Core
         Qt::Widgets
+        Qt::OpenGLWidgets
         ${OpenCASCADE_FoundationClasses_LIBRARIES}
         ${OpenCASCADE_ModelingData_LIBRARIES}
         ${OpenCASCADE_ModelingAlgorithms_LIBRARIES}
@@ -177,6 +187,10 @@ target_link_libraries(NCAD
         ${OpenCASCADE_ApplicationFramework_LIBRARIES}
         ${OpenCASCADE_DataExchange_LIBRARIES}
 )
+
+if(WIN32)
+    target_link_libraries(NCAD PRIVATE opengl32)
+endif()
 
 install(TARGETS NCAD
     BUNDLE DESTINATION .
@@ -216,3 +230,31 @@ install(SCRIPT ${deploy_script})
 #         ${OpenCASCADE_DataExchange_LIBRARIES})
 #     add_test(NAME NCAD_CadRoundTrip COMMAND NCAD_CadTests)
 # endif()
+
+# Optional, real OCCT round-trip and local header service test (no viewport required).
+option(NCAD_BUILD_HEADER_TESTS "Build local top-bar and CAD operation tests" OFF)
+if(NCAD_BUILD_HEADER_TESTS)
+    enable_testing()
+    qt_add_executable(NCAD_HeaderTests
+        tests/topbar_foundation.cpp
+        src/core/Types.h
+        src/interfaces/IBackendServices.h
+        src/services/StubBackendServices.h
+        src/services/StubBackendServices.cpp
+        src/services/LocalHeaderService.h
+        src/services/LocalHeaderService.cpp
+        src/backend/occt/CadExchange.h
+        src/backend/occt/CadExchange.cpp
+        src/backend/occt/OcctBackend.h
+        src/backend/occt/OcctBackend.cpp
+    )
+    target_include_directories(NCAD_HeaderTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${OpenCASCADE_INCLUDE_DIR})
+    target_link_directories(NCAD_HeaderTests PRIVATE ${OpenCASCADE_LIBRARY_DIR})
+    target_link_libraries(NCAD_HeaderTests PRIVATE Qt::Core
+        ${OpenCASCADE_FoundationClasses_LIBRARIES}
+        ${OpenCASCADE_ModelingData_LIBRARIES}
+        ${OpenCASCADE_ModelingAlgorithms_LIBRARIES}
+        ${OpenCASCADE_ApplicationFramework_LIBRARIES}
+        ${OpenCASCADE_DataExchange_LIBRARIES})
+    add_test(NAME NCAD_HeaderFoundation COMMAND NCAD_HeaderTests)
+endif()

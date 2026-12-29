@@ -1,4 +1,5 @@
 #include "ui/bottombar/TimelineTrackWidget.h"
+#include "ui/ThemePalette.h"
 
 #include <QMouseEvent>
 #include <QPainter>
@@ -29,13 +30,13 @@ void TimelineTrackWidget::paintEvent(QPaintEvent * /*event*/)
     const qreal ratio = m_count > 0 ? static_cast<qreal>(m_step) / static_cast<qreal>(m_count) : 0.0;
     const qreal markerX = pad + ratio * usableW;
 
-    p.setPen(QPen(QColor(255, 255, 255, 16), 1.0));
+    p.setPen(QPen(theme::foreground(35), 1.0));
     for (int i = 0; i <= 10; ++i) {
         const qreal tx = pad + (usableW * i) / 10.0;
         p.drawLine(QPointF(tx, height() * 0.25), QPointF(tx, height() * 0.75));
     }
 
-    const QColor markerColor(0xdc, 0xe0, 0xe8);
+    const QColor markerColor = theme::foreground();
     p.setPen(QPen(markerColor, 1.8, Qt::SolidLine, Qt::RoundCap));
     p.drawLine(QPointF(markerX, 10.0), QPointF(markerX, height() - 4.0));
 

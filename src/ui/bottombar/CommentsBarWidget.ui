@@ -25,12 +25,12 @@
     <property name="styleSheet">
       <string>
 #CommentsBarWidget {
-    background: rgba(45, 50, 60, 232);
-    border: 1px solid rgba(74, 82, 98, 220);
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 3px;
 }
 #commentsLabel {
-    color: #b4bac6;
+    color: rgba(210, 208, 209, 205);
     font: 600 9px "Segoe UI";
     letter-spacing: 0.5px;
     background: transparent;
@@ -42,7 +42,7 @@
     padding: 2px;
 }
 #commentsPlusBtn:hover {
-    background: rgba(255, 255, 255, 22);
+    background: rgba(210, 208, 209, 30);
 }
 </string>
     </property>

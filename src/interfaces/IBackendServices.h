@@ -28,6 +28,15 @@ public:
     virtual FileResult importFile(const QString &) { return {false, QStringLiteral("File service unavailable.")}; }
     virtual FileResult saveAs(const QString &) { return {false, QStringLiteral("File service unavailable.")}; }
     virtual FileResult exportFile(const QString &) { return {false, QStringLiteral("File service unavailable.")}; }
+    // Lists are newest-first. Each entry represents one reversible document transaction.
+    virtual QStringList undoHistory() const { return {}; }
+    virtual QStringList redoHistory() const { return {}; }
+    virtual FileResult backupDocument(const QString &, const QString &) {
+        return {false, QStringLiteral("Document backup is unavailable.")};
+    }
+    virtual FileResult recompute() {
+        return {false, QStringLiteral("Document recompute is unavailable.")};
+    }
     virtual void undo() = 0;
     virtual void redo() = 0;
 

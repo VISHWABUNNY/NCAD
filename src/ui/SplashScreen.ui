@@ -28,8 +28,8 @@
     background: transparent;
 }
 #splashCard {
-    background: #0a0a0b;
-    border: 1px solid rgba(255, 255, 255, 44);
+    background: #020300;
+    border: 1px solid rgba(210, 208, 209, 65);
     border-radius: 16px;
 }
 #heroLabel {
@@ -38,30 +38,30 @@
 }
 #scrimWidget {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-        stop:0 rgba(0, 0, 0, 0),
-        stop:1 rgba(0, 0, 0, 195));
+        stop:0 rgba(2, 3, 0, 0),
+        stop:1 rgba(2, 3, 0, 195));
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;
 }
 #statusLabel {
     background: transparent;
-    color: rgba(235, 235, 240, 210);
+    color: rgba(210, 208, 209, 205);
     font: 10pt "Segoe UI";
     padding: 0px;
 }
 #badgeLabel {
     background: transparent;
-    color: rgba(180, 180, 188, 175);
+    color: rgba(210, 208, 209, 205);
     font: 10pt "Segoe UI";
     padding: 0px;
 }
 #progressBar {
-    background: rgba(255, 255, 255, 42);
+    background: rgba(210, 208, 209, 16);
     border: none;
     border-radius: 1px;
 }
 #progressBar::chunk {
-    background: #e6e6eb;
+    background: #D2D0D1;
     border-radius: 1px;
 }
 </string>
