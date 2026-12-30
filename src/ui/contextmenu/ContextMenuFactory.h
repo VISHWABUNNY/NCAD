@@ -11,6 +11,7 @@ namespace ncad {
 
 struct ContextMenuState {
     QString lastCommandLabel;
+    DesignType designType = DesignType::Part;
     bool canUndo = false;
     bool canRedo = false;
     bool hasSelection = false;

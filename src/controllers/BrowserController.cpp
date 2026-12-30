@@ -16,10 +16,32 @@ BrowserController::BrowserController(BrowserWidget *browser,
     , m_scene(scene)
     , m_viewport(viewport)
 {
-    const DocumentInfo doc = m_documents->activeDocument();
-    m_browser->setDocumentName(doc.name, doc.units);
-    m_browser->setBodies(m_scene->bodyNames(), m_scene->selectedBodyName());
-    m_browser->setPlaneVisibility(m_scene->planeVisibility());
+    auto syncContext = [this]() {
+        const DocumentInfo doc = m_documents->activeDocument();
+        m_browser->setDocumentContext(doc,
+                                      m_scene->components(),
+                                      m_scene->activeComponentId(),
+                                      m_scene->joints(),
+                                      m_scene->sketches(),
+                                      m_scene->drawingSheets(),
+                                      m_scene->activeDrawingSheetId(),
+                                      m_scene->contactSets(),
+                                      m_scene->motionStudies(),
+                                      m_scene->constructionItems(),
+                                      m_scene->analyses());
+        m_browser->setBodies(m_scene->bodyNames(), m_scene->selectedBodyName());
+        QHash<QString, bool> visibility;
+        QHash<QString, QString> compIds;
+        for (const QString &name : m_scene->bodyNames()) {
+            const BodyState st = m_scene->bodyState(name);
+            visibility.insert(name, st.visible);
+            if (!st.componentId.isEmpty()) compIds.insert(name, st.componentId);
+        }
+        m_browser->setBodyVisibilities(visibility);
+        m_browser->setBodyComponentMap(compIds);
+        m_browser->setPlaneVisibility(m_scene->planeVisibility());
+    };
+    syncContext();
 
     connect(m_browser, &BrowserWidget::bodySelected, m_scene, &ISceneService::selectBody);
     connect(m_browser, &BrowserWidget::bodyVisibilityToggled, m_scene, &ISceneService::setBodyVisibility);
@@ -27,17 +49,23 @@ BrowserController::BrowserController(BrowserWidget *browser,
     connect(m_browser, &BrowserWidget::viewPresetRequested, m_viewport, &IViewportService::setViewPreset);
     connect(m_browser, &BrowserWidget::planeVisibilityToggled, this, &BrowserController::togglePlaneByName);
     connect(m_browser, &BrowserWidget::originFolderVisibilityToggled, this, &BrowserController::setAllOriginPlanes);
+    connect(m_browser, &BrowserWidget::activeComponentRequested, m_scene, &ISceneService::setActiveComponent);
+    connect(m_browser, &BrowserWidget::componentVisibilityToggled, m_scene, &ISceneService::setComponentVisibility);
+    connect(m_browser, &BrowserWidget::activeDrawingSheetRequested, m_scene, &ISceneService::setActiveDrawingSheet);
+    connect(m_browser, &BrowserWidget::convertDesignTypeRequested, this, [this](const QString &targetType) {
+        const auto result = m_documents->convertDesignType(targetType);
+        if (!result.ok) emit statusMessage(result.error);
+    });
+    connect(m_browser, &BrowserWidget::createLinkedDrawingRequested, this, [this]() {
+        const auto result = m_documents->createLinkedDrawing();
+        if (!result.ok) emit statusMessage(result.error);
+    });
     connect(m_browser, &BrowserWidget::statusHint, this, &BrowserController::statusMessage);
 
-    connect(m_documents, &IDocumentService::activeDocumentChanged, this, [this](const DocumentInfo &active) {
-        m_browser->setDocumentName(active.name, active.units);
+    connect(m_documents, &IDocumentService::activeDocumentChanged, this, [syncContext](const DocumentInfo &) {
+        syncContext();
     });
-    connect(m_scene, &ISceneService::sceneChanged, this, [this]() {
-        m_browser->setBodies(m_scene->bodyNames(), m_scene->selectedBodyName());
-        QHash<QString,bool> visibility;
-        for(const QString &name:m_scene->bodyNames())visibility.insert(name,m_scene->bodyState(name).visible);
-        m_browser->setBodyVisibilities(visibility);
-    });
+    connect(m_scene, &ISceneService::sceneChanged, this, syncContext);
     connect(m_scene, &ISceneService::selectedBodyChanged, m_browser, &BrowserWidget::setSelectedBody);
     connect(m_scene, &ISceneService::planeVisibilityChanged, m_browser, &BrowserWidget::setPlaneVisibility);
 }

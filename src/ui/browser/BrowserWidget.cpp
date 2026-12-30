@@ -123,6 +123,9 @@ BrowserWidget::BrowserWidget(QWidget *parent)
     setAttribute(Qt::WA_StyledBackground, true);
 
     m_expandedNodes.insert(QStringLiteral("root"));
+    m_expandedNodes.insert(QStringLiteral("bodies"));
+    m_expandedNodes.insert(QStringLiteral("components"));
+    m_expandedNodes.insert(QStringLiteral("sheets"));
 
 
     connect(ui->collapseSideButton, &QToolButton::clicked, this, &BrowserWidget::hideRequested);
@@ -143,6 +146,35 @@ void BrowserWidget::setDocumentName(const QString &name, const QString &units)
     rebuildRows();
 }
 
+void BrowserWidget::setDocumentContext(const DocumentInfo &doc,
+                                       const QVector<ComponentOccurrence> &components,
+                                       const QString &activeComponentId,
+                                       const QVector<JointInfo> &joints,
+                                       const QVector<SketchInfo> &sketches,
+                                       const QVector<DrawingSheetInfo> &sheets,
+                                       const QString &activeSheetId,
+                                       const QStringList &contactSets,
+                                       const QStringList &motionStudies,
+                                       const QStringList &constructionItems,
+                                       const QStringList &analyses)
+{
+    m_documentName = doc.name;
+    m_units = doc.units.isEmpty() ? QStringLiteral("mm") : doc.units;
+    m_designType = designTypeFromString(doc.designType);
+    m_referencedDesignName = doc.referencedDesignName;
+    m_components = components;
+    m_activeComponentId = activeComponentId;
+    m_joints = joints;
+    m_sketches = sketches;
+    m_drawingSheets = sheets;
+    m_activeSheetId = activeSheetId;
+    m_contactSets = contactSets;
+    m_motionStudies = motionStudies;
+    m_constructionItems = constructionItems;
+    m_analyses = analyses;
+    rebuildRows();
+}
+
 void BrowserWidget::setBodies(const QStringList &bodyNames, const QString &selectedBody)
 {
     m_bodyNames = bodyNames;
@@ -155,6 +187,12 @@ void BrowserWidget::setBodyVisibilities(const QHash<QString, bool> &visibilities
     m_bodyVisibilities=visibilities;
     m_componentVisible=false;
     for(bool visible:visibilities)if(visible)m_componentVisible=true;
+    rebuildRows();
+}
+
+void BrowserWidget::setBodyComponentMap(const QHash<QString, QString> &bodyComponentIds)
+{
+    m_bodyComponentIds = bodyComponentIds;
     rebuildRows();
 }
 
@@ -224,22 +262,48 @@ void BrowserWidget::rebuildRows()
         layout->addWidget(new BrowserRowWidget(spec, ui->rowsHost));
     };
 
+    auto addBodyRows = [&](int indent, const QStringList &bodies) {
+        for (const QString &body : bodies) {
+            addRow({
+                indent, false, body == m_selectedBody,
+                false, false,
+                true, m_bodyVisibilities.value(body, true),
+                browser_icons::bodyCube(),
+                body,
+                false, nullptr,
+                [this, body]() { emit bodyVisibilityToggled(body, !m_bodyVisibilities.value(body, true)); },
+                [this, body]() { emit bodySelected(body); },
+                nullptr,
+                [this, body](const QPoint &gp) {
+                    emit bodySelected(body);
+                    emit contextMenuRequested(ContextTarget::Body, body, gp);
+                }
+            });
+        }
+    };
+
+    const bool isDrawing = (m_designType == DesignType::Drawing);
     const bool rootExpanded = m_expandedNodes.contains(QStringLiteral("root"));
+    const QString rootLabel = m_designType == DesignType::Assembly
+        ? QStringLiteral("%1 (Assembly)").arg(m_documentName)
+        : (m_designType == DesignType::Hybrid
+               ? QStringLiteral("%1 (Hybrid)").arg(m_documentName)
+               : (isDrawing ? QStringLiteral("%1 (Drawing)").arg(m_documentName) : m_documentName));
     addRow({
         0, true, false,
         true, rootExpanded,
-        true, m_rootVisible,
+        !isDrawing, m_rootVisible,
         browser_icons::component(),
-        QStringLiteral("%1 (1)").arg(m_documentName),
-        true,
+        rootLabel,
+        !isDrawing,
         [this]() { toggleExpanded(QStringLiteral("root")); },
         [this]() {
             m_rootVisible = !m_rootVisible;
             rebuildRows();
-            emit statusHint(m_rootVisible ? QStringLiteral("Assembly visible") : QStringLiteral("Assembly hidden"));
+            emit statusHint(m_rootVisible ? QStringLiteral("Design visible") : QStringLiteral("Design hidden"));
         },
         [this]() { toggleExpanded(QStringLiteral("root")); },
-        [this]() { emit statusHint(QStringLiteral("Active component: %1").arg(m_documentName)); },
+        [this]() { emit statusHint(QStringLiteral("Active document: %1 (%2)").arg(m_documentName, designTypeToString(m_designType))); },
         [this](const QPoint &gp) { emit contextMenuRequested(ContextTarget::Component, m_documentName, gp); }
     });
 
@@ -248,7 +312,7 @@ void BrowserWidget::rebuildRows()
         return;
     }
 
-    // Document Settings
+    // Shared Document Settings across all 4 design types
     const bool settingsOpen = m_expandedNodes.contains(QStringLiteral("settings"));
     addRow({
         14, false, false,
@@ -264,16 +328,171 @@ void BrowserWidget::rebuildRows()
     });
     if (settingsOpen) {
         addRow({
-            32, false, false,
-            false, false,
-            false, true,
-            QIcon(),
+            32, false, false, false, false, false, true, QIcon(),
             QStringLiteral("Units: %1").arg(m_units),
             false, nullptr, nullptr, nullptr, nullptr
         });
+        addRow({
+            32, false, false, false, false, false, true, QIcon(),
+            QStringLiteral("Design Type: %1").arg(designTypeToString(m_designType)),
+            false, nullptr, nullptr, nullptr, nullptr
+        });
+        if (m_designType == DesignType::Part) {
+            addRow({
+                32, false, false, false, false, false, true, browser_icons::gear(),
+                QStringLiteral("Convert to Hybrid Design…"),
+                false, nullptr, nullptr,
+                [this]() { emit convertDesignTypeRequested(QStringLiteral("Hybrid Design")); },
+                nullptr
+            });
+            addRow({
+                32, false, false, false, false, false, true, browser_icons::gear(),
+                QStringLiteral("Convert to Assembly Design…"),
+                false, nullptr, nullptr,
+                [this]() { emit convertDesignTypeRequested(QStringLiteral("Assembly Design")); },
+                nullptr
+            });
+        } else if (m_designType == DesignType::Assembly) {
+            addRow({
+                32, false, false, false, false, false, true, browser_icons::gear(),
+                QStringLiteral("Convert to Hybrid Design…"),
+                false, nullptr, nullptr,
+                [this]() { emit convertDesignTypeRequested(QStringLiteral("Hybrid Design")); },
+                nullptr
+            });
+            addRow({
+                32, false, false, false, false, false, true, browser_icons::gear(),
+                QStringLiteral("Convert to Part Design…"),
+                false, nullptr, nullptr,
+                [this]() { emit convertDesignTypeRequested(QStringLiteral("Part Design")); },
+                nullptr
+            });
+        } else if (m_designType == DesignType::Hybrid) {
+            addRow({
+                32, false, false, false, false, false, true, browser_icons::gear(),
+                QStringLiteral("Convert to Assembly Design…"),
+                false, nullptr, nullptr,
+                [this]() { emit convertDesignTypeRequested(QStringLiteral("Assembly Design")); },
+                nullptr
+            });
+            addRow({
+                32, false, false, false, false, false, true, browser_icons::gear(),
+                QStringLiteral("Convert to Part Design…"),
+                false, nullptr, nullptr,
+                [this]() { emit convertDesignTypeRequested(QStringLiteral("Part Design")); },
+                nullptr
+            });
+        }
+        if (!isDrawing) {
+            addRow({
+                32, false, false, false, false, false, true, browser_icons::view(),
+                QStringLiteral("Create Linked Drawing…"),
+                false, nullptr, nullptr,
+                [this]() { emit createLinkedDrawingRequested(); },
+                nullptr
+            });
+        } else {
+            QString stdName = QStringLiteral("ISO");
+            QString paper = QStringLiteral("A3");
+            for (const auto &sh : m_drawingSheets) {
+                if (sh.id == m_activeSheetId || m_activeSheetId.isEmpty()) {
+                    stdName = sh.standard;
+                    paper = sh.paperSize;
+                    break;
+                }
+            }
+            addRow({
+                32, false, false, false, false, false, true, QIcon(),
+                QStringLiteral("Standard: %1  |  Sheet: %2").arg(stdName, paper),
+                false, nullptr, nullptr, nullptr, nullptr
+            });
+        }
     }
 
-    // Named Views
+    if (isDrawing) {
+        // Drawing Browser tree: Sheets -> Sheet Settings, Border, Title Block,
+        // Drawing Sketches, Design References, Views, Parts List
+        for (const auto &sheet : m_drawingSheets) {
+            const QString sid = sheet.id;
+            const QString sheetKey = QStringLiteral("sheet:%1").arg(sid);
+            const bool sheetOpen = m_expandedNodes.contains(sheetKey) || sid == m_activeSheetId;
+            addRow({
+                14, false, sid == m_activeSheetId,
+                true, sheetOpen,
+                false, true,
+                browser_icons::view(),
+                QStringLiteral("%1 (%2)").arg(sheet.name, sheet.paperSize),
+                true,
+                [this, sheetKey]() { toggleExpanded(sheetKey); },
+                nullptr,
+                [this, sid]() { emit activeDrawingSheetRequested(sid); },
+                [this, sid]() { emit activeDrawingSheetRequested(sid); }
+            });
+            if (sheetOpen) {
+                addRow({
+                    32, false, false, false, false, false, true, browser_icons::gear(),
+                    QStringLiteral("Sheet Settings (%1)").arg(sheet.paperSize),
+                    false, nullptr, nullptr, nullptr, nullptr
+                });
+                addRow({
+                    32, false, false, false, false, false, true, browser_icons::folder(),
+                    QStringLiteral("Border"),
+                    false, nullptr, nullptr, nullptr, nullptr
+                });
+                addRow({
+                    32, false, false, false, false, false, true, browser_icons::folder(),
+                    QStringLiteral("Title Block (%1)").arg(sheet.standard),
+                    false, nullptr, nullptr, nullptr, nullptr
+                });
+                addRow({
+                    32, false, false, false, false, true, m_sketchesVisible, browser_icons::folder(),
+                    QStringLiteral("Drawing Sketches (%1)").arg(m_sketches.size()),
+                    false, nullptr, nullptr, nullptr, nullptr
+                });
+                const QString refLabel = m_referencedDesignName.isEmpty()
+                    ? QStringLiteral("Design References")
+                    : QStringLiteral("Design References: %1").arg(m_referencedDesignName);
+                addRow({
+                    32, false, false, false, false, false, true, browser_icons::component(),
+                    refLabel,
+                    false, nullptr, nullptr, nullptr, nullptr
+                });
+                for (const QString &vw : sheet.views) {
+                    addRow({
+                        32, false, false, false, false, false, true, browser_icons::view(),
+                        vw,
+                        false, nullptr, nullptr, nullptr, nullptr
+                    });
+                }
+                addRow({
+                    32, false, false, false, false, false, true, browser_icons::folder(),
+                    QStringLiteral("Parts List"),
+                    false, nullptr, nullptr, nullptr, nullptr
+                });
+            }
+        }
+        if (!m_bodyNames.isEmpty()) {
+            const bool refsOpen = m_expandedNodes.contains(QStringLiteral("references"));
+            addRow({
+                14, false, false,
+                true, refsOpen,
+                false, true,
+                browser_icons::folder(),
+                QStringLiteral("Drawing Geometry (%1)").arg(m_bodyNames.size()),
+                false,
+                [this]() { toggleExpanded(QStringLiteral("references")); },
+                nullptr,
+                [this]() { toggleExpanded(QStringLiteral("references")); },
+                nullptr
+            });
+            if (refsOpen) addBodyRows(32, m_bodyNames);
+        }
+
+        refreshPreferredSize();
+        return;
+    }
+
+    // Shared 3D Nodes: Named Views & Origin
     const bool viewsOpen = m_expandedNodes.contains(QStringLiteral("views"));
     addRow({
         14, false, false,
@@ -309,7 +528,6 @@ void BrowserWidget::rebuildRows()
         }
     }
 
-    // Origin
     const bool originOpen = m_expandedNodes.contains(QStringLiteral("origin"));
     const bool anyPlaneVisible = m_planes.xy || m_planes.yz || m_planes.xz;
     addRow({
@@ -346,78 +564,211 @@ void BrowserWidget::rebuildRows()
         }
     }
 
-    // Canvases
-    const bool canvasesOpen = m_expandedNodes.contains(QStringLiteral("canvases"));
-    addRow({
-        14, false, false,
-        true, canvasesOpen,
-        true, m_canvasesVisible,
-        browser_icons::folder(),
-        QStringLiteral("Canvases"),
-        false,
-        [this]() { toggleExpanded(QStringLiteral("canvases")); },
-        [this]() {
-            m_canvasesVisible = !m_canvasesVisible;
-            rebuildRows();
-        },
-        [this]() { toggleExpanded(QStringLiteral("canvases")); },
-        nullptr
-    });
+    // Part & Hybrid: top-level Bodies folder
+    if (m_designType == DesignType::Part || m_designType == DesignType::Hybrid) {
+        QStringList topBodies;
+        for (const QString &b : m_bodyNames) {
+            if (m_designType == DesignType::Part || m_bodyComponentIds.value(b).isEmpty()) {
+                topBodies.append(b);
+            }
+        }
+        const bool bodiesOpen = m_expandedNodes.contains(QStringLiteral("bodies"));
+        addRow({
+            14, false, false,
+            true, bodiesOpen,
+            true, m_componentVisible,
+            browser_icons::folder(),
+            QStringLiteral("Bodies (%1)").arg(topBodies.size()),
+            false,
+            [this]() { toggleExpanded(QStringLiteral("bodies")); },
+            [this]() { emit allBodiesVisibilityToggled(!m_componentVisible); },
+            [this]() { toggleExpanded(QStringLiteral("bodies")); },
+            nullptr
+        });
+        if (bodiesOpen) {
+            addBodyRows(32, topBodies);
+        }
+    }
 
-    // Sketches
-    const bool sketchesOpen = m_expandedNodes.contains(QStringLiteral("sketches"));
-    addRow({
-        14, false, false,
-        true, sketchesOpen,
-        true, m_sketchesVisible,
-        browser_icons::folder(),
-        QStringLiteral("Sketches"),
-        false,
-        [this]() { toggleExpanded(QStringLiteral("sketches")); },
-        [this]() {
-            m_sketchesVisible = !m_sketchesVisible;
-            rebuildRows();
-        },
-        [this]() { toggleExpanded(QStringLiteral("sketches")); },
-        nullptr,
-        [this](const QPoint &gp) { emit contextMenuRequested(ContextTarget::Sketch, QStringLiteral("Sketches"), gp); }
-    });
+    // Part & Hybrid: Sketches & Construction
+    if (m_designType == DesignType::Part || m_designType == DesignType::Hybrid) {
+        const bool sketchesOpen = m_expandedNodes.contains(QStringLiteral("sketches"));
+        addRow({
+            14, false, false,
+            true, sketchesOpen,
+            true, m_sketchesVisible,
+            browser_icons::folder(),
+            QStringLiteral("Sketches (%1)").arg(m_sketches.size()),
+            false,
+            [this]() { toggleExpanded(QStringLiteral("sketches")); },
+            [this]() {
+                m_sketchesVisible = !m_sketchesVisible;
+                rebuildRows();
+            },
+            [this]() { toggleExpanded(QStringLiteral("sketches")); },
+            nullptr,
+            [this](const QPoint &gp) { emit contextMenuRequested(ContextTarget::Sketch, QStringLiteral("Sketches"), gp); }
+        });
+        if (sketchesOpen) {
+            for (const auto &sk : m_sketches) {
+                addRow({
+                    32, false, false, false, false, true, sk.visible,
+                    browser_icons::plane(),
+                    QStringLiteral("%1 (%2)").arg(sk.name, sk.plane),
+                    false, nullptr, nullptr, nullptr, nullptr,
+                    [this, sk](const QPoint &gp) { emit contextMenuRequested(ContextTarget::Sketch, sk.name, gp); }
+                });
+            }
+        }
 
-    // Component instance (expands to Bodies)
-    const bool compOpen = m_expandedNodes.contains(QStringLiteral("component"));
-    const QString compName = QStringLiteral("%1:1").arg(m_documentName);
-    addRow({
-        14, false, false,
-        true, compOpen,
-        true, m_componentVisible,
-        browser_icons::component(),
-        compName,
-        false,
-        [this]() { toggleExpanded(QStringLiteral("component")); },
-        [this]() {
-            emit allBodiesVisibilityToggled(!m_componentVisible);
-        },
-        [this]() { toggleExpanded(QStringLiteral("component")); },
-        nullptr,
-        [this, compName](const QPoint &gp) { emit contextMenuRequested(ContextTarget::Component, compName, gp); }
-    });
-    if (compOpen) {
-        for (const QString &body : m_bodyNames) {
+        const bool constrOpen = m_expandedNodes.contains(QStringLiteral("construction"));
+        addRow({
+            14, false, false,
+            true, constrOpen,
+            false, true,
+            browser_icons::folder(),
+            QStringLiteral("Construction (%1)").arg(m_constructionItems.size()),
+            false,
+            [this]() { toggleExpanded(QStringLiteral("construction")); },
+            nullptr,
+            [this]() { toggleExpanded(QStringLiteral("construction")); },
+            nullptr
+        });
+        if (constrOpen) {
+            for (const QString &item : m_constructionItems) {
+                addRow({
+                    32, false, false, false, false, false, true,
+                    browser_icons::plane(), item, false, nullptr, nullptr, nullptr, nullptr
+                });
+            }
+        }
+    }
+
+    // Assembly & Hybrid: Joints, Contact Sets, Motion Studies, and Components
+    if (m_designType == DesignType::Assembly || m_designType == DesignType::Hybrid) {
+        const bool jointsOpen = m_expandedNodes.contains(QStringLiteral("joints"));
+        addRow({
+            14, false, false,
+            true, jointsOpen,
+            false, true,
+            browser_icons::folder(),
+            QStringLiteral("Joints (%1)").arg(m_joints.size()),
+            false,
+            [this]() { toggleExpanded(QStringLiteral("joints")); },
+            nullptr,
+            [this]() { toggleExpanded(QStringLiteral("joints")); },
+            nullptr
+        });
+        if (jointsOpen) {
+            for (const auto &j : m_joints) {
+                addRow({
+                    32, false, false, false, false, false, true,
+                    browser_icons::gear(),
+                    QStringLiteral("%1 (%2)").arg(j.name, j.type),
+                    false, nullptr, nullptr, nullptr, nullptr
+                });
+            }
+        }
+
+        const bool contactsOpen = m_expandedNodes.contains(QStringLiteral("contacts"));
+        addRow({
+            14, false, false,
+            true, contactsOpen,
+            false, true,
+            browser_icons::folder(),
+            QStringLiteral("Contact Sets (%1)").arg(m_contactSets.size()),
+            false,
+            [this]() { toggleExpanded(QStringLiteral("contacts")); },
+            nullptr,
+            [this]() { toggleExpanded(QStringLiteral("contacts")); },
+            nullptr
+        });
+        if (contactsOpen) {
+            for (const QString &cs : m_contactSets) {
+                addRow({32, false, false, false, false, false, true, browser_icons::gear(), cs, false, nullptr, nullptr, nullptr, nullptr});
+            }
+        }
+
+        const bool motionOpen = m_expandedNodes.contains(QStringLiteral("motion"));
+        addRow({
+            14, false, false,
+            true, motionOpen,
+            false, true,
+            browser_icons::folder(),
+            QStringLiteral("Motion Studies (%1)").arg(m_motionStudies.size()),
+            false,
+            [this]() { toggleExpanded(QStringLiteral("motion")); },
+            nullptr,
+            [this]() { toggleExpanded(QStringLiteral("motion")); },
+            nullptr
+        });
+        if (motionOpen) {
+            for (const QString &ms : m_motionStudies) {
+                addRow({32, false, false, false, false, false, true, browser_icons::view(), ms, false, nullptr, nullptr, nullptr, nullptr});
+            }
+        }
+
+        for (const auto &comp : m_components) {
+            const QString cid = comp.id;
+            const QString compKey = QStringLiteral("comp:%1").arg(cid);
+            const bool compOpen = m_expandedNodes.contains(compKey);
+            QStringList compBodies;
+            for (const QString &b : m_bodyNames) {
+                if (m_bodyComponentIds.value(b) == cid) {
+                    compBodies.append(b);
+                }
+            }
+            const QString tag = comp.external ? QStringLiteral(" [External]") : QString();
             addRow({
-                32, false, body == m_selectedBody,
-                false, false,
-                true, m_bodyVisibilities.value(body, true),
-                browser_icons::bodyCube(),
-                body,
-                false, nullptr,
-                [this, body]() { emit bodyVisibilityToggled(body, !m_bodyVisibilities.value(body, true)); },
-                [this, body]() { emit bodySelected(body); },
-                nullptr,
-                [this, body](const QPoint &gp) {
-                    emit bodySelected(body);
-                    emit contextMenuRequested(ContextTarget::Body, body, gp);
+                14, false, cid == m_activeComponentId,
+                true, compOpen,
+                true, comp.visible,
+                browser_icons::component(),
+                comp.name + tag,
+                true,
+                [this, compKey]() { toggleExpanded(compKey); },
+                [this, cid, vis = comp.visible]() { emit componentVisibilityToggled(cid, !vis); },
+                [this, cid]() { emit activeComponentRequested(cid); },
+                [this, cid]() { emit activeComponentRequested(cid); },
+                [this, cname = comp.name](const QPoint &gp) {
+                    emit contextMenuRequested(ContextTarget::Component, cname, gp);
                 }
             });
+            if (compOpen) {
+                addBodyRows(32, compBodies);
+            }
+        }
+        if (m_designType == DesignType::Assembly) {
+            QStringList unassigned;
+            for (const QString &b : m_bodyNames) {
+                if (m_bodyComponentIds.value(b).isEmpty()) unassigned.append(b);
+            }
+            addBodyRows(14, unassigned);
+        }
+    }
+
+    // Part & Hybrid: Analysis
+    if (m_designType == DesignType::Part || m_designType == DesignType::Hybrid) {
+        const bool analysisOpen = m_expandedNodes.contains(QStringLiteral("analysis"));
+        addRow({
+            14, false, false,
+            true, analysisOpen,
+            false, true,
+            browser_icons::folder(),
+            QStringLiteral("Analysis (%1)").arg(m_analyses.size()),
+            false,
+            [this]() { toggleExpanded(QStringLiteral("analysis")); },
+            nullptr,
+            [this]() { toggleExpanded(QStringLiteral("analysis")); },
+            nullptr
+        });
+        if (analysisOpen) {
+            for (const QString &a : m_analyses) {
+                addRow({
+                    32, false, false, false, false, false, true,
+                    browser_icons::view(), a, false, nullptr, nullptr, nullptr, nullptr
+                });
+            }
         }
     }
 

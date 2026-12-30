@@ -1,4 +1,5 @@
 #include "ui/contextmenu/ContextMenuCatalog.h"
+#include "core/DesignTypePolicy.h"
 
 namespace ncad {
 
@@ -108,6 +109,32 @@ const QVector<ContextMenuItemSpec> &contextMenuItemsFor(ContextTarget target)
     case ContextTarget::TimelineFeature: return timelineFeature;
     }
     return emptyViewport;
+}
+
+QVector<ContextMenuItemSpec> contextMenuItemsFor(ContextTarget target, DesignType designType)
+{
+    QVector<ContextMenuItemSpec> filtered;
+    for (const auto &spec : contextMenuItemsFor(target)) {
+        if (designType == DesignType::Part &&
+            (spec.id == QStringLiteral("activate") || spec.id == QStringLiteral("ground_unground") ||
+             spec.id == QStringLiteral("create_joint") || spec.id == QStringLiteral("edit_in_place"))) {
+            continue;
+        }
+        if (designType == DesignType::Assembly &&
+            (spec.id == QStringLiteral("create_sketch") || spec.id == QStringLiteral("press_pull") ||
+             spec.id == QStringLiteral("fillet") || spec.id == QStringLiteral("chamfer") ||
+             spec.id == QStringLiteral("edit_sketch"))) {
+            continue;
+        }
+        if (designType == DesignType::Drawing &&
+            (spec.id == QStringLiteral("create_sketch") || spec.id == QStringLiteral("press_pull") ||
+             spec.id == QStringLiteral("fillet") || spec.id == QStringLiteral("chamfer") ||
+             spec.id == QStringLiteral("create_joint") || spec.id == QStringLiteral("home_view"))) {
+            continue;
+        }
+        filtered.append(spec);
+    }
+    return filtered;
 }
 
 QString contextTargetDisplayName(ContextTarget target)

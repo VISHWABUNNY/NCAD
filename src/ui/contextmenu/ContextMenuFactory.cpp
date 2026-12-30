@@ -1,4 +1,5 @@
 #include "ui/contextmenu/ContextMenuFactory.h"
+#include "core/DesignTypePolicy.h"
 #include "ui/icons/MenuIcons.h"
 #include "ui_ViewportContextMenu.h"
 #include "ui_ViewportQuickActions.h"
@@ -42,9 +43,14 @@ void showViewportMenu(const ContextMenuRequest &request,
 
     // A body selection is not a picked face. Future geometry hit-testing can
     // supply ContextTarget::Face on a viewport request.
-    panelUi.pressPullButton->setEnabled(state.hasFaceSelection);
-    panelUi.holeButton->setEnabled(state.hasFaceSelection);
-    if (!state.hasFaceSelection) {
+    const bool allowModelling = state.designType == DesignType::Part || state.designType == DesignType::Hybrid;
+    const bool allowSketch = state.designType != DesignType::Assembly;
+    panelUi.pressPullButton->setEnabled(allowModelling && state.hasFaceSelection);
+    panelUi.holeButton->setEnabled(allowModelling && state.hasFaceSelection);
+    if (!allowModelling) {
+        panelUi.pressPullButton->setToolTip(QStringLiteral("Press Pull is unavailable in this design type"));
+        panelUi.holeButton->setToolTip(QStringLiteral("Hole is unavailable in this design type"));
+    } else if (!state.hasFaceSelection) {
         panelUi.pressPullButton->setToolTip(QStringLiteral("Select a face to use Press Pull"));
         panelUi.holeButton->setToolTip(QStringLiteral("Select a face to create a hole"));
     }
@@ -52,11 +58,20 @@ void showViewportMenu(const ContextMenuRequest &request,
     menuUi.actionAccept->setEnabled(state.canAccept);
     menuUi.actionCancel->setEnabled(state.canCancel);
     menuUi.actionRemove->setEnabled(state.hasSelection);
-    menuUi.actionLine->setEnabled(state.sketchActive);
-    menuUi.actionRectangle->setEnabled(state.sketchActive);
-    menuUi.actionCircle->setEnabled(state.sketchActive);
-    menuUi.actionArc->setEnabled(state.sketchActive);
+    menuUi.actionCreateSketch->setEnabled(allowSketch);
+    menuUi.actionLine->setEnabled(allowSketch && state.sketchActive);
+    menuUi.actionRectangle->setEnabled(allowSketch && state.sketchActive);
+    menuUi.actionCircle->setEnabled(allowSketch && state.sketchActive);
+    menuUi.actionArc->setEnabled(allowSketch && state.sketchActive);
     menuUi.actionFinishSketch->setEnabled(state.sketchActive && state.canAccept);
+    menuUi.actionInsertComponent->setEnabled(
+        policy::checkCommandAvailability(state.designType, QStringLiteral("insert component")).allowed);
+    menuUi.actionNewComponent->setEnabled(
+        policy::checkCommandAvailability(state.designType, QStringLiteral("new component")).allowed);
+    menuUi.actionConstrainComponents->setEnabled(
+        policy::checkCommandAvailability(state.designType, QStringLiteral("joint")).allowed);
+    menuUi.actionConstrainedOrbit->setEnabled(state.designType != DesignType::Drawing);
+    menuUi.actionHomeView->setEnabled(state.designType != DesignType::Drawing);
 
     for (QToolButton *button : panel->findChildren<QToolButton *>()) {
         QObject::connect(button, &QToolButton::clicked, &menu, [&menu, &quickCommand, &quickLabel, button]() {
@@ -102,14 +117,14 @@ void ContextMenuFactory::show(const ContextMenuRequest &request,
         menu.addSeparator();
     }
 
-    const auto &items = contextMenuItemsFor(request.target);
+    const auto items = contextMenuItemsFor(request.target, state.designType);
     for (const auto &spec : items) {
         if (spec.separatorBefore) {
             menu.addSeparator();
         }
 
         QString text = spec.label;
-        bool enabled = true;
+        bool enabled = policy::checkCommandAvailability(state.designType, spec.label).allowed;
         if (spec.isRepeatLast) {
             if (lastCommandLabel.isEmpty()) {
                 enabled = false;

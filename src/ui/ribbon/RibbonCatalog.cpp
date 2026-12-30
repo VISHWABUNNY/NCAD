@@ -225,4 +225,158 @@ const RibbonTabSpec &ribbonSpecFor(RibbonTab tab)
     return catalog.first();
 }
 
+const QVector<DrawingTabSpec> &drawingCatalog()
+{
+    static const QVector<DrawingTabSpec> tabs = []() {
+        auto makeTool = [](const QString &id, const QString &label, const QString &iconKey, bool highlight = false) {
+            return RibbonToolSpec{id, label, iconKey, label, -1, highlight, false};
+        };
+        auto makeItem = [](const QString &id, const QString &label, const QString &iconKey) {
+            return RibbonMenuItemSpec{id, label, -1, false, {}, iconKey};
+        };
+        return QVector<DrawingTabSpec>{
+            {
+                QStringLiteral("drawing.views"),
+                QStringLiteral("DRAWING VIEWS"),
+                {
+                    {
+                        QStringLiteral("drawing.views.create"),
+                        QStringLiteral("CREATE"),
+                        -1,
+                        {
+                            makeTool(QStringLiteral("base_view"), QStringLiteral("Base View"), QStringLiteral("view"), true),
+                            makeTool(QStringLiteral("projected_view"), QStringLiteral("Projected View"), QStringLiteral("viewports")),
+                            makeTool(QStringLiteral("section_view"), QStringLiteral("Section View"), QStringLiteral("section")),
+                            makeTool(QStringLiteral("detail_view"), QStringLiteral("Detail View"), QStringLiteral("zoom")),
+                            makeTool(QStringLiteral("new_sheet"), QStringLiteral("New Sheet"), QStringLiteral("drawing"))
+                        },
+                        {
+                            makeItem(QStringLiteral("base_view"), QStringLiteral("Base View"), QStringLiteral("view")),
+                            makeItem(QStringLiteral("projected_view"), QStringLiteral("Projected View"), QStringLiteral("viewports")),
+                            makeItem(QStringLiteral("section_view"), QStringLiteral("Section View"), QStringLiteral("section")),
+                            makeItem(QStringLiteral("detail_view"), QStringLiteral("Detail View"), QStringLiteral("zoom")),
+                            makeItem(QStringLiteral("new_sheet"), QStringLiteral("New Sheet"), QStringLiteral("drawing"))
+                        }
+                    },
+                    {
+                        QStringLiteral("drawing.views.modify"),
+                        QStringLiteral("MODIFY"),
+                        -1,
+                        {
+                            makeTool(QStringLiteral("move"), QStringLiteral("Move / Copy"), QStringLiteral("move")),
+                            makeTool(QStringLiteral("line"), QStringLiteral("Line"), QStringLiteral("sketch")),
+                            makeTool(QStringLiteral("2-point rectangle"), QStringLiteral("2-Point Rectangle"), QStringLiteral("primitives"))
+                        },
+                        {
+                            makeItem(QStringLiteral("move"), QStringLiteral("Move / Copy"), QStringLiteral("move")),
+                            makeItem(QStringLiteral("line"), QStringLiteral("Line"), QStringLiteral("sketch")),
+                            makeItem(QStringLiteral("2-point rectangle"), QStringLiteral("2-Point Rectangle"), QStringLiteral("primitives"))
+                        }
+                    }
+                }
+            },
+            {
+                QStringLiteral("drawing.dimensions"),
+                QStringLiteral("DIMENSIONS"),
+                {
+                    {
+                        QStringLiteral("drawing.dimensions.dim"),
+                        QStringLiteral("DIMENSIONS"),
+                        -1,
+                        {
+                            makeTool(QStringLiteral("measure"), QStringLiteral("Measure"), QStringLiteral("measure"), true),
+                            makeTool(QStringLiteral("linear_dimension"), QStringLiteral("Linear Dimension"), QStringLiteral("measure")),
+                            makeTool(QStringLiteral("radial_dimension"), QStringLiteral("Radial Dimension"), QStringLiteral("measure")),
+                            makeTool(QStringLiteral("angular_dimension"), QStringLiteral("Angular Dimension"), QStringLiteral("measure"))
+                        },
+                        {
+                            makeItem(QStringLiteral("measure"), QStringLiteral("Measure"), QStringLiteral("measure")),
+                            makeItem(QStringLiteral("linear_dimension"), QStringLiteral("Linear Dimension"), QStringLiteral("measure")),
+                            makeItem(QStringLiteral("radial_dimension"), QStringLiteral("Radial Dimension"), QStringLiteral("measure")),
+                            makeItem(QStringLiteral("angular_dimension"), QStringLiteral("Angular Dimension"), QStringLiteral("measure"))
+                        }
+                    }
+                }
+            },
+            {
+                QStringLiteral("drawing.annotations"),
+                QStringLiteral("ANNOTATIONS"),
+                {
+                    {
+                        QStringLiteral("drawing.annotations.text"),
+                        QStringLiteral("TEXT & SYMBOLS"),
+                        -1,
+                        {
+                            makeTool(QStringLiteral("note"), QStringLiteral("Note"), QStringLiteral("sketch")),
+                            makeTool(QStringLiteral("leader"), QStringLiteral("Leader"), QStringLiteral("move")),
+                            makeTool(QStringLiteral("surface_texture"), QStringLiteral("Surface Texture"), QStringLiteral("rules")),
+                            makeTool(QStringLiteral("datum"), QStringLiteral("Datum"), QStringLiteral("offset_plane"))
+                        },
+                        {
+                            makeItem(QStringLiteral("note"), QStringLiteral("Note"), QStringLiteral("sketch")),
+                            makeItem(QStringLiteral("leader"), QStringLiteral("Leader"), QStringLiteral("move")),
+                            makeItem(QStringLiteral("surface_texture"), QStringLiteral("Surface Texture"), QStringLiteral("rules")),
+                            makeItem(QStringLiteral("weld"), QStringLiteral("Weld"), QStringLiteral("combine")),
+                            makeItem(QStringLiteral("datum"), QStringLiteral("Datum"), QStringLiteral("offset_plane"))
+                        }
+                    },
+                    {
+                        QStringLiteral("drawing.annotations.sketch"),
+                        QStringLiteral("2D GEOMETRY"),
+                        -1,
+                        {
+                            makeTool(QStringLiteral("line"), QStringLiteral("Line"), QStringLiteral("sketch")),
+                            makeTool(QStringLiteral("center diameter circle"), QStringLiteral("Center Diameter Circle"), QStringLiteral("hole"))
+                        },
+                        {
+                            makeItem(QStringLiteral("line"), QStringLiteral("Line"), QStringLiteral("sketch")),
+                            makeItem(QStringLiteral("2-point rectangle"), QStringLiteral("2-Point Rectangle"), QStringLiteral("primitives")),
+                            makeItem(QStringLiteral("center diameter circle"), QStringLiteral("Center Diameter Circle"), QStringLiteral("hole"))
+                        }
+                    }
+                }
+            },
+            {
+                QStringLiteral("drawing.tables"),
+                QStringLiteral("TABLES"),
+                {
+                    {
+                        QStringLiteral("drawing.tables.bom"),
+                        QStringLiteral("TABLES"),
+                        -1,
+                        {
+                            makeTool(QStringLiteral("parts_list"), QStringLiteral("Parts List"), QStringLiteral("config_table"), true),
+                            makeTool(QStringLiteral("title_block"), QStringLiteral("Title Block"), QStringLiteral("configure"))
+                        },
+                        {
+                            makeItem(QStringLiteral("parts_list"), QStringLiteral("Parts List"), QStringLiteral("config_table")),
+                            makeItem(QStringLiteral("title_block"), QStringLiteral("Title Block"), QStringLiteral("configure"))
+                        }
+                    }
+                }
+            },
+            {
+                QStringLiteral("drawing.output"),
+                QStringLiteral("DRAWING OUTPUT"),
+                {
+                    {
+                        QStringLiteral("drawing.output.export"),
+                        QStringLiteral("OUTPUT"),
+                        -1,
+                        {
+                            makeTool(QStringLiteral("export_dxf"), QStringLiteral("Export DXF"), QStringLiteral("insert_mesh"), true),
+                            makeTool(QStringLiteral("export_pdf"), QStringLiteral("Export PDF"), QStringLiteral("drawing"))
+                        },
+                        {
+                            makeItem(QStringLiteral("export_dxf"), QStringLiteral("Export DXF"), QStringLiteral("insert_mesh")),
+                            makeItem(QStringLiteral("export_pdf"), QStringLiteral("Export PDF"), QStringLiteral("drawing"))
+                        }
+                    }
+                }
+            }
+        };
+    }();
+    return tabs;
+}
+
 } // namespace ncad

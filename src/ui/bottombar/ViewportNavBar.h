@@ -23,6 +23,7 @@ public:
     ~ViewportNavBar() override;
 
     void setActiveToolId(const QString &toolId);
+    void setDrawingMode(bool drawingMode);
 
 signals:
     void toolSelected(const QString &toolId);

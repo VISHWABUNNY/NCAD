@@ -60,6 +60,7 @@ private:
     void layoutRightOverlays();
     void layoutBottomOverlays();
     void mountActivePopup(CommandPalettePopup *popup);
+    void syncDocumentMode(bool isDrawing);
     void syncViewPreset(ViewPreset preset);
     void updateCoordsReadout(const Vec3 &coords);
 

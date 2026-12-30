@@ -52,6 +52,14 @@ void ViewportNavBar::setActiveToolId(const QString &toolId)
     }
 }
 
+void ViewportNavBar::setDrawingMode(bool drawingMode)
+{
+    ui->orbitButton->setVisible(!drawingMode);
+    ui->lookAtButton->setVisible(!drawingMode);
+    ui->viewportsButton->setVisible(!drawingMode);
+    adjustSize();
+}
+
 void ViewportNavBar::attachMenu(QToolButton *button, QMenu *menu)
 {
     for (QAction *action : menu->actions()) {

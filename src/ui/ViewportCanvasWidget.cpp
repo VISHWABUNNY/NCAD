@@ -151,6 +151,7 @@ struct ViewportCanvasWidget::Viewer {
     bool rightDown=false;
     bool rightMoved=false;
     bool manualDrag=false;
+    bool drawingMode=false;
     bool failed=false;
     bool fitPending=true;
     bool bodiesDirty=true;
@@ -320,7 +321,12 @@ void ViewportCanvasWidget::initializeGL()
             Graphic3d_TMF_TriedronPers,Aspect_TOTP_RIGHT_UPPER,Graphic3d_Vec2i(qRound(78*dpi),qRound(78*dpi))));
         v.cube->SetViewAnimation(v.controller.ViewAnimation());
         v.cube->SetFixedAnimationLoop(false);
-        v.context->Display(v.cube,false);
+        if (!v.drawingMode) {
+            v.context->Display(v.cube, false);
+        } else {
+            v.view->SetProj(V3d_Zpos);
+            v.view->Camera()->SetProjectionType(Graphic3d_Camera::Projection_Orthographic);
+        }
         v.bodiesDirty = v.planesDirty = v.selectionDirty = true;
         v.view->MustBeResized();
     } catch(const Standard_Failure &e) {
@@ -564,13 +570,38 @@ void ViewportCanvasWidget::setProjection(ProjectionMode mode)
         ? Graphic3d_Camera::Projection_Perspective : Graphic3d_Camera::Projection_Orthographic);
     update();
 }
+void ViewportCanvasWidget::setDrawingMode(bool drawingMode)
+{
+    auto &v = *m_viewer;
+    if (v.drawingMode == drawingMode) return;
+    v.drawingMode = drawingMode;
+    if (!v.view.IsNull() && !v.failed) {
+        if (drawingMode) {
+            v.view->SetProj(V3d_Zpos);
+            v.view->Camera()->SetProjectionType(Graphic3d_Camera::Projection_Orthographic);
+            if (!v.cube.IsNull() && !v.context.IsNull()) v.context->Erase(v.cube, false);
+        } else {
+            v.view->SetProj(orientation(v.preset));
+            v.view->Camera()->SetProjectionType(v.projection == ProjectionMode::Perspective
+                ? Graphic3d_Camera::Projection_Perspective : Graphic3d_Camera::Projection_Orthographic);
+            if (!v.cube.IsNull() && !v.context.IsNull()) v.context->Display(v.cube, false);
+        }
+    }
+    update();
+}
 void ViewportCanvasWidget::mousePressEvent(QMouseEvent *event)
 {
     auto &v=*m_viewer; if(v.view.IsNull() || v.failed) return;
     setFocus(); const QPoint p=(event->position()*devicePixelRatioF()).toPoint(); v.last=p;
     if(event->button()==Qt::RightButton) { v.rightDown=true;v.rightMoved=false;v.rightPress=event->position(); }
+    if (v.drawingMode && event->button() == Qt::MiddleButton) {
+        v.manualDrag = true;
+        event->accept();
+        return;
+    }
     if(event->button()==Qt::LeftButton&&(v.tool=="pan"||v.tool=="orbit"||v.tool=="zoom")) {
-        v.manualDrag=true; if(v.tool=="orbit") v.view->StartRotation(p.x(),p.y());
+        v.manualDrag=true;
+        if(v.tool=="orbit" && !v.drawingMode) v.view->StartRotation(p.x(),p.y());
         event->accept(); return;
     }
     v.controller.UpdateMouseButtons(Graphic3d_Vec2i(p.x(),p.y()),buttons(event->buttons()),modifiers(event->modifiers()),false);
@@ -583,11 +614,11 @@ void ViewportCanvasWidget::mouseMoveEvent(QMouseEvent *event)
     if(v.rightDown&&(event->position()-v.rightPress).manhattanLength()>4) v.rightMoved=true;
     if(v.manualDrag) {
         const QPoint d=p-v.last;
-        if(v.tool=="pan") v.view->Pan(d.x(),-d.y());
+        if(v.tool=="pan" || (v.drawingMode && (v.tool=="orbit" || event->buttons().testFlag(Qt::MiddleButton)))) v.view->Pan(d.x(),-d.y());
         else if(v.tool=="orbit") v.view->Rotation(p.x(),p.y());
         else if(v.tool=="zoom") v.view->SetZoom(std::exp(-d.y()/160.0),true);
         update();
-    } else {
+    } else if (!(v.drawingMode && event->buttons().testFlag(Qt::RightButton))) {
         v.controller.UpdateMousePosition(Graphic3d_Vec2i(p.x(),p.y()),buttons(event->buttons()),modifiers(event->modifiers()),false);
         flush();
     }
@@ -597,7 +628,7 @@ void ViewportCanvasWidget::mouseMoveEvent(QMouseEvent *event)
 void ViewportCanvasWidget::mouseReleaseEvent(QMouseEvent *event)
 {
     auto &v=*m_viewer; if(v.view.IsNull() || v.failed) return;
-    if(v.manualDrag&&event->button()==Qt::LeftButton) { v.manualDrag=false; event->accept(); return; }
+    if(v.manualDrag&&(event->button()==Qt::LeftButton || (v.drawingMode && event->button()==Qt::MiddleButton))) { v.manualDrag=false; event->accept(); return; }
     const QPoint p=(event->position()*devicePixelRatioF()).toPoint();
     v.controller.UpdateMouseButtons(Graphic3d_Vec2i(p.x(),p.y()),buttons(event->buttons()),modifiers(event->modifiers()),false);
     if (event->button() == Qt::RightButton) {

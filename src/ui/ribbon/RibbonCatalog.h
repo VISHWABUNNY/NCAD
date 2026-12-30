@@ -42,7 +42,14 @@ struct RibbonTabSpec {
     QVector<RibbonGroupSpec> groups;
 };
 
+struct DrawingTabSpec {
+    QString id;
+    QString title;
+    QVector<RibbonGroupSpec> groups;
+};
+
 const QVector<RibbonTabSpec> &ribbonCatalog();
 const RibbonTabSpec &ribbonSpecFor(RibbonTab tab);
+const QVector<DrawingTabSpec> &drawingCatalog();
 
 } // namespace ncad

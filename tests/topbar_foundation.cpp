@@ -1,5 +1,6 @@
 #include "backend/occt/CadExchange.h"
 #include "backend/occt/OcctBackend.h"
+#include "core/DesignTypePolicy.h"
 #include "services/LocalHeaderService.h"
 
 #include <BRepPrimAPI_MakeBox.hxx>
@@ -97,6 +98,104 @@ int main(int argc, char **argv)
     CHECK(local.notifications().isEmpty() && !local.activity().isEmpty());
     local.clearRecentFiles();
     CHECK(local.recentFiles().isEmpty());
-    std::cout << "PASS: NCAD local header foundation, CAD interchange, history, persistence and backups.\n";
+
+    // DesignTypePolicy toolbar availability & command policy checks
+    CHECK(ncad::policy::isDesignTabVisible(ncad::DesignType::Part, ncad::WorkspaceMode::Design, ncad::RibbonTab::Solid, ncad::ContextualMode::None));
+    CHECK(!ncad::policy::isDesignTabVisible(ncad::DesignType::Part, ncad::WorkspaceMode::Design, ncad::RibbonTab::Assembly, ncad::ContextualMode::None));
+    CHECK(!ncad::policy::isDesignTabVisible(ncad::DesignType::Part, ncad::WorkspaceMode::Design, ncad::RibbonTab::Sketch, ncad::ContextualMode::None));
+    CHECK(ncad::policy::isDesignTabVisible(ncad::DesignType::Part, ncad::WorkspaceMode::Design, ncad::RibbonTab::Sketch, ncad::ContextualMode::SketchEdit));
+    CHECK(!ncad::policy::isDesignTabVisible(ncad::DesignType::Assembly, ncad::WorkspaceMode::Design, ncad::RibbonTab::Solid, ncad::ContextualMode::None));
+    CHECK(!ncad::policy::isDesignTabVisible(ncad::DesignType::Assembly, ncad::WorkspaceMode::Design, ncad::RibbonTab::Surface, ncad::ContextualMode::None));
+    CHECK(ncad::policy::isDesignTabVisible(ncad::DesignType::Assembly, ncad::WorkspaceMode::Design, ncad::RibbonTab::Assembly, ncad::ContextualMode::None));
+    CHECK(ncad::policy::isDesignTabVisible(ncad::DesignType::Hybrid, ncad::WorkspaceMode::Design, ncad::RibbonTab::Solid, ncad::ContextualMode::None));
+    CHECK(ncad::policy::isDesignTabVisible(ncad::DesignType::Hybrid, ncad::WorkspaceMode::Design, ncad::RibbonTab::Assembly, ncad::ContextualMode::None));
+    CHECK(!ncad::policy::isDesignTabVisible(ncad::DesignType::Drawing, ncad::WorkspaceMode::Drawing, ncad::RibbonTab::Solid, ncad::ContextualMode::None));
+
+    // Design-type end-to-end backend tests (Part, Assembly, Hybrid, Drawing)
+    ncad::OcctBackendHost host;
+    auto svc = host.services();
+    svc.document->createDocument({QStringLiteral("Part Design"), QStringLiteral("mm")});
+    const auto partDocId = svc.document->activeDocument().id;
+    CHECK(svc.scene->components().isEmpty());
+    svc.commands->executeCommand(QStringLiteral("Box"));
+    CHECK(svc.scene->bodyNames().size() == 1);
+    svc.commands->executeCommand(QStringLiteral("Fillet"));
+    CHECK(svc.scene->bodyNames().size() == 1);
+    svc.commands->executeCommand(QStringLiteral("Create Sketch"));
+    CHECK(svc.scene->sketches().size() == 1);
+    svc.commands->executeCommand(QStringLiteral("Measure"));
+    CHECK(svc.scene->analyses().size() == 1);
+    // Part Design cannot directly add components until converted
+    svc.commands->executeCommand(QStringLiteral("New Component"));
+    CHECK(svc.scene->components().isEmpty());
+    // Part -> Assembly preserves geometry inside component
+    CHECK(svc.document->convertDesignType(QStringLiteral("Assembly Design")).ok);
+    CHECK(svc.scene->components().size() == 1);
+    CHECK(svc.scene->bodyNames().size() == 1);
+    // Default Assembly blocks part modelling commands & internal component creation, allows Insert External + Joint
+    svc.commands->executeCommand(QStringLiteral("Sphere"));
+    CHECK(svc.scene->bodyNames().size() == 1);
+    svc.commands->executeCommand(QStringLiteral("New Component"));
+    CHECK(svc.scene->components().size() == 1);
+    svc.commands->executeCommand(QStringLiteral("Insert Component"));
+    CHECK(svc.scene->components().size() == 2);
+    // Assembly -> Part blocked while multiple components exist
+    CHECK(!svc.document->convertDesignType(QStringLiteral("Part Design")).ok);
+    // Assembly -> Hybrid allowed, then internal component + Joint + Contact Set + Motion Study
+    CHECK(svc.document->convertDesignType(QStringLiteral("Hybrid Design")).ok);
+    CHECK(svc.document->activeDocument().designType == QStringLiteral("Hybrid Design"));
+    svc.commands->executeCommand(QStringLiteral("New Component"));
+    CHECK(svc.scene->components().size() == 3);
+    svc.commands->executeCommand(QStringLiteral("Joint"));
+    CHECK(svc.scene->joints().size() == 1);
+    svc.commands->executeCommand(QStringLiteral("Contact Set"));
+    CHECK(svc.scene->contactSets().size() == 1);
+    svc.commands->executeCommand(QStringLiteral("Motion Study"));
+    CHECK(svc.scene->motionStudies().size() == 1);
+    const auto hybridPath = root.filePath("hybrid.ncad");
+    CHECK(svc.document->saveAs(hybridPath).ok);
+    svc.document->undo();
+    CHECK(svc.scene->motionStudies().isEmpty());
+    svc.document->redo();
+    CHECK(svc.scene->motionStudies().size() == 1);
+
+    // Linked Drawing creation from active 3D design creates a separate linked document
+    CHECK(svc.document->createLinkedDrawing().ok);
+    CHECK(svc.document->activeDocument().designType == QStringLiteral("Drawing"));
+    CHECK(svc.document->activeDocument().referencedDesignId == partDocId);
+    CHECK(!svc.scene->drawingSheets().isEmpty());
+    CHECK(!svc.scene->drawingSheets().first().views.isEmpty());
+    CHECK(!svc.document->convertDesignType(QStringLiteral("Part Design")).ok);
+    svc.commands->executeCommand(QStringLiteral("Base View"));
+    CHECK(svc.scene->drawingSheets().first().views.size() == 2);
+    svc.commands->executeCommand(QStringLiteral("New Sheet"));
+    CHECK(svc.scene->drawingSheets().size() == 2);
+
+    // Assembly -> Part succeeds when only 1 internal component and no joints exist
+    svc.document->createDocument({QStringLiteral("Assembly Design"), QStringLiteral("mm")});
+    CHECK(svc.scene->components().size() == 1);
+    CHECK(svc.document->convertDesignType(QStringLiteral("Part Design")).ok);
+    CHECK(svc.scene->components().isEmpty());
+
+    // Reopen saved Hybrid Design .ncad and verify components/joints/sketches/analyses persist
+    CHECK(svc.document->openFile(hybridPath).ok);
+    CHECK(svc.document->activeDocument().designType == QStringLiteral("Hybrid Design"));
+    CHECK(svc.scene->components().size() == 3);
+    CHECK(svc.scene->joints().size() == 1);
+    CHECK(svc.scene->sketches().size() == 1);
+    CHECK(svc.scene->contactSets().size() == 1);
+    CHECK(svc.scene->motionStudies().size() == 1);
+    CHECK(svc.scene->analyses().size() == 1);
+
+    // Verify removed Electronics Design type is rejected in .ncad
+    const auto invalidNcad = root.filePath("invalid_electronics.ncad");
+    {
+        QFile f(invalidNcad);
+        CHECK(f.open(QIODevice::WriteOnly));
+        f.write("{\"format\":\"NCAD\",\"version\":1,\"units\":\"mm\",\"designType\":\"Electronics Design\",\"bodies\":[]}");
+    }
+    CHECK(!svc.document->openFile(invalidNcad).ok);
+
+    std::cout << "PASS: NCAD local header foundation, CAD interchange, design-type policy, conversions, OCCT commands, history, persistence and backups.\n";
     return 0;
 }

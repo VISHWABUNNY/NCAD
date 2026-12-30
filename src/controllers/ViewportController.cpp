@@ -109,21 +109,63 @@ ViewportController::ViewportController(Ui::NCAD *ui,
             low == QStringLiteral("zoom") || low == QStringLiteral("window selection") ||
             low == QStringLiteral("select") || low == QStringLiteral("constrained orbit") ||
             low == QStringLiteral("set orbit center") || low == QStringLiteral("reset orbit center") ||
-            low == QStringLiteral("show all") || low == QStringLiteral("unisolate")) {
+            low == QStringLiteral("show all") || low == QStringLiteral("unisolate") ||
+            low == QStringLiteral("box") || low == QStringLiteral("create box") ||
+            low == QStringLiteral("cylinder") || low == QStringLiteral("sphere") ||
+            low == QStringLiteral("torus") || low == QStringLiteral("extrude") ||
+            low == QStringLiteral("revolve") || low == QStringLiteral("fillet") ||
+            low == QStringLiteral("chamfer") || low == QStringLiteral("combine") ||
+            low == QStringLiteral("boolean") || low == QStringLiteral("move") ||
+            low == QStringLiteral("move / copy") || low == QStringLiteral("new component") ||
+            low == QStringLiteral("joint") || low == QStringLiteral("base view") ||
+            low == QStringLiteral("projected view") || low == QStringLiteral("section view") ||
+            low == QStringLiteral("detail view") || low == QStringLiteral("new sheet") ||
+            low == QStringLiteral("measure") || low == QStringLiteral("bounding box") ||
+            low == QStringLiteral("properties") || low == QStringLiteral("finish sketch") ||
+            low == QStringLiteral("cancel sketch")) {
             return;
         }
         if (m_activePopup && m_activePopup->isSketchPalette() &&
             (low == QStringLiteral("line") || low == QStringLiteral("2-point rectangle") ||
-             low == QStringLiteral("center diameter circle") || low == QStringLiteral("3-point arc"))) {
+             low == QStringLiteral("center diameter circle") || low == QStringLiteral("3-point arc") ||
+             low == QStringLiteral("rectangle") || low == QStringLiteral("circle"))) {
             return; // keep the active sketch palette while choosing a sketch tool
         }
         showCommandPopup(cmdId);
+    });
+
+    if (m_documents) {
+        connect(m_documents, &IDocumentService::activeDocumentChanged, this, [this](const DocumentInfo &doc) {
+            syncDocumentMode(designTypeFromString(doc.designType) == DesignType::Drawing);
+        });
+        syncDocumentMode(designTypeFromString(m_documents->activeDocument().designType) == DesignType::Drawing);
+    }
+    connect(m_ui->ribbon, &RibbonWidget::workspaceChanged, this, [this](WorkspaceMode mode) {
+        syncDocumentMode(mode == WorkspaceMode::Drawing);
     });
 
     syncViewPreset(m_viewport->viewPreset());
     m_canvas->setPlaneVisibility(m_scene->planeVisibility());
     m_canvas->setActiveToolLabel(toolDisplayName(m_commands->activeToolId()));
     updateCoordsReadout({});
+}
+
+void ViewportController::syncDocumentMode(bool isDrawing)
+{
+    if (m_navBar) {
+        m_navBar->setDrawingMode(isDrawing);
+    }
+    if (m_canvas) {
+        m_canvas->setDrawingMode(isDrawing);
+    }
+    if (m_ui->viewHomeButton) {
+        m_ui->viewHomeButton->setVisible(!isDrawing);
+    }
+    if (isDrawing && m_commands && m_commands->activeToolId() == QStringLiteral("orbit")) {
+        m_commands->setActiveTool(QStringLiteral("pan"));
+    }
+    layoutBottomOverlays();
+    layoutRightOverlays();
 }
 
 void ViewportController::showStatusHint(const QString &message)
@@ -188,6 +230,9 @@ void ViewportController::showContextMenu(const ContextMenuRequest &request)
     const bool hasPopup = m_activePopup && !m_activePopup->isHidden();
     ContextMenuState state;
     state.lastCommandLabel = m_lastCommandLabel;
+    state.designType = m_documents
+        ? designTypeFromString(m_documents->activeDocument().designType)
+        : DesignType::Part;
     state.canUndo = m_documents && m_documents->canUndo();
     state.canRedo = m_documents && m_documents->canRedo();
     state.hasFaceSelection = request.target == ContextTarget::Face;
@@ -232,6 +277,19 @@ void ViewportController::showContextMenu(const ContextMenuRequest &request)
             else if (cmdId == QStringLiteral("workspace_animation")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Animation);
             else if (cmdId == QStringLiteral("workspace_simulation")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Simulation);
             else if (cmdId == QStringLiteral("workspace_manufacture")) m_ui->ribbon->selectWorkspace(WorkspaceMode::Manufacture);
+            return;
+        }
+        if (cmdId == QStringLiteral("activate") && req.target == ContextTarget::Component) {
+            for (const auto &c : m_scene->components()) {
+                if (c.name == req.entityName) {
+                    m_scene->setActiveComponent(c.id);
+                    break;
+                }
+            }
+            return;
+        }
+        if (cmdId == QStringLiteral("create_joint")) {
+            m_commands->executeCommand(QStringLiteral("Joint"));
             return;
         }
         if (cmdId == QStringLiteral("create_sketch") && (req.fromViewport || req.target == ContextTarget::EmptyViewport)) {
@@ -486,8 +544,18 @@ void ViewportController::mountActivePopup(CommandPalettePopup *popup)
             emit commandCancellationAvailable(canCancelActiveCommand());
         }
     });
-    connect(popup, &CommandPalettePopup::actionAccepted, this, [this](const QString &summary) {
+    connect(popup, &CommandPalettePopup::actionAccepted, this, [this, popup](const QString &summary) {
+        if (popup->isSketchPalette()) {
+            m_ui->ribbon->setContextualMode(ContextualMode::None);
+            m_commands->setActiveTool(QStringLiteral("select"));
+        }
         showStatusHint(summary);
+    });
+    connect(popup, &CommandPalettePopup::actionCancelled, this, [this, popup]() {
+        if (popup->isSketchPalette()) {
+            m_ui->ribbon->setContextualMode(ContextualMode::None);
+            m_commands->setActiveTool(QStringLiteral("select"));
+        }
     });
 
     popup->show();

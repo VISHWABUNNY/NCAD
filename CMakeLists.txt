@@ -24,6 +24,8 @@ qt_add_executable(NCAD
     mainwindow.ui
 
     src/core/Types.h
+    src/core/DesignTypePolicy.h
+    src/core/DesignTypePolicy.cpp
     src/interfaces/IBackendServices.h
 
     src/services/StubBackendServices.h
@@ -238,6 +240,8 @@ if(NCAD_BUILD_HEADER_TESTS)
     qt_add_executable(NCAD_HeaderTests
         tests/topbar_foundation.cpp
         src/core/Types.h
+        src/core/DesignTypePolicy.h
+        src/core/DesignTypePolicy.cpp
         src/interfaces/IBackendServices.h
         src/services/StubBackendServices.h
         src/services/StubBackendServices.cpp

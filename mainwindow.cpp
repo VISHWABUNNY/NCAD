@@ -51,7 +51,7 @@ MainWindow::MainWindow(const ncad::BackendServices &services, QWidget *parent)
         ui->browser->setVisible(false);
         ui->topBar->setDataPanelChecked(false);
     });
-    m_ribbonController = new ncad::RibbonController(ui->ribbon, services.commands, this);
+    m_ribbonController = new ncad::RibbonController(ui->ribbon, services.document, services.commands, this);
     m_browserController = new ncad::BrowserController(ui->browser, services.document, services.scene, services.viewport, this);
     m_propertiesController = new ncad::PropertiesController(ui->properties, services.scene, this);
     m_viewportController = new ncad::ViewportController(ui.get(), services.viewport, services.document, services.scene, services.commands, ui->properties, this);

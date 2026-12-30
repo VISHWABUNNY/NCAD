@@ -5,13 +5,23 @@
 
 namespace ncad {
 
-RibbonController::RibbonController(RibbonWidget *ribbon, ICommandService *commands, QObject *parent)
+RibbonController::RibbonController(RibbonWidget *ribbon,
+                                   IDocumentService *documents,
+                                   ICommandService *commands,
+                                   QObject *parent)
     : QObject(parent)
     , m_ribbon(ribbon)
+    , m_documents(documents)
     , m_commands(commands)
 {
-    m_ribbon->setActiveWorkspace(m_workspace);
-    m_ribbon->setActiveTab(m_tab);
+    if (m_documents) {
+        syncDocumentContext(m_documents->activeDocument());
+        connect(m_documents, &IDocumentService::activeDocumentChanged,
+                this, &RibbonController::syncDocumentContext);
+    } else {
+        m_ribbon->setActiveWorkspace(m_workspace);
+        m_ribbon->setActiveTab(m_tab);
+    }
     m_ribbon->setActiveToolId(m_commands->activeToolId());
 
     connect(m_ribbon, &RibbonWidget::workspaceChanged, this, [this](WorkspaceMode mode) {
@@ -45,6 +55,15 @@ RibbonController::RibbonController(RibbonWidget *ribbon, ICommandService *comman
     });
 
     connect(m_commands, &ICommandService::activeToolChanged, m_ribbon, &RibbonWidget::setActiveToolId);
+}
+
+void RibbonController::syncDocumentContext(const DocumentInfo &doc)
+{
+    const DesignType type = designTypeFromString(doc.designType);
+    m_workspace = defaultWorkspaceFor(type);
+    m_tab = defaultRibbonTabFor(type);
+    m_ribbon->setDesignType(type);
+    notifyContextChanged();
 }
 
 void RibbonController::notifyContextChanged()

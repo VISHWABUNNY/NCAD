@@ -50,7 +50,7 @@ QToolButton#dialogClose:hover {
     background: rgba(210, 208, 209, 30);
     color: #D2D0D1;
 }
-QToolButton#partCard, QToolButton#assemblyCard, QToolButton#hybridCard, QToolButton#drawingCard, QToolButton#electronicsCard, QToolButton#libraryCard {
+QToolButton#partCard, QToolButton#assemblyCard, QToolButton#hybridCard, QToolButton#drawingCard {
     background: rgba(210, 208, 209, 16);
     border: 1px solid rgba(210, 208, 209, 65);
     color: #D2D0D1;
@@ -58,11 +58,11 @@ QToolButton#partCard, QToolButton#assemblyCard, QToolButton#hybridCard, QToolBut
     padding: 8px;
     text-align: left;
 }
-QToolButton#partCard:hover, QToolButton#assemblyCard:hover, QToolButton#hybridCard:hover, QToolButton#drawingCard:hover, QToolButton#electronicsCard:hover, QToolButton#libraryCard:hover {
+QToolButton#partCard:hover, QToolButton#assemblyCard:hover, QToolButton#hybridCard:hover, QToolButton#drawingCard:hover {
     background: rgba(210, 208, 209, 30);
     border-color: rgba(210, 208, 209, 130);
 }
-QToolButton#partCard:checked, QToolButton#assemblyCard:checked, QToolButton#hybridCard:checked, QToolButton#drawingCard:checked, QToolButton#electronicsCard:checked, QToolButton#libraryCard:checked {
+QToolButton#partCard:checked, QToolButton#assemblyCard:checked, QToolButton#hybridCard:checked, QToolButton#drawingCard:checked {
     background: rgba(210, 208, 209, 52);
     border: 2px solid #D2D0D1;
 }
@@ -210,7 +210,7 @@ QPushButton#createButton:hover {
             </property>
             <item>
               <widget class="QWidget" name="cardArea">
-                <layout class="QGridLayout" name="cardGrid" rowstretch="1,1" columnstretch="1,1,1">
+                <layout class="QGridLayout" name="cardGrid" rowstretch="1,1" columnstretch="1,1">
                   <property name="leftMargin">
                     <number>0</number>
                   </property>
@@ -325,7 +325,7 @@ QPushButton#createButton:hover {
                       </attribute>
                     </widget>
                   </item>
-                  <item row="0" column="2">
+                  <item row="1" column="0">
                     <widget class="QToolButton" name="hybridCard">
                       <property name="text">
                         <string>Hybrid Design</string>
@@ -373,7 +373,7 @@ QPushButton#createButton:hover {
                       </attribute>
                     </widget>
                   </item>
-                  <item row="1" column="0">
+                  <item row="1" column="1">
                     <widget class="QToolButton" name="drawingCard">
                       <property name="text">
                         <string>Drawing</string>
@@ -415,102 +415,6 @@ QPushButton#createButton:hover {
                       </property>
                       <property name="designDescription" stdset="0">
                         <string>Create a drawing document to describe a design for review or manufacturing.</string>
-                      </property>
-                      <attribute name="buttonGroup">
-                        <string notr="true">cardGroup</string>
-                      </attribute>
-                    </widget>
-                  </item>
-                  <item row="1" column="1">
-                    <widget class="QToolButton" name="electronicsCard">
-                      <property name="text">
-                        <string>Electronics Design</string>
-                      </property>
-                      <property name="checkable">
-                        <bool>true</bool>
-                      </property>
-                      <property name="checked">
-                        <bool>false</bool>
-                      </property>
-                      <property name="toolButtonStyle">
-                        <enum>Qt::ToolButtonTextUnderIcon</enum>
-                      </property>
-                      <property name="icon">
-                        <iconset resource="../../../resources/ui_art.qrc">
-                          <normaloff>:/ui-art/design_electronics.png</normaloff>
-                        </iconset>
-                      </property>
-                      <property name="iconSize">
-                        <size>
-                          <width>78</width>
-                          <height>74</height>
-                        </size>
-                      </property>
-                      <property name="sizePolicy">
-                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                        </sizepolicy>
-                      </property>
-                      <property name="minimumSize">
-                        <size>
-                          <width>130</width>
-                          <height>176</height>
-                        </size>
-                      </property>
-                      <property name="designType" stdset="0">
-                        <string notr="true">Electronics Design</string>
-                      </property>
-                      <property name="designDescription" stdset="0">
-                        <string>Start an electronics design document for boards and components.</string>
-                      </property>
-                      <attribute name="buttonGroup">
-                        <string notr="true">cardGroup</string>
-                      </attribute>
-                    </widget>
-                  </item>
-                  <item row="1" column="2">
-                    <widget class="QToolButton" name="libraryCard">
-                      <property name="text">
-                        <string>Electronics Library</string>
-                      </property>
-                      <property name="checkable">
-                        <bool>true</bool>
-                      </property>
-                      <property name="checked">
-                        <bool>false</bool>
-                      </property>
-                      <property name="toolButtonStyle">
-                        <enum>Qt::ToolButtonTextUnderIcon</enum>
-                      </property>
-                      <property name="icon">
-                        <iconset resource="../../../resources/ui_art.qrc">
-                          <normaloff>:/ui-art/design_library.png</normaloff>
-                        </iconset>
-                      </property>
-                      <property name="iconSize">
-                        <size>
-                          <width>78</width>
-                          <height>74</height>
-                        </size>
-                      </property>
-                      <property name="sizePolicy">
-                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                        </sizepolicy>
-                      </property>
-                      <property name="minimumSize">
-                        <size>
-                          <width>130</width>
-                          <height>176</height>
-                        </size>
-                      </property>
-                      <property name="designType" stdset="0">
-                        <string notr="true">Electronics Library</string>
-                      </property>
-                      <property name="designDescription" stdset="0">
-                        <string>Create a library document for reusable electronics components.</string>
                       </property>
                       <attribute name="buttonGroup">
                         <string notr="true">cardGroup</string>

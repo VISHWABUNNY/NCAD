@@ -127,7 +127,15 @@ void HomeDashboardWidget::setRecentDocuments(const QVector<DocumentInfo> &docume
         m_recentTable->setItem(row, 3, new QTableWidgetItem(document.units));
         m_recentTable->setItem(row, 4, new QTableWidgetItem(status));
 
-        auto *gridItem = new QListWidgetItem(QIcon(QStringLiteral(":/ui-art/home_part.png")), document.name);
+        QString iconPath = QStringLiteral(":/ui-art/home_part.png");
+        if (document.designType == QStringLiteral("Assembly Design")) {
+            iconPath = QStringLiteral(":/ui-art/home_assembly.png");
+        } else if (document.designType == QStringLiteral("Hybrid Design")) {
+            iconPath = QStringLiteral(":/ui-art/design_hybrid.png");
+        } else if (document.designType == QStringLiteral("Drawing")) {
+            iconPath = QStringLiteral(":/ui-art/design_drawing.png");
+        }
+        auto *gridItem = new QListWidgetItem(QIcon(iconPath), document.name);
         gridItem->setData(Qt::UserRole, document.id);
         gridItem->setData(Qt::UserRole + 1,
                           QStringLiteral("%1 %2 %3 %4 %5")

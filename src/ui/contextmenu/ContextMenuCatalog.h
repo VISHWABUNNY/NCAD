@@ -24,6 +24,7 @@ struct ContextMenuRequest {
 };
 
 const QVector<ContextMenuItemSpec> &contextMenuItemsFor(ContextTarget target);
+QVector<ContextMenuItemSpec> contextMenuItemsFor(ContextTarget target, DesignType designType);
 QString contextTargetDisplayName(ContextTarget target);
 
 } // namespace ncad

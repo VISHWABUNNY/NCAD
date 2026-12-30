@@ -1,6 +1,5 @@
 #pragma once
 #include "interfaces/IBackendServices.h"
-#include "services/StubBackendServices.h"
 #include <TopoDS_Shape.hxx>
 #include <QVector>
 
@@ -15,11 +14,22 @@ struct CadState {
     QVector<CadBody> bodies;
     QString selectedBody;
     PlaneVisibility planes;
+    QVector<ComponentOccurrence> components;
+    QString activeComponentId;
+    QVector<JointInfo> joints;
+    QVector<SketchInfo> sketches;
+    QVector<DrawingSheetInfo> drawingSheets;
+    QString activeSheetId;
+    QStringList contactSets;
+    QStringList motionStudies;
+    QStringList constructionItems;
+    QStringList analyses;
     qint64 revision = 0;
 };
 struct CadHistoryEntry {
     CadState state;
     QString label;
+    QString designType;
 };
 struct CadDocument {
     DocumentInfo info;
@@ -50,18 +60,21 @@ public:
     QStringList redoHistory() const override;
     FileResult backupDocument(const QString &id, const QString &path) override;
     FileResult recompute() override;
+    FileResult convertDesignType(const QString &targetDesignType) override;
+    FileResult createLinkedDrawing() override;
     void undo() override;
     void redo() override;
     CadDocument *active();
     const CadDocument *active() const;
     void checkpoint(const QString &label);
     void changed(bool markDirty = true);
+    QString addShapeToActive(const QString &baseName, const TopoDS_Shape &shape, const QString &material = {});
 signals:
     void sceneUpdated();
 private:
     CadDocument fresh(const DocumentCreationOptions &options, const QString &title = {});
     void notify(bool activeChanged);
-    void addShape(CadDocument &doc, const QString &name, const TopoDS_Shape &shape);
+    QString addShape(CadDocument &doc, const QString &name, const TopoDS_Shape &shape, const QString &material = {});
     QVector<CadDocument> m_documents;
     int m_active = -1;
     int m_untitled = 1;
@@ -76,6 +89,16 @@ public:
     BodyState bodyState(const QString &name) const override;
     QStringList availableMaterials() const override;
     PlaneVisibility planeVisibility() const override;
+    QVector<ComponentOccurrence> components() const override;
+    QString activeComponentId() const override;
+    QVector<JointInfo> joints() const override;
+    QVector<SketchInfo> sketches() const override;
+    QVector<DrawingSheetInfo> drawingSheets() const override;
+    QString activeDrawingSheetId() const override;
+    QStringList contactSets() const override;
+    QStringList motionStudies() const override;
+    QStringList constructionItems() const override;
+    QStringList analyses() const override;
     void selectBody(const QString &name) override;
     void setBodyVisibility(const QString &name, bool visible) override;
     void setAllBodiesVisible(bool visible) override;
@@ -85,10 +108,33 @@ public:
     void setBodyTransform(const QString &name, const Transform &transform) override;
     void setPlaneVisibility(const PlaneVisibility &visibility) override;
     void requestPlaneFromFace() override;
+    void setActiveComponent(const QString &componentId) override;
+    void setComponentVisibility(const QString &componentId, bool visible) override;
+    void addComponent(const QString &name) override;
+    void addDrawingSheet(const QString &name) override;
+    void setActiveDrawingSheet(const QString &sheetId) override;
     QVector<CadBody> bodies() const;
 private:
     CadBody *findBody(const QString &name);
     OcctDocumentService *m_documents;
+};
+
+class OcctCommandService final : public ICommandService {
+    Q_OBJECT
+public:
+    OcctCommandService(OcctDocumentService *documents, OcctSceneService *scene, QObject *parent = nullptr);
+    QVector<CommandDescriptor> availableCommands() const override;
+    QString activeToolId() const override;
+    void executeCommand(const QString &commandIdOrLabel) override;
+    void setActiveTool(const QString &toolId) override;
+    void setWorkspaceContext(WorkspaceMode mode, RibbonTab tab) override;
+private:
+    OcctDocumentService *m_documents;
+    OcctSceneService *m_scene;
+    QVector<CommandDescriptor> m_commands;
+    QString m_activeTool = QStringLiteral("select");
+    WorkspaceMode m_workspace = WorkspaceMode::Design;
+    RibbonTab m_tab = RibbonTab::Solid;
 };
 
 class OcctViewportService final : public IViewportService {
@@ -119,8 +165,6 @@ private:
     OcctDocumentService *m_documents;
 };
 
-// Modeling commands retain the existing frontend adapter.
-
 class OcctBackendHost final : public QObject {
     Q_OBJECT
 public:
@@ -129,7 +173,7 @@ public:
 private:
     OcctDocumentService m_documents;
     OcctSceneService m_scene;
-    StubCommandService m_commands;
+    OcctCommandService m_commands;
     OcctViewportService m_viewport;
     OcctHistoryService m_timeline;
 };

@@ -110,9 +110,7 @@
     <file alias="browser_view_hover@2x.png">ui_art/browser_view_hover@2x.png</file>
     <file alias="design_assembly.png">ui_art/design_assembly.png</file>
     <file alias="design_drawing.png">ui_art/design_drawing.png</file>
-    <file alias="design_electronics.png">ui_art/design_electronics.png</file>
     <file alias="design_hybrid.png">ui_art/design_hybrid.png</file>
-    <file alias="design_library.png">ui_art/design_library.png</file>
     <file alias="design_part.png">ui_art/design_part.png</file>
     <file alias="home_assembly.png">ui_art/home_assembly.png</file>
     <file alias="home_part.png">ui_art/home_part.png</file>

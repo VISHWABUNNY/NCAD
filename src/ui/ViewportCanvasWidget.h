@@ -20,6 +20,7 @@ public:
     void fitAll();
     void setDisplayStyle(DisplayStyle style);
     void setProjection(ProjectionMode mode);
+    void setDrawingMode(bool drawingMode);
 signals:
     void cursorPositionChanged(const ncad::Vec3 &coords);
     void contextMenuRequested(const QPoint &globalPos, ncad::ContextTarget target, const QString &name);

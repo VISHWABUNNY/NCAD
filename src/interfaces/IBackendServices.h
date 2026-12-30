@@ -37,6 +37,12 @@ public:
     virtual FileResult recompute() {
         return {false, QStringLiteral("Document recompute is unavailable.")};
     }
+    virtual FileResult convertDesignType(const QString &) {
+        return {false, QStringLiteral("Design type conversion is unavailable.")};
+    }
+    virtual FileResult createLinkedDrawing() {
+        return {false, QStringLiteral("Linked drawing creation is unavailable.")};
+    }
     virtual void undo() = 0;
     virtual void redo() = 0;
 
@@ -58,8 +64,23 @@ public:
     [[nodiscard]] virtual BodyState bodyState(const QString &name) const = 0;
     [[nodiscard]] virtual QStringList availableMaterials() const = 0;
     [[nodiscard]] virtual PlaneVisibility planeVisibility() const = 0;
+    [[nodiscard]] virtual QVector<ComponentOccurrence> components() const { return {}; }
+    [[nodiscard]] virtual QString activeComponentId() const { return {}; }
+    [[nodiscard]] virtual QVector<JointInfo> joints() const { return {}; }
+    [[nodiscard]] virtual QVector<SketchInfo> sketches() const { return {}; }
+    [[nodiscard]] virtual QVector<DrawingSheetInfo> drawingSheets() const { return {}; }
+    [[nodiscard]] virtual QString activeDrawingSheetId() const { return {}; }
+    [[nodiscard]] virtual QStringList contactSets() const { return {}; }
+    [[nodiscard]] virtual QStringList motionStudies() const { return {}; }
+    [[nodiscard]] virtual QStringList constructionItems() const { return {}; }
+    [[nodiscard]] virtual QStringList analyses() const { return {}; }
 
     virtual void selectBody(const QString &name) = 0;
+    virtual void setActiveComponent(const QString &) {}
+    virtual void setComponentVisibility(const QString &, bool) {}
+    virtual void addComponent(const QString &) {}
+    virtual void addDrawingSheet(const QString &) {}
+    virtual void setActiveDrawingSheet(const QString &) {}
     virtual void setBodyVisibility(const QString &, bool) {}
     virtual void setAllBodiesVisible(bool) {}
     virtual void isolateBody(const QString &) {}

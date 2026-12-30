@@ -1,4 +1,5 @@
 #include "ui/ribbon/RibbonWidget.h"
+#include "core/DesignTypePolicy.h"
 #include "ui_RibbonGroupWidget.h"
 #include "ui_RibbonSeparator.h"
 #include "ui_RibbonToolButton.h"
@@ -84,6 +85,7 @@ RibbonWidget::RibbonWidget(QWidget *parent)
 
     buildWorkspaceMenu();
     bindTabs();
+    applyTabVisibility();
     buildCustomizeMenu();
     rebuildGroups(m_activeTab);
 }
@@ -98,20 +100,71 @@ void RibbonWidget::setActiveTab(RibbonTab tab)
     }
     if (m_activeTab != tab) {
         m_activeTab = tab;
-        rebuildGroups(tab);
+    }
+    if (m_workspace != WorkspaceMode::Drawing) {
+        rebuildGroups(m_activeTab);
         buildCustomizeMenu();
     }
 }
 
 void RibbonWidget::setActiveWorkspace(WorkspaceMode mode)
 {
+    m_workspace = mode;
     ui->workspaceButton->setText(workspaceLabel(mode));
+    applyTabVisibility();
+    if (mode == WorkspaceMode::Drawing) {
+        const auto &dtabs = drawingCatalog();
+        const int idx = qBound(0, m_activeDrawingTab, qMax(0, int(dtabs.size()) - 1));
+        rebuildGroupList(dtabs.value(idx).groups);
+    } else {
+        rebuildGroups(m_activeTab);
+    }
 }
 
 void RibbonWidget::selectWorkspace(WorkspaceMode mode)
 {
     setActiveWorkspace(mode);
     emit workspaceChanged(mode);
+}
+
+void RibbonWidget::setDesignType(DesignType type)
+{
+    m_designType = type;
+    const WorkspaceMode ws = defaultWorkspaceFor(type);
+    const RibbonTab preferredTab = defaultRibbonTabFor(type);
+    m_workspace = ws;
+    m_activeTab = preferredTab;
+    m_activeDrawingTab = 0;
+    ui->workspaceButton->setText(workspaceLabel(ws));
+    applyTabVisibility();
+    if (auto *btn = m_tabButtons.value(m_activeTab, nullptr)) {
+        const QSignalBlocker blocker(btn);
+        btn->setChecked(true);
+    }
+    if (!m_drawingTabButtons.isEmpty()) {
+        const QSignalBlocker blocker(m_drawingTabButtons.first());
+        m_drawingTabButtons.first()->setChecked(true);
+    }
+    if (m_workspace == WorkspaceMode::Drawing) {
+        rebuildGroupList(drawingCatalog().first().groups);
+    } else {
+        rebuildGroups(m_activeTab);
+    }
+    buildCustomizeMenu();
+}
+
+void RibbonWidget::applyTabVisibility()
+{
+    const bool drawing = (m_workspace == WorkspaceMode::Drawing);
+    for (auto it = m_tabButtons.cbegin(); it != m_tabButtons.cend(); ++it) {
+        const RibbonTab tab = it.key();
+        const bool allowed = !m_hiddenTabs.contains(tab) &&
+                             policy::isDesignTabVisible(m_designType, m_workspace, tab, m_contextualMode);
+        it.value()->setVisible(allowed);
+    }
+    for (int i = 0; i < m_drawingTabButtons.size(); ++i) {
+        m_drawingTabButtons[i]->setVisible(drawing);
+    }
 }
 
 void RibbonWidget::setActiveToolId(const QString &toolId)
@@ -126,18 +179,19 @@ void RibbonWidget::setActiveToolId(const QString &toolId)
 void RibbonWidget::setContextualMode(ContextualMode mode)
 {
     m_contextualMode = mode;
-    if (mode == ContextualMode::SketchEdit) {
+    applyTabVisibility();
+    if (mode == ContextualMode::SketchEdit && m_designType != DesignType::Assembly && m_designType != DesignType::Drawing) {
         setActiveTab(RibbonTab::Sketch);
-    } else if (mode == ContextualMode::FormEdit) {
+    } else if (mode == ContextualMode::FormEdit && m_designType != DesignType::Assembly && m_designType != DesignType::Drawing) {
         setActiveTab(RibbonTab::Form);
-    } else if (mode == ContextualMode::FlatPatternEdit) {
+    } else if (mode == ContextualMode::FlatPatternEdit && m_designType != DesignType::Assembly && m_designType != DesignType::Drawing) {
         setActiveTab(RibbonTab::SheetMetal);
-    } else if (mode == ContextualMode::MeshEdit) {
+    } else if (mode == ContextualMode::MeshEdit && m_designType != DesignType::Assembly && m_designType != DesignType::Drawing) {
         setActiveTab(RibbonTab::Mesh);
-    } else if (mode == ContextualMode::ConfigurationEdit) {
+    } else if (mode == ContextualMode::ConfigurationEdit && m_designType != DesignType::Drawing) {
         setActiveTab(RibbonTab::Manage);
     } else if (mode == ContextualMode::None && (m_activeTab == RibbonTab::Sketch || m_activeTab == RibbonTab::Form)) {
-        setActiveTab(RibbonTab::Solid);
+        setActiveTab(defaultRibbonTabFor(m_designType));
     }
     buildCustomizeMenu();
 }
@@ -244,10 +298,14 @@ void RibbonWidget::buildCustomizeMenu()
     connect(menuUi.resetAction, &QAction::triggered, this, [this]() {
         m_hiddenTabs.clear();
         m_hiddenGroups.clear();
-        for (auto it = m_tabButtons.cbegin(); it != m_tabButtons.cend(); ++it) {
-            it.value()->setVisible(true);
+        applyTabVisibility();
+        if (m_workspace == WorkspaceMode::Drawing) {
+            const auto &dtabs = drawingCatalog();
+            const int idx = qBound(0, m_activeDrawingTab, qMax(0, int(dtabs.size()) - 1));
+            rebuildGroupList(dtabs.value(idx).groups);
+        } else {
+            rebuildGroups(m_activeTab);
         }
-        rebuildGroups(m_activeTab);
         buildCustomizeMenu();
         emit commandTriggered(QStringLiteral("Reset toolbar"));
     });
@@ -288,9 +346,40 @@ void RibbonWidget::bindTabs()
             }
         });
     }
+
+    // Create Drawing workspace tabs inside tabsContainer (hidden unless WorkspaceMode::Drawing).
+    const int stretchIdx = ui->tabsLayout->indexOf(ui->tabsStretch);
+    const auto &dtabs = drawingCatalog();
+    for (int i = 0; i < dtabs.size(); ++i) {
+        auto *btn = new QPushButton(dtabs[i].title, ui->tabsContainer);
+        btn->setCursor(Qt::PointingHandCursor);
+        btn->setCheckable(true);
+        btn->setAutoExclusive(true);
+        btn->setChecked(i == m_activeDrawingTab);
+        btn->setVisible(false);
+        ui->tabsLayout->insertWidget(stretchIdx >= 0 ? stretchIdx + i : -1, btn);
+        connect(btn, &QPushButton::clicked, this, [this, i]() {
+            if (m_activeDrawingTab != i) {
+                m_activeDrawingTab = i;
+                rebuildGroupList(drawingCatalog()[i].groups);
+            }
+        });
+        m_drawingTabButtons.append(btn);
+    }
 }
 
 void RibbonWidget::rebuildGroups(RibbonTab tab)
+{
+    if (m_workspace == WorkspaceMode::Drawing) {
+        const auto &dtabs = drawingCatalog();
+        const int idx = qBound(0, m_activeDrawingTab, qMax(0, int(dtabs.size()) - 1));
+        rebuildGroupList(dtabs.value(idx).groups);
+        return;
+    }
+    rebuildGroupList(ribbonSpecFor(tab).groups);
+}
+
+void RibbonWidget::rebuildGroupList(const QVector<RibbonGroupSpec> &groups)
 {
     m_toolButtons.clear();
     while (QLayoutItem *item = ui->groupsLayout->takeAt(0)) {
@@ -300,9 +389,8 @@ void RibbonWidget::rebuildGroups(RibbonTab tab)
         delete item;
     }
 
-    const RibbonTabSpec &tabSpec = ribbonSpecFor(tab);
     int visibleCount = 0;
-    for (const RibbonGroupSpec &group : tabSpec.groups) {
+    for (const RibbonGroupSpec &group : groups) {
         if (m_hiddenGroups.contains(group.id)) {
             continue;
         }
