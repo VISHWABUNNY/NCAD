@@ -384,6 +384,8 @@ void RibbonWidget::rebuildGroupList(const QVector<RibbonGroupSpec> &groups)
     m_toolButtons.clear();
     while (QLayoutItem *item = ui->groupsLayout->takeAt(0)) {
         if (QWidget *w = item->widget()) {
+            w->hide();
+            w->setParent(nullptr);
             w->deleteLater();
         }
         delete item;

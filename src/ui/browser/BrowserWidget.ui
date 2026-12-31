@@ -41,8 +41,8 @@
 #browserHeader QToolButton:hover {
     background: rgba(210, 208, 209, 30);
 }
-#rowsScroll, #rowsHost {
-    background: #020300;
+#rowsScroll, #rowsScroll > QWidget, #rowsHost {
+    background: transparent;
     border: none;
 }
 QWidget[class="browserRow"] {

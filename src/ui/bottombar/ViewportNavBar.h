@@ -24,6 +24,8 @@ public:
 
     void setActiveToolId(const QString &toolId);
     void setDrawingMode(bool drawingMode);
+    QPoint ringCenter() const;
+    QPoint homeSlotCenter() const;
 
 signals:
     void toolSelected(const QString &toolId);
@@ -31,11 +33,18 @@ signals:
     void lookAtRequested();
     void commandTriggered(const QString &label);
 
+protected:
+    void paintEvent(QPaintEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
+
 private:
-    void attachMenu(QToolButton *button, QMenu *menu);
+    void attachMenu(QToolButton *button, QMenu *menu, bool contextMenuOnly = false);
+    void layoutRadialButtons();
+    void updateRingMask();
 
     std::unique_ptr<Ui::ViewportNavBar> ui;
     QHash<QString, QToolButton *> m_toolButtons;
+    bool m_drawingMode = false;
 };
 
 } // namespace ncad

@@ -19,7 +19,10 @@
 #include <Aspect_DisplayConnection.hxx>
 #include <Aspect_NeutralWindow.hxx>
 #include <Aspect_ScrollDelta.hxx>
+#include <BRep_Builder.hxx>
+#include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
+#include <BRepBuilderAPI_MakePolygon.hxx>
 #include <Graphic3d_Camera.hxx>
 #include <Graphic3d_TransformPers.hxx>
 #include <OpenGl_GraphicDriver.hxx>
@@ -32,6 +35,7 @@
 #include <Quantity_Color.hxx>
 #include <Standard_Failure.hxx>
 #include <TopExp_Explorer.hxx>
+#include <TopoDS_Compound.hxx>
 #include <TopoDS_Face.hxx>
 #include <Prs3d_Drawer.hxx>
 #include <Prs3d_DatumAspect.hxx>
@@ -140,6 +144,7 @@ struct ViewportCanvasWidget::Viewer {
     QVector<CadBody> bodies;
     QVector<QPair<QString, Handle(AIS_Shape)>> objects;
     QVector<Handle(AIS_Shape)> planes;
+    Handle(AIS_Shape) drawingSheet;
     PlaneVisibility planeState;
     QString selected;
     QString tool = QStringLiteral("select");
@@ -148,6 +153,8 @@ struct ViewportCanvasWidget::Viewer {
     ProjectionMode projection = ProjectionMode::Orthographic;
     QPointF rightPress;
     QPoint last;
+    int cubeRightOffset = 112;
+    int cubeBottomOffset = 148;
     bool rightDown=false;
     bool rightMoved=false;
     bool manualDrag=false;
@@ -199,6 +206,7 @@ void ViewportCanvasWidget::releaseGl()
     if (!v.view.IsNull()) v.view->Remove();
     v.objects.clear();
     v.planes.clear();
+    v.drawingSheet.Nullify();
     v.cube.Nullify();
     v.target.Nullify();
     v.context.Nullify();
@@ -284,12 +292,12 @@ void ViewportCanvasWidget::initializeGL()
         v.viewer->SetRectangularGridValues(0,0,10,10,0);
         v.viewer->SetRectangularGridGraphicValues(1000,1000,0);
         v.viewer->ActivateGrid(Aspect_GT_Rectangular,Aspect_GDM_Lines);
-        v.viewer->Grid()->SetColors(viewportTone(0.10), viewportTone(0.20));
+        v.viewer->Grid()->SetColors(viewportTone(0.24), viewportTone(0.42));
         v.viewer->SetGridEcho(new Graphic3d_AspectMarker3d(Aspect_TOM_STAR, viewportTone(1.0), 3.0));
         // The cube is part of the real OCCT scene, not a QPainter approximation.
         v.cube=new AIS_ViewCube();
         const double dpi=devicePixelRatioF();
-        v.cube->SetSize(64*dpi);
+        v.cube->SetSize(46*dpi);
         v.cube->SetDrawAxes(true);
         v.cube->SetBoxColor(viewportTone(1.0));
         v.cube->SetTextColor(viewportTone(0.0));
@@ -309,7 +317,7 @@ void ViewportCanvasWidget::initializeGL()
                 datum->TextAspect(axis)->SetColor(viewportTone(1.0));
             }
         }
-        v.cube->SetFontHeight(10*dpi);
+        v.cube->SetFontHeight(9.0*dpi);
         v.cube->SetYup(false);
         v.cube->SetBoxSideLabel(V3d_Zpos,"TOP");
         v.cube->SetBoxSideLabel(V3d_Zneg,"BOTTOM");
@@ -318,14 +326,15 @@ void ViewportCanvasWidget::initializeGL()
         v.cube->SetBoxSideLabel(V3d_Xpos,"RIGHT");
         v.cube->SetBoxSideLabel(V3d_Xneg,"LEFT");
         v.cube->SetTransformPersistence(new Graphic3d_TransformPers(
-            Graphic3d_TMF_TriedronPers,Aspect_TOTP_RIGHT_UPPER,Graphic3d_Vec2i(qRound(78*dpi),qRound(78*dpi))));
+            Graphic3d_TMF_TriedronPers,Aspect_TOTP_RIGHT_LOWER,
+            Graphic3d_Vec2i(qRound(v.cubeRightOffset*dpi),qRound(v.cubeBottomOffset*dpi))));
         v.cube->SetViewAnimation(v.controller.ViewAnimation());
         v.cube->SetFixedAnimationLoop(false);
-        if (!v.drawingMode) {
-            v.context->Display(v.cube, false);
-        } else {
+        v.context->Display(v.cube, false);
+        if (v.drawingMode) {
             v.view->SetProj(V3d_Zpos);
             v.view->Camera()->SetProjectionType(Graphic3d_Camera::Projection_Orthographic);
+            v.fitPending = true;
         }
         v.bodiesDirty = v.planesDirty = v.selectionDirty = true;
         v.view->MustBeResized();
@@ -408,7 +417,7 @@ void ViewportCanvasWidget::paintGL()
         }
         if (v.fitPending) {
             v.fitPending = false;
-            if (!v.objects.isEmpty()) {
+            if (!v.objects.isEmpty() || (v.drawingMode && !v.drawingSheet.IsNull())) {
                 v.view->FitAll(0.08, false);
                 v.view->ZFitAll();
             }
@@ -556,6 +565,46 @@ void ViewportCanvasWidget::rebuildPlanes()
     add(v.planeState.xy,gp_Dir(0,0,1),viewportTone(0.58));
     add(v.planeState.yz,gp_Dir(1,0,0),viewportTone(0.80));
     add(v.planeState.xz,gp_Dir(0,1,0),viewportTone(1.0));
+
+    if (!v.drawingSheet.IsNull()) {
+        v.context->Remove(v.drawingSheet, false);
+        v.drawingSheet.Nullify();
+    }
+    if (v.drawingMode) {
+        // Render an A3 (420 x 297 mm) sheet border, inner margin, and ISO title block.
+        BRep_Builder builder;
+        TopoDS_Compound sheetCompound;
+        builder.MakeCompound(sheetCompound);
+        auto addRect = [&](double x0, double y0, double x1, double y1) {
+            BRepBuilderAPI_MakePolygon poly(
+                gp_Pnt(x0, y0, 0.0), gp_Pnt(x1, y0, 0.0),
+                gp_Pnt(x1, y1, 0.0), gp_Pnt(x0, y1, 0.0), true);
+            if (poly.IsDone()) builder.Add(sheetCompound, poly.Wire());
+        };
+        addRect(-210.0, -148.5, 210.0, 148.5);
+        addRect(-200.0, -138.5, 200.0, 138.5);
+        addRect(60.0, -138.5, 200.0, -102.5);
+        addRect(60.0, -120.5, 200.0, -102.5);
+        v.drawingSheet = new AIS_Shape(sheetCompound);
+        v.drawingSheet->SetColor(viewportTone(0.75));
+        v.drawingSheet->SetDisplayMode(AIS_WireFrame);
+        v.context->Display(v.drawingSheet, false);
+        v.context->Deactivate(v.drawingSheet);
+    } else {
+        // Show a subtle 3D origin triad at (0,0,0) so 3D space is always anchored.
+        BRep_Builder builder;
+        TopoDS_Compound originTriad;
+        builder.MakeCompound(originTriad);
+        const gp_Pnt o(0.0, 0.0, 0.0);
+        builder.Add(originTriad, BRepBuilderAPI_MakeEdge(o, gp_Pnt(30.0, 0.0, 0.0)).Edge());
+        builder.Add(originTriad, BRepBuilderAPI_MakeEdge(o, gp_Pnt(0.0, 30.0, 0.0)).Edge());
+        builder.Add(originTriad, BRepBuilderAPI_MakeEdge(o, gp_Pnt(0.0, 0.0, 30.0)).Edge());
+        v.drawingSheet = new AIS_Shape(originTriad);
+        v.drawingSheet->SetColor(viewportTone(0.85));
+        v.drawingSheet->SetDisplayMode(AIS_WireFrame);
+        v.context->Display(v.drawingSheet, false);
+        v.context->Deactivate(v.drawingSheet);
+    }
 }
 void ViewportCanvasWidget::setDisplayStyle(DisplayStyle style)
 {
@@ -575,19 +624,39 @@ void ViewportCanvasWidget::setDrawingMode(bool drawingMode)
     auto &v = *m_viewer;
     if (v.drawingMode == drawingMode) return;
     v.drawingMode = drawingMode;
+    v.planesDirty = true;
+    v.fitPending = true;
     if (!v.view.IsNull() && !v.failed) {
         if (drawingMode) {
             v.view->SetProj(V3d_Zpos);
             v.view->Camera()->SetProjectionType(Graphic3d_Camera::Projection_Orthographic);
-            if (!v.cube.IsNull() && !v.context.IsNull()) v.context->Erase(v.cube, false);
         } else {
+            v.view->Reset(false);
             v.view->SetProj(orientation(v.preset));
             v.view->Camera()->SetProjectionType(v.projection == ProjectionMode::Perspective
                 ? Graphic3d_Camera::Projection_Perspective : Graphic3d_Camera::Projection_Orthographic);
-            if (!v.cube.IsNull() && !v.context.IsNull()) v.context->Display(v.cube, false);
+        }
+        if (!v.cube.IsNull() && !v.context.IsNull()) {
+            v.context->Display(v.cube, false);
         }
     }
     update();
+}
+void ViewportCanvasWidget::setViewCubeOffset(int rightLogicalPx, int bottomLogicalPx)
+{
+    auto &v = *m_viewer;
+    if (v.cubeRightOffset == rightLogicalPx && v.cubeBottomOffset == bottomLogicalPx) {
+        return;
+    }
+    v.cubeRightOffset = rightLogicalPx;
+    v.cubeBottomOffset = bottomLogicalPx;
+    if (!v.cube.IsNull() && !v.view.IsNull() && !v.failed) {
+        const double dpi = devicePixelRatioF();
+        v.cube->SetTransformPersistence(new Graphic3d_TransformPers(
+            Graphic3d_TMF_TriedronPers, Aspect_TOTP_RIGHT_LOWER,
+            Graphic3d_Vec2i(qRound(v.cubeRightOffset * dpi), qRound(v.cubeBottomOffset * dpi))));
+        update();
+    }
 }
 void ViewportCanvasWidget::mousePressEvent(QMouseEvent *event)
 {

@@ -21,6 +21,7 @@ public:
     void setDisplayStyle(DisplayStyle style);
     void setProjection(ProjectionMode mode);
     void setDrawingMode(bool drawingMode);
+    void setViewCubeOffset(int rightLogicalPx, int bottomLogicalPx);
 signals:
     void cursorPositionChanged(const ncad::Vec3 &coords);
     void contextMenuRequested(const QPoint &globalPos, ncad::ContextTarget target, const QString &name);

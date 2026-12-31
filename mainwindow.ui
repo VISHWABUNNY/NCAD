@@ -46,7 +46,6 @@ QMenu::item:selected {background:rgba(210, 208, 209, 52);color:#D2D0D1}
 QMenu::item:disabled {color:rgba(210, 208, 209, 110);background:transparent}
 QMenu::separator {height:1px;background:rgba(210, 208, 209, 55);margin:3px 6px}
 #statusHint {color:rgba(210, 208, 209, 205);font:11px "Segoe UI";padding:2px 6px}
-#coords {color:rgba(210, 208, 209, 205);font:11px "Consolas","Segoe UI";padding:2px 6px}
 #viewportHost {background:#020300}
 </string>
     </property>
@@ -178,17 +177,17 @@ QMenu::separator {height:1px;background:rgba(210, 208, 209, 55);margin:3px 6px}
                           </property>
                         </widget>
                         <widget class="QToolButton" name="viewHomeButton">
-                          <property name="geometry"><rect><x>1188</x><y>12</y><width>26</width><height>26</height></rect></property>
-                          <property name="minimumSize"><size><width>26</width><height>26</height></size></property>
-                          <property name="maximumSize"><size><width>26</width><height>26</height></size></property>
+                          <property name="geometry"><rect><x>1188</x><y>12</y><width>24</width><height>24</height></rect></property>
+                          <property name="minimumSize"><size><width>24</width><height>24</height></size></property>
+                          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
                           <property name="toolTip"><string>Isometric home view and fit</string></property>
                           <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
                           <property name="icon">
                             <iconset resource="resources/menu_icons.qrc"><normaloff>:/menu-icons/home.png</normaloff></iconset>
                           </property>
-                          <property name="iconSize"><size><width>16</width><height>16</height></size></property>
+                          <property name="iconSize"><size><width>14</width><height>14</height></size></property>
                           <property name="autoRaise"><bool>true</bool></property>
-                          <property name="styleSheet"><string>QToolButton {background: rgba(210, 208, 209, 16); border: 1px solid rgba(210, 208, 209, 65); border-radius: 3px;} QToolButton:hover {background: rgba(210, 208, 209, 30);}</string></property>
+                          <property name="styleSheet"><string>QToolButton {background: rgba(210, 208, 209, 20); border: 1px solid rgba(210, 208, 209, 75); border-radius: 12px; padding: 0px;} QToolButton:hover {background: rgba(210, 208, 209, 44); border-color: rgba(210, 208, 209, 150);}</string></property>
                         </widget>
                         <widget class="ncad::PropertiesWidget" name="properties">
                           <property name="geometry">
@@ -229,10 +228,10 @@ QMenu::separator {height:1px;background:rgba(210, 208, 209, 55);margin:3px 6px}
                         <widget class="ncad::ViewportNavBar" name="navBar">
                           <property name="geometry">
                             <rect>
-                              <x>542</x>
-                              <y>586</y>
-                              <width>264</width>
-                              <height>28</height>
+                              <x>1130</x>
+                              <y>406</y>
+                              <width>200</width>
+                              <height>200</height>
                             </rect>
                           </property>
                         </widget>
@@ -302,13 +301,6 @@ QMenu::separator {height:1px;background:rgba(210, 208, 209, 55);margin:3px 6px}
                                   </property>
                                   <property name="text">
                                     <string />
-                                  </property>
-                                </widget>
-                              </item>
-                              <item>
-                                <widget class="QLabel" name="coords">
-                                  <property name="text">
-                                    <string>X   0.00       Y   0.00       Z   0.00     mm</string>
                                   </property>
                                 </widget>
                               </item>

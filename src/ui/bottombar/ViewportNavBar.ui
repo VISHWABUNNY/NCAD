@@ -6,376 +6,324 @@
       <rect>
         <x>0</x>
         <y>0</y>
-        <width>264</width>
-        <height>28</height>
+        <width>200</width>
+        <height>200</height>
       </rect>
     </property>
     <property name="minimumSize">
       <size>
-        <width>0</width>
-        <height>28</height>
+        <width>200</width>
+        <height>200</height>
       </size>
     </property>
     <property name="maximumSize">
       <size>
-        <width>16777215</width>
-        <height>28</height>
+        <width>200</width>
+        <height>200</height>
       </size>
     </property>
     <property name="styleSheet">
       <string>
-QFrame {
-    background: #020300;
-    border: 1px solid rgba(210, 208, 209, 65);
-    border-radius: 7px;
+#ViewportNavBar {
+    background: transparent;
+    border: none;
 }
 QToolButton {
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 2px;
-    padding: 2px 4px;
+    background: rgba(210, 208, 209, 20);
+    border: 1px solid rgba(210, 208, 209, 75);
+    border-radius: 12px;
+    padding: 0px;
 }
 QToolButton:hover {
-    background: rgba(210, 208, 209, 30);
+    background: rgba(210, 208, 209, 44);
+    border-color: rgba(210, 208, 209, 150);
 }
 QToolButton:checked {
-    background: transparent;
-    border: 1px solid transparent;
-    border-bottom: 2px solid #D2D0D1;
-}
-QToolButton::menu-button {
-    width: 11px;
-    border: none;
-    background: transparent;
-}
-QToolButton::menu-button:hover {
-    background: rgba(210, 208, 209, 30);
-    border-top-right-radius: 2px;
-    border-bottom-right-radius: 2px;
+    background: rgba(210, 208, 209, 52);
+    border: 1px solid #D2D0D1;
 }
 QToolButton::menu-indicator {
-    image: url(:/brand/chevron_down.png);
-    width: 8px;
-    height: 8px;
-    subcontrol-origin: padding;
-    subcontrol-position: center right;
-    right: 2px;
-}
-QToolButton::menu-arrow {
-    image: url(:/brand/chevron_down.png);
-    width: 8px;
-    height: 8px;
+    width: 0px;
+    height: 0px;
+    image: none;
 }
 </string>
     </property>
-    <layout class="QHBoxLayout" name="navLayout">
-      <property name="leftMargin">
-        <number>4</number>
+    <widget class="QToolButton" name="orbitButton">
+      <property name="iconSize">
+        <size>
+          <width>14</width>
+          <height>14</height>
+        </size>
       </property>
-      <property name="rightMargin">
-        <number>4</number>
+      <property name="minimumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
       </property>
-      <property name="topMargin">
-        <number>2</number>
+      <property name="maximumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
       </property>
-      <property name="bottomMargin">
-        <number>2</number>
+      <property name="checkable">
+        <bool>true</bool>
       </property>
-      <property name="spacing">
-        <number>3</number>
+      <property name="popupMode">
+        <enum>QToolButton::DelayedPopup</enum>
       </property>
-      <item>
-        <widget class="QToolButton" name="orbitButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="checkable">
-            <bool>true</bool>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::MenuButtonPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Orbit</string>
-          </property>
-          <property name="cursor">
-            <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/bottom_orbit.png</normaloff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="lookAtButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="toolTip">
-            <string>Look At</string>
-          </property>
-          <property name="cursor">
-            <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/bottom_lookAt.png</normaloff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="panButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>24</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="checkable">
-            <bool>true</bool>
-          </property>
-          <property name="toolTip">
-            <string>Pan</string>
-          </property>
-          <property name="cursor">
-            <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/bottom_pan.png</normaloff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="zoomButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="checkable">
-            <bool>true</bool>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::MenuButtonPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Zoom</string>
-          </property>
-          <property name="cursor">
-            <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/bottom_zoom.png</normaloff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="fitButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::InstantPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Fit / Zoom Window</string>
-          </property>
-          <property name="cursor">
-            <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/bottom_zoomWindow.png</normaloff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="displayButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::InstantPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Display Settings</string>
-          </property>
-          <property name="cursor">
-            <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/bottom_displaySettings.png</normaloff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="gridButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::InstantPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Grid &amp; Snaps</string>
-          </property>
-          <property name="cursor">
-            <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/bottom_gridSnaps.png</normaloff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QToolButton" name="viewportsButton">
-          <property name="iconSize">
-            <size>
-              <width>15</width>
-              <height>15</height>
-            </size>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="maximumSize">
-            <size>
-              <width>32</width>
-              <height>22</height>
-            </size>
-          </property>
-          <property name="popupMode">
-            <enum>QToolButton::InstantPopup</enum>
-          </property>
-          <property name="toolTip">
-            <string>Viewports</string>
-          </property>
-          <property name="cursor">
-            <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="icon">
-            <iconset resource="../../../resources/ui_art.qrc">
-              <normaloff>:/ui-art/bottom_viewports.png</normaloff>
-            </iconset>
-          </property>
-        </widget>
-      </item>
-    </layout>
+      <property name="toolTip">
+        <string>Orbit (right-click for options)</string>
+      </property>
+      <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_orbit.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <widget class="QToolButton" name="lookAtButton">
+      <property name="iconSize">
+        <size>
+          <width>14</width>
+          <height>14</height>
+        </size>
+      </property>
+      <property name="minimumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="maximumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="toolTip">
+        <string>Look At</string>
+      </property>
+      <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_lookAt.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <widget class="QToolButton" name="panButton">
+      <property name="iconSize">
+        <size>
+          <width>14</width>
+          <height>14</height>
+        </size>
+      </property>
+      <property name="minimumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="maximumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+      <property name="toolTip">
+        <string>Pan</string>
+      </property>
+      <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_pan.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <widget class="QToolButton" name="zoomButton">
+      <property name="iconSize">
+        <size>
+          <width>14</width>
+          <height>14</height>
+        </size>
+      </property>
+      <property name="minimumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="maximumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+      <property name="popupMode">
+        <enum>QToolButton::DelayedPopup</enum>
+      </property>
+      <property name="toolTip">
+        <string>Zoom (right-click for options)</string>
+      </property>
+      <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_zoom.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <widget class="QToolButton" name="fitButton">
+      <property name="iconSize">
+        <size>
+          <width>14</width>
+          <height>14</height>
+        </size>
+      </property>
+      <property name="minimumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="maximumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="popupMode">
+        <enum>QToolButton::InstantPopup</enum>
+      </property>
+      <property name="toolTip">
+        <string>Fit / Zoom Window</string>
+      </property>
+      <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_zoomWindow.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <widget class="QToolButton" name="displayButton">
+      <property name="iconSize">
+        <size>
+          <width>14</width>
+          <height>14</height>
+        </size>
+      </property>
+      <property name="minimumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="maximumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="popupMode">
+        <enum>QToolButton::InstantPopup</enum>
+      </property>
+      <property name="toolTip">
+        <string>Display Settings</string>
+      </property>
+      <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_displaySettings.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <widget class="QToolButton" name="gridButton">
+      <property name="iconSize">
+        <size>
+          <width>14</width>
+          <height>14</height>
+        </size>
+      </property>
+      <property name="minimumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="maximumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="popupMode">
+        <enum>QToolButton::InstantPopup</enum>
+      </property>
+      <property name="toolTip">
+        <string>Grid &amp; Snaps</string>
+      </property>
+      <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_gridSnaps.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
+    <widget class="QToolButton" name="viewportsButton">
+      <property name="iconSize">
+        <size>
+          <width>14</width>
+          <height>14</height>
+        </size>
+      </property>
+      <property name="minimumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="maximumSize">
+        <size>
+          <width>24</width>
+          <height>24</height>
+        </size>
+      </property>
+      <property name="popupMode">
+        <enum>QToolButton::InstantPopup</enum>
+      </property>
+      <property name="toolTip">
+        <string>Viewports</string>
+      </property>
+      <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="icon">
+        <iconset resource="../../../resources/ui_art.qrc">
+          <normaloff>:/ui-art/bottom_viewports.png</normaloff>
+        </iconset>
+      </property>
+    </widget>
     <widget class="QMenu" name="orbitMenu">
       <property name="title">
         <string>Orbit</string>

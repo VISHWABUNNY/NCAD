@@ -121,6 +121,9 @@ BrowserWidget::BrowserWidget(QWidget *parent)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
+    ui->rowsScroll->setAutoFillBackground(false);
+    ui->rowsScroll->viewport()->setAutoFillBackground(false);
+    ui->rowsHost->setAutoFillBackground(false);
 
     m_expandedNodes.insert(QStringLiteral("root"));
     m_expandedNodes.insert(QStringLiteral("bodies"));
@@ -222,9 +225,12 @@ void BrowserWidget::setAvailableHeight(int height)
 
 void BrowserWidget::refreshPreferredSize()
 {
+    ui->rowsLayout->invalidate();
     ui->rowsLayout->activate();
-    const int preferred = 24 + (m_minimized ? 0 : ui->browserRootLayout->spacing()
-                                  + ui->rowsLayout->sizeHint().height());
+    ui->rowsHost->updateGeometry();
+    const int contentHeight = qMax(ui->rowsLayout->sizeHint().height(),
+                                   ui->rowsHost->sizeHint().height());
+    const int preferred = 24 + (m_minimized ? 0 : ui->browserRootLayout->spacing() + contentHeight);
     resize(width(), qMin(preferred, maximumHeight()));
     layout()->activate();
 }

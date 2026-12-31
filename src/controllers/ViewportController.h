@@ -62,7 +62,6 @@ private:
     void mountActivePopup(CommandPalettePopup *popup);
     void syncDocumentMode(bool isDrawing);
     void syncViewPreset(ViewPreset preset);
-    void updateCoordsReadout(const Vec3 &coords);
 
     Ui::NCAD *m_ui = nullptr;
     IViewportService *m_viewport = nullptr;

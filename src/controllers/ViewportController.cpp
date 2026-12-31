@@ -26,11 +26,6 @@ namespace ncad {
 
 namespace {
 
-QString formatCoord(double v)
-{
-    return QString::number(v, 'f', 2);
-}
-
 QString toolDisplayName(const QString &toolId)
 {
     if (toolId.isEmpty()) {
@@ -78,7 +73,6 @@ ViewportController::ViewportController(Ui::NCAD *ui,
     refreshScene();
 
     connect(m_viewport, &IViewportService::viewPresetChanged, this, &ViewportController::syncViewPreset);
-    connect(m_viewport, &IViewportService::cursorCoordsChanged, this, &ViewportController::updateCoordsReadout);
 
     connect(m_scene, &ISceneService::planeVisibilityChanged, this, [this](const PlaneVisibility &planes) {
         m_canvas->setPlaneVisibility(planes);
@@ -147,7 +141,6 @@ ViewportController::ViewportController(Ui::NCAD *ui,
     syncViewPreset(m_viewport->viewPreset());
     m_canvas->setPlaneVisibility(m_scene->planeVisibility());
     m_canvas->setActiveToolLabel(toolDisplayName(m_commands->activeToolId()));
-    updateCoordsReadout({});
 }
 
 void ViewportController::syncDocumentMode(bool isDrawing)
@@ -159,7 +152,7 @@ void ViewportController::syncDocumentMode(bool isDrawing)
         m_canvas->setDrawingMode(isDrawing);
     }
     if (m_ui->viewHomeButton) {
-        m_ui->viewHomeButton->setVisible(!isDrawing);
+        m_ui->viewHomeButton->setVisible(true);
     }
     if (isDrawing && m_commands && m_commands->activeToolId() == QStringLiteral("orbit")) {
         m_commands->setActiveTool(QStringLiteral("pan"));
@@ -395,19 +388,25 @@ void ViewportController::setupCanvasAndStatusRow()
     });
     m_ui->viewportHost->installEventFilter(this);
 
-    connect(m_canvas, &ViewportCanvasWidget::cursorPositionChanged, this, &ViewportController::updateCoordsReadout);
     connect(m_canvas, &ViewportCanvasWidget::contextMenuRequested, this,
             [this](const QPoint &globalPos, ContextTarget target, const QString &name) {
         showContextMenu({target, name, -1, globalPos, true});
     });
-    connect(m_canvas, &ViewportCanvasWidget::viewportError, this, &ViewportController::showStatusHint);
+    connect(m_canvas, &ViewportCanvasWidget::viewportError, this, [this](const QString &msg) {
+        if (m_statusHint) {
+            m_statusTimer->stop();
+            m_statusHint->setText(msg);
+        }
+    });
     m_statusHint = m_ui->statusHint;
 }
 
 void ViewportController::setupViewCube()
 {
     connect(m_ui->viewHomeButton, &QToolButton::clicked, this, [this]() {
-        m_viewport->setViewPreset(ViewPreset::Iso);
+        const bool isDrawing = m_documents &&
+            designTypeFromString(m_documents->activeDocument().designType) == DesignType::Drawing;
+        m_viewport->setViewPreset(isDrawing ? ViewPreset::Top : ViewPreset::Iso);
         m_viewport->fitToView();
     });
 }
@@ -489,25 +488,42 @@ void ViewportController::layoutBottomOverlays()
         m_commentsBar->raise();
     }
     if (m_navBar) {
-        m_navBar->move(qMax(8, (w - m_navBar->width()) / 2),
-                       qMax(8, h - timelineHeight - timelineInset - m_navBar->height() - 6));
+        const int nx = qMax(8, w - m_navBar->width() - 10);
+        const int ny = qMax(8, h - timelineHeight - timelineInset - m_navBar->height() - 6);
+        m_navBar->move(nx, ny);
         m_navBar->raise();
+
+        if (m_ui->viewHomeButton) {
+            const QPoint homeCenter = m_navBar->pos() + m_navBar->homeSlotCenter();
+            m_ui->viewHomeButton->move(homeCenter.x() - m_ui->viewHomeButton->width() / 2,
+                                       homeCenter.y() - m_ui->viewHomeButton->height() / 2);
+            m_ui->viewHomeButton->raise();
+        }
+        if (m_canvas) {
+            const QPoint cubeCenter = m_navBar->pos() + m_navBar->ringCenter();
+            m_canvas->setViewCubeOffset(w - cubeCenter.x(), h - cubeCenter.y());
+        }
     }
 }
 
 void ViewportController::layoutRightOverlays()
 {
     const int w = m_ui->viewportHost->width();
-    m_ui->viewHomeButton->move(qMax(10, w - 159), 12);
-    m_ui->viewHomeButton->raise();
-    const int bottomControls = qMax(m_ui->commentsBar->height(), m_ui->navBar->height());
-    const int bottomLimit = qMax(32, m_ui->viewportHost->height()
-                                  - m_ui->timeline->height() - bottomControls - 24);
-    // Reserve the ViewCube clearance on normal windows. On a short window,
-    // raise the palette enough to keep a usable scrollable body.
-    const int propsTopY = qMin(160, qMax(10, bottomLimit - 140));
-    const int availableHeight = qMax(24, bottomLimit - propsTopY);
-    m_ui->browser->setAvailableHeight(qMax(24, bottomLimit - 10));
+    const int h = m_ui->viewportHost->height();
+    const int timelineArea = m_ui->timeline->height() + 14;
+    const int leftBottomLimit = qMax(32, h - timelineArea - m_ui->commentsBar->height() - 18);
+    const int rightBottomLimit = m_navBar ? qMax(32, m_navBar->y() - 10) : leftBottomLimit;
+
+    const int propsTopY = 10;
+    const int availableHeight = qMax(24, rightBottomLimit - propsTopY);
+    m_ui->browser->setAvailableHeight(qMax(24, leftBottomLimit - 10));
+
+    if (m_navBar && m_ui->viewHomeButton) {
+        const QPoint homeCenter = m_navBar->pos() + m_navBar->homeSlotCenter();
+        m_ui->viewHomeButton->move(homeCenter.x() - m_ui->viewHomeButton->width() / 2,
+                                   homeCenter.y() - m_ui->viewHomeButton->height() / 2);
+        m_ui->viewHomeButton->raise();
+    }
 
     const bool propsShown = m_properties && !m_properties->isHidden();
     if (propsShown) {
@@ -582,14 +598,6 @@ void ViewportController::refreshScene()
     m_sceneBodyCount = bodies.size();
     m_canvas->setBodies(bodies, fit);
     m_canvas->setSelectedBody(scene->selectedBodyName());
-}
-
-void ViewportController::updateCoordsReadout(const Vec3 &coords)
-{
-    m_ui->coords->setText(QStringLiteral("X  %1     Y  %2     Z  %3    mm")
-                              .arg(formatCoord(coords.x), 7)
-                              .arg(formatCoord(coords.y), 7)
-                              .arg(formatCoord(coords.z), 7));
 }
 
 } // namespace ncad

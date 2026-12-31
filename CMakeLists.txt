@@ -175,19 +175,28 @@ target_include_directories(NCAD
         ${OpenCASCADE_INCLUDE_DIR}
 )
 
-target_link_directories(NCAD PRIVATE ${OpenCASCADE_LIBRARY_DIR})
+target_link_libraries(NCAD PRIVATE
+    Qt::Core
+    Qt::Widgets
+    Qt::OpenGLWidgets
 
-target_link_libraries(NCAD
-    PRIVATE
-        Qt::Core
-        Qt::Widgets
-        Qt::OpenGLWidgets
-        ${OpenCASCADE_FoundationClasses_LIBRARIES}
-        ${OpenCASCADE_ModelingData_LIBRARIES}
-        ${OpenCASCADE_ModelingAlgorithms_LIBRARIES}
-        ${OpenCASCADE_Visualization_LIBRARIES}
-        ${OpenCASCADE_ApplicationFramework_LIBRARIES}
-        ${OpenCASCADE_DataExchange_LIBRARIES}
+    # OCCT Foundation
+    ${OpenCASCADE_FoundationClasses_LIBRARIES}
+
+    # OCCT Modeling
+    ${OpenCASCADE_ModelingData_LIBRARIES}
+    ${OpenCASCADE_ModelingAlgorithms_LIBRARIES}
+
+    # Desktop OpenGL visualization only
+    TKService
+    TKV3d
+    TKOpenGl
+
+    # OCCT Application
+    ${OpenCASCADE_ApplicationFramework_LIBRARIES}
+
+    # OCCT Data Exchange
+    ${OpenCASCADE_DataExchange_LIBRARIES}
 )
 
 if(WIN32)
